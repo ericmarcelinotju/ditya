@@ -1,0 +1,3637 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "HealthController_health",
+        "summary": "Check service health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "summary": "Login with username and password",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Login with existing user",
+                  "value": {
+                    "username": "super",
+                    "password": "Super123@"
+                  }
+                },
+                "b": {
+                  "summary": "Login with incorrect credential",
+                  "value": {
+                    "username": "bruce_banner",
+                    "password": "Password123@"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "summary": "Register new user",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new user",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "username": "bruce_banner",
+                    "phone": "08123456789",
+                    "password": "Password123$"
+                  }
+                },
+                "b": {
+                  "summary": "Failed with invalid password",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "username": "bruce_banner",
+                    "phone": "08123456789",
+                    "password": "q12345"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/user": {
+      "post": {
+        "operationId": "UserController_post",
+        "summary": "Creates new user",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PostUserDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new user",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "username": "bruce_banner",
+                    "phone": "08123456789",
+                    "password": "Password123$"
+                  }
+                },
+                "b": {
+                  "summary": "Failed with invalid password",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "username": "bruce_banner",
+                    "phone": "08123456789",
+                    "password": "q12345"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "UserController_get",
+        "summary": "Get list of users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/user/{id}": {
+      "put": {
+        "operationId": "UserController_put",
+        "summary": "Update user data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PutUserDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new user",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "name": "bruce_banner",
+                    "password": "Password123$"
+                  }
+                },
+                "b": {
+                  "summary": "Failed with invalid password",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "name": "bruce_banner",
+                    "password": "q12345"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_delete",
+        "summary": "Get list of users",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "UserController_detail",
+        "summary": "Get user detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/role": {
+      "post": {
+        "operationId": "RoleController_post",
+        "summary": "Creates new role",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostRoleDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new role",
+                  "value": {
+                    "code": "super_admin",
+                    "name": "Super Administrator",
+                    "description": "Able to access everything",
+                    "permissionIds": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "RoleController_get",
+        "summary": "Get list of roles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/role/{id}": {
+      "put": {
+        "operationId": "RoleController_put",
+        "summary": "Update role data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutRoleDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new role",
+                  "value": {
+                    "code": "super_admin",
+                    "name": "Super Administrator",
+                    "description": "Able to access everything",
+                    "permissionIds": []
+                  }
+                },
+                "b": {
+                  "summary": "Failed with invalid password",
+                  "value": {
+                    "code": "admin",
+                    "name": "Administrator",
+                    "description": "Access most of application features",
+                    "permissionIds": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "RoleController_delete",
+        "summary": "Get list of roles",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "RoleController_detail",
+        "summary": "Get role detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/permission": {
+      "post": {
+        "operationId": "PermissionController_post",
+        "summary": "Creates new permission",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostPermissionDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new permission",
+                  "value": {
+                    "feature": "User",
+                    "action": "create"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "permission"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PermissionController_get",
+        "summary": "Get list of permissions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "permission"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/permission/{id}": {
+      "put": {
+        "operationId": "PermissionController_put",
+        "summary": "Update permission data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutPermissionDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new permission",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "name": "bruce_banner",
+                    "password": "Password123$"
+                  }
+                },
+                "b": {
+                  "summary": "Failed with invalid password",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "name": "bruce_banner",
+                    "password": "q12345"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "permission"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "PermissionController_delete",
+        "summary": "Get list of permissions",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "permission"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PermissionController_detail",
+        "summary": "Get permission detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "permission"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/movie": {
+      "post": {
+        "operationId": "MovieController_post",
+        "summary": "Creates new movie",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PostMovieDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new movie",
+                  "value": {
+                    "code": "MV001",
+                    "title": "Movie Example",
+                    "rating": 5,
+                    "runTime": 7200,
+                    "genre": "Horror",
+                    "releaseDate": "2022-12-31T07:53:31.487Z",
+                    "actors": "Brad Pitt;Leonardo",
+                    "actresses": "Angelina Jolie;Emma",
+                    "description": "Nice Movie",
+                    "type": "now_playing",
+                    "picture": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "movie"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "MovieController_get",
+        "summary": "Get list of movies",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "movie"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/movie/{id}": {
+      "put": {
+        "operationId": "MovieController_put",
+        "summary": "Update movie data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PutMovieDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new movie",
+                  "value": {
+                    "title": "Change Movie Name Example"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "movie"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "MovieController_delete",
+        "summary": "Get list of movies",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "movie"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "MovieController_detail",
+        "summary": "Get movie detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "movie"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/product": {
+      "post": {
+        "operationId": "ProductController_post",
+        "summary": "Creates new product",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostProductDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "product"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "ProductController_get",
+        "summary": "Get list of products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "product"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/product/{id}": {
+      "put": {
+        "operationId": "ProductController_put",
+        "summary": "Update product data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutProductDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update product name",
+                  "value": {
+                    "name": "Product Mall BCD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "product"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "ProductController_delete",
+        "summary": "Get list of products",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "product"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "ProductController_detail",
+        "summary": "Get product detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "product"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/theater": {
+      "post": {
+        "operationId": "TheaterController_post",
+        "summary": "Creates new theater",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostTheaterDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new theater",
+                  "value": {
+                    "code": "TH001",
+                    "name": "Theater Mall ABC",
+                    "street": "Jln. Sudirman",
+                    "city": "Jakarta",
+                    "zipCode": "16901",
+                    "province": "DKI Jakarta",
+                    "phone": "+62812121212",
+                    "bankName": "BCA",
+                    "bankAccount": "12366781",
+                    "aCName": "th_mall_abc"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "theater"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "TheaterController_get",
+        "summary": "Get list of theaters",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "theater"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/theater/{id}": {
+      "put": {
+        "operationId": "TheaterController_put",
+        "summary": "Update theater data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutTheaterDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update theater name",
+                  "value": {
+                    "name": "Theater Mall BCD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "theater"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "TheaterController_delete",
+        "summary": "Get list of theaters",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "theater"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "TheaterController_detail",
+        "summary": "Get theater detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "theater"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/studio": {
+      "post": {
+        "operationId": "StudioController_post",
+        "summary": "Creates new studio",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostStudioDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new studio",
+                  "value": {
+                    "code": "ST001",
+                    "name": "Studio A",
+                    "maxSeats": 30,
+                    "seatChart": "Jakarta"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "studio"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "StudioController_get",
+        "summary": "Get list of studios",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "studio"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/studio/{id}": {
+      "put": {
+        "operationId": "StudioController_put",
+        "summary": "Update studio data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutStudioDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update studio name",
+                  "value": {
+                    "name": "Studio Mall BCD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "studio"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "StudioController_delete",
+        "summary": "Get list of studios",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "studio"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "StudioController_detail",
+        "summary": "Get studio detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "studio"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/seat": {
+      "post": {
+        "operationId": "SeatController_post",
+        "summary": "Creates new seat",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostSeatDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new seat",
+                  "value": {
+                    "number": 1,
+                    "name": "A1",
+                    "studioId": "13123211233"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "seat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "SeatController_get",
+        "summary": "Get list of seats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "seat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/seat/{id}": {
+      "put": {
+        "operationId": "SeatController_put",
+        "summary": "Update seat data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutSeatDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update seat name",
+                  "value": {
+                    "name": "Seat Mall BCD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "seat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "SeatController_delete",
+        "summary": "Get list of seats",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "seat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "SeatController_detail",
+        "summary": "Get seat detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "seat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/screening": {
+      "post": {
+        "operationId": "ScreeningController_post",
+        "summary": "Creates new screening",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostScreeningDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new screening",
+                  "value": {
+                    "date": "ST001",
+                    "movieId": "Screening A",
+                    "studioId": "30"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "screening"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "ScreeningController_get",
+        "summary": "Get list of screenings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "screening"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/screening/{id}": {
+      "put": {
+        "operationId": "ScreeningController_put",
+        "summary": "Update screening data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutScreeningDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update screening name",
+                  "value": {
+                    "name": "Screening Mall BCD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "screening"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "ScreeningController_delete",
+        "summary": "Get list of screenings",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "screening"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "ScreeningController_detail",
+        "summary": "Get screening detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "screening"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/pricing": {
+      "post": {
+        "operationId": "PricingController_post",
+        "summary": "Creates new pricing",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostPricingDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new pricing",
+                  "value": {
+                    "weekday": "monday",
+                    "studioId": "13123211233",
+                    "price": 10000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "pricing"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PricingController_get",
+        "summary": "Get list of pricings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "pricing"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/pricing/{id}": {
+      "put": {
+        "operationId": "PricingController_put",
+        "summary": "Update pricing data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutPricingDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update pricing name",
+                  "value": {
+                    "name": "Pricing Mall BCD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "pricing"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "PricingController_delete",
+        "summary": "Get list of pricings",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "pricing"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PricingController_detail",
+        "summary": "Get pricing detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "pricing"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/tax": {
+      "post": {
+        "operationId": "TaxController_post",
+        "summary": "Creates new tax",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostTaxDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new tax",
+                  "value": {
+                    "name": "PPh",
+                    "rate": 12.5,
+                    "description": "Pajak"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "tax"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "TaxController_get",
+        "summary": "Get list of taxs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "tax"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/tax/{id}": {
+      "put": {
+        "operationId": "TaxController_put",
+        "summary": "Update tax data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutTaxDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update tax name",
+                  "value": {
+                    "name": "Tax Mall BCD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "tax"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "TaxController_delete",
+        "summary": "Get list of taxs",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "tax"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "TaxController_detail",
+        "summary": "Get tax detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "tax"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/payment": {
+      "post": {
+        "operationId": "PaymentController_post",
+        "summary": "Creates new payment",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostPaymentDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new payment",
+                  "value": {
+                    "comment": "create",
+                    "amount": 12000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PaymentController_get",
+        "summary": "Get list of payments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/payment/{id}": {
+      "put": {
+        "operationId": "PaymentController_put",
+        "summary": "Update payment data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutPaymentDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success update payment name",
+                  "value": {
+                    "status": "settled"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "PaymentController_delete",
+        "summary": "Get list of payments",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PaymentController_detail",
+        "summary": "Get payment detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/payment/type": {
+      "post": {
+        "operationId": "PaymentTypeController_post",
+        "summary": "Creates new payment type",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostPaymentTypeDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new payment type",
+                  "value": {
+                    "code": "BRI001",
+                    "name": "BRI QRIS Main",
+                    "description": "Main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment/type"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PaymentTypeController_get",
+        "summary": "Get list of payments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment/type"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/payment/type/{id}": {
+      "put": {
+        "operationId": "PaymentTypeController_put",
+        "summary": "Update payment type data",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutPaymentTypeDto"
+              },
+              "examples": {
+                "a": {
+                  "summary": "Success create new payment type",
+                  "value": {
+                    "email": "bruce_banner@yopmail.com",
+                    "name": "bruce_banner",
+                    "password": "Password123$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment/type"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "PaymentTypeController_delete",
+        "summary": "Get list of payments",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment/type"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "PaymentTypeController_detail",
+        "summary": "Get payment detail by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payment/type"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Mol API Swagger",
+    "description": "Mol backend API Open API documentation",
+    "version": "0.0.1",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "BaseResponse": {
+        "type": "object",
+        "properties": {}
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Login username"
+          },
+          "password": {
+            "type": "string",
+            "description": "Login password"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Your user id"
+          },
+          "username": {
+            "type": "string",
+            "description": "Your user name"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Your user phone number"
+          },
+          "email": {
+            "type": "string",
+            "description": "Your email"
+          },
+          "password": {
+            "type": "string",
+            "description": "Your password"
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "phone",
+          "email",
+          "password"
+        ]
+      },
+      "PostUserDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Your user name"
+          },
+          "email": {
+            "type": "string",
+            "description": "Your email"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Your user phone number"
+          },
+          "password": {
+            "type": "string",
+            "description": "Your password"
+          },
+          "avatar": {
+            "type": "string",
+            "format": "binary",
+            "description": "User avatar"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "User first name"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "User last name"
+          },
+          "roleId": {
+            "type": "string",
+            "description": "User role"
+          }
+        },
+        "required": [
+          "username",
+          "email",
+          "phone",
+          "password",
+          "avatar",
+          "firstName",
+          "lastName",
+          "roleId"
+        ]
+      },
+      "PutUserDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Your user name"
+          },
+          "email": {
+            "type": "string",
+            "description": "Your email"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Your user phone number"
+          },
+          "password": {
+            "type": "string",
+            "description": "Your password"
+          },
+          "avatar": {
+            "type": "string",
+            "format": "binary",
+            "description": "User avatar"
+          },
+          "roleId": {
+            "type": "string",
+            "description": "User role"
+          }
+        },
+        "required": [
+          "username",
+          "email",
+          "phone",
+          "password",
+          "avatar",
+          "roleId"
+        ]
+      },
+      "PostRoleDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Role code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Role name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Role description"
+          },
+          "permissionIds": {
+            "description": "Role permissions",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "description",
+          "permissionIds"
+        ]
+      },
+      "PutRoleDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Role code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Role name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Role description"
+          },
+          "permissionIds": {
+            "description": "Role permissions",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "description",
+          "permissionIds"
+        ]
+      },
+      "PostPermissionDto": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "description": "Permission for feature"
+          },
+          "action": {
+            "type": "string",
+            "description": "Permission for action"
+          }
+        },
+        "required": [
+          "feature",
+          "action"
+        ]
+      },
+      "PutPermissionDto": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "description": "Permission for feature"
+          },
+          "action": {
+            "type": "string",
+            "description": "Permission for action"
+          }
+        },
+        "required": [
+          "feature",
+          "action"
+        ]
+      },
+      "PostMovieDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Movie code"
+          },
+          "title": {
+            "type": "string",
+            "description": "Movie title"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Movie rating"
+          },
+          "runTime": {
+            "type": "number",
+            "description": "Movie run time"
+          },
+          "genre": {
+            "type": "string",
+            "description": "Movie genre"
+          },
+          "releaseDate": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Movie release date"
+          },
+          "actors": {
+            "type": "string",
+            "description": "Movie actors"
+          },
+          "actresses": {
+            "type": "string",
+            "description": "Movie actresses"
+          },
+          "description": {
+            "type": "string",
+            "description": "Movie description"
+          },
+          "type": {
+            "type": "string",
+            "description": "Movie type"
+          },
+          "picture": {
+            "type": "string",
+            "format": "binary",
+            "description": "Movie picture"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "rating",
+          "runTime",
+          "genre",
+          "releaseDate",
+          "actors",
+          "actresses",
+          "description",
+          "type",
+          "picture"
+        ]
+      },
+      "PutMovieDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Movie code"
+          },
+          "title": {
+            "type": "string",
+            "description": "Movie title"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Movie rating"
+          },
+          "runTime": {
+            "type": "number",
+            "description": "Movie run time"
+          },
+          "genre": {
+            "type": "string",
+            "description": "Movie genre"
+          },
+          "releaseDate": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Movie release date"
+          },
+          "actors": {
+            "description": "Movie actors",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actresses": {
+            "description": "Movie actresses",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "Movie description"
+          },
+          "picture": {
+            "type": "string",
+            "format": "binary",
+            "description": "Movie picture"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "rating",
+          "runTime",
+          "genre",
+          "releaseDate",
+          "actors",
+          "actresses",
+          "description",
+          "picture"
+        ]
+      },
+      "PostProductDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Product code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Product description"
+          },
+          "purchasePrice": {
+            "type": "number",
+            "description": "Product purchase price"
+          },
+          "uom": {
+            "type": "string",
+            "description": "Product unit of measurement"
+          },
+          "priceList": {
+            "type": "string",
+            "description": "Product price list"
+          },
+          "qty": {
+            "type": "string",
+            "description": "Product quantity"
+          },
+          "reorderLevel": {
+            "type": "string",
+            "description": "Product reorder level"
+          },
+          "status": {
+            "type": "string",
+            "description": "Product status"
+          },
+          "picture": {
+            "type": "string",
+            "format": "binary",
+            "description": "Movie picture"
+          },
+          "taxId": {
+            "type": "string",
+            "description": "Product tax id"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "description",
+          "purchasePrice",
+          "uom",
+          "priceList",
+          "qty",
+          "reorderLevel",
+          "status",
+          "picture",
+          "taxId"
+        ]
+      },
+      "PutProductDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Product code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Product description"
+          },
+          "purchasePrice": {
+            "type": "number",
+            "description": "Product purchase price"
+          },
+          "uom": {
+            "type": "string",
+            "description": "Product unit of measurement"
+          },
+          "priceList": {
+            "type": "string",
+            "description": "Product price list"
+          },
+          "qty": {
+            "type": "string",
+            "description": "Product quantity"
+          },
+          "reorderLevel": {
+            "type": "string",
+            "description": "Product reorder level"
+          },
+          "status": {
+            "type": "string",
+            "description": "Product status"
+          },
+          "picture": {
+            "type": "string",
+            "format": "binary",
+            "description": "Movie picture"
+          },
+          "taxId": {
+            "type": "string",
+            "description": "Product tax id"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "description",
+          "purchasePrice",
+          "uom",
+          "priceList",
+          "qty",
+          "reorderLevel",
+          "status",
+          "picture",
+          "taxId"
+        ]
+      },
+      "PostTheaterDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Theater code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Theater name"
+          },
+          "street": {
+            "type": "string",
+            "description": "Theater street"
+          },
+          "city": {
+            "type": "string",
+            "description": "Theater city"
+          },
+          "zipCode": {
+            "type": "string",
+            "description": "Theater zip code"
+          },
+          "province": {
+            "type": "string",
+            "description": "Theater province"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Theater phone number"
+          },
+          "bankName": {
+            "type": "string",
+            "description": "Theater bank name"
+          },
+          "bankAccount": {
+            "type": "string",
+            "description": "Theater bank account"
+          },
+          "aCName": {
+            "type": "string",
+            "description": "Theater AC name"
+          },
+          "databaseName": {
+            "type": "string",
+            "description": "Theater database name"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "street",
+          "city",
+          "zipCode",
+          "province",
+          "phone",
+          "bankName",
+          "bankAccount",
+          "aCName",
+          "databaseName"
+        ]
+      },
+      "PutTheaterDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Theater code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Theater name"
+          },
+          "street": {
+            "type": "string",
+            "description": "Theater street"
+          },
+          "city": {
+            "type": "string",
+            "description": "Theater city"
+          },
+          "zipCode": {
+            "type": "string",
+            "description": "Theater zip code"
+          },
+          "province": {
+            "type": "string",
+            "description": "Theater province"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Theater phone number"
+          },
+          "bankName": {
+            "type": "string",
+            "description": "Theater bank name"
+          },
+          "bankAccount": {
+            "type": "string",
+            "description": "Theater bank account"
+          },
+          "aCName": {
+            "type": "string",
+            "description": "Theater AC name"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "street",
+          "city",
+          "zipCode",
+          "province",
+          "phone",
+          "bankName",
+          "bankAccount",
+          "aCName"
+        ]
+      },
+      "PostStudioDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Studio code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Studio name"
+          },
+          "maxSeats": {
+            "type": "number",
+            "description": "Studio maximum seats"
+          },
+          "seatChart": {
+            "type": "string",
+            "description": "Studio seat chart"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "maxSeats",
+          "seatChart"
+        ]
+      },
+      "PutStudioDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Studio code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Studio name"
+          },
+          "maxSeats": {
+            "type": "number",
+            "description": "Studio maximum seats"
+          },
+          "seatChart": {
+            "type": "string",
+            "description": "Studio seat chart"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "maxSeats",
+          "seatChart"
+        ]
+      },
+      "PostSeatDto": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "number",
+            "description": "Seat number"
+          },
+          "name": {
+            "type": "string",
+            "description": "Seat name"
+          },
+          "studioId": {
+            "type": "string",
+            "description": "Seat studio id"
+          }
+        },
+        "required": [
+          "number",
+          "name",
+          "studioId"
+        ]
+      },
+      "PutSeatDto": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "number",
+            "description": "Seat number"
+          },
+          "name": {
+            "type": "string",
+            "description": "Seat name"
+          },
+          "studioId": {
+            "type": "string",
+            "description": "Seat studio id"
+          }
+        },
+        "required": [
+          "number",
+          "name",
+          "studioId"
+        ]
+      },
+      "PostScreeningDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Screening date"
+          },
+          "movieId": {
+            "type": "string",
+            "description": "Screening movie id"
+          },
+          "studioId": {
+            "type": "string",
+            "description": "Screening studio id"
+          }
+        },
+        "required": [
+          "date",
+          "movieId",
+          "studioId"
+        ]
+      },
+      "PutScreeningDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Screening date"
+          },
+          "movieId": {
+            "type": "string",
+            "description": "Screening movie id"
+          },
+          "studioId": {
+            "type": "string",
+            "description": "Screening studio id"
+          }
+        },
+        "required": [
+          "date",
+          "movieId",
+          "studioId"
+        ]
+      },
+      "PostPricingDto": {
+        "type": "object",
+        "properties": {
+          "weekday": {
+            "type": "string",
+            "description": "Pricing weekday"
+          },
+          "studioId": {
+            "type": "string",
+            "description": "Pricing studio"
+          },
+          "price": {
+            "type": "number",
+            "description": "Pricing price"
+          }
+        },
+        "required": [
+          "weekday",
+          "studioId",
+          "price"
+        ]
+      },
+      "PutPricingDto": {
+        "type": "object",
+        "properties": {
+          "weekday": {
+            "type": "string",
+            "description": "Pricing weekday"
+          },
+          "studioId": {
+            "type": "string",
+            "description": "Pricing studio"
+          },
+          "price": {
+            "type": "number",
+            "description": "Pricing price"
+          }
+        },
+        "required": [
+          "weekday",
+          "studioId",
+          "price"
+        ]
+      },
+      "PostTaxDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Tax name"
+          },
+          "rate": {
+            "type": "number",
+            "description": "Tax rate"
+          },
+          "description": {
+            "type": "string",
+            "description": "Tax description"
+          }
+        },
+        "required": [
+          "name",
+          "rate",
+          "description"
+        ]
+      },
+      "PutTaxDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Tax name"
+          },
+          "rate": {
+            "type": "string",
+            "description": "Tax rate"
+          },
+          "description": {
+            "type": "string",
+            "description": "Tax description"
+          }
+        },
+        "required": [
+          "name",
+          "rate",
+          "description"
+        ]
+      },
+      "PostPaymentDto": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string",
+            "description": "Payment comment"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Payment amount"
+          },
+          "paymentTypeId": {
+            "type": "string",
+            "description": "Payment type"
+          }
+        },
+        "required": [
+          "comment",
+          "amount",
+          "paymentTypeId"
+        ]
+      },
+      "PutPaymentDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Payment code"
+          },
+          "status": {
+            "type": "string",
+            "description": "Payment status"
+          }
+        },
+        "required": [
+          "code",
+          "status"
+        ]
+      },
+      "PostPaymentTypeDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Payment type code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Payment type name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Payment type description"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "description"
+        ]
+      },
+      "PutPaymentTypeDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Payment type code"
+          },
+          "name": {
+            "type": "string",
+            "description": "Payment type name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Payment type description"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "description"
+        ]
+      }
+    }
+  }
+}
