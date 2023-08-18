@@ -11,12 +11,7 @@ import { text } from 'src/constant/text';
 import { UserDto } from 'src/dto/user.dto';
 import { getLocalUser, getUser } from 'src/utils/request';
 import { BaseResponse } from 'src/utils/response';
-import {
-  LoginDto,
-  LoginResponseDto,
-  RefreshDto,
-  RegisterDto,
-} from './auth.dto';
+import { LoginDto, LoginResponseDto, RegisterDto } from './auth.dto';
 import { AuthService } from './auth.service';
 import { SessionGuard } from './session.guard';
 import { LocalGuard } from './local.guard';
@@ -49,9 +44,11 @@ export class AuthController {
   })
   @ApiResponse({ type: BaseResponse<LoginResponseDto>, status: 200 })
   @Post('login')
-  async login(): Promise<BaseResponse<LoginResponseDto>> {
+  async login(@Req() req: Request): Promise<BaseResponse<LoginResponseDto>> {
     // Logic in LocalGuard
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, {
+      user: req['session'].passport.user,
+    });
   }
 
   @UseGuards(SessionGuard)
@@ -61,7 +58,7 @@ export class AuthController {
   async logout(@Req() req: Request): Promise<BaseResponse<void>> {
     req['session'].destroy();
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
 
   @ApiOperation({ summary: 'Register new user' })
@@ -92,6 +89,6 @@ export class AuthController {
   @Post('register')
   async register(@Body() body: RegisterDto): Promise<BaseResponse<UserDto>> {
     const result = await this.authService.register(body);
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

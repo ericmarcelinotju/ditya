@@ -53,7 +53,7 @@ export class RoleController {
   async post(@Body() body: PostRoleDto): Promise<BaseResponse<RoleDto>> {
     const result = await this.roleService.create(body);
 
-    return new BaseResponse<RoleDto>(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse<RoleDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -91,7 +91,7 @@ export class RoleController {
   ): Promise<BaseResponse<RoleDto>> {
     const result = await this.roleService.update(id, body);
 
-    return new BaseResponse<RoleDto>(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse<RoleDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -105,7 +105,7 @@ export class RoleController {
   ): Promise<BaseResponse<PagingResponse<RoleDto>>> {
     const result = await this.roleService.read(body);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -117,7 +117,7 @@ export class RoleController {
   async delete(@Param('id') id: string): Promise<BaseResponse<null>> {
     await this.roleService.remove(id);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
 
   @UseGuards(SessionGuard)
@@ -128,6 +128,6 @@ export class RoleController {
   @Get('/:id')
   async detail(@Param('id') id: string): Promise<BaseResponse<RoleDto>> {
     const result = await this.roleService.findOneById(id);
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

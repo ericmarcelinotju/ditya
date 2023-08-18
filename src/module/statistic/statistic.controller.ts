@@ -37,7 +37,7 @@ export class StatisticController {
   async user(@Req() req: Request): Promise<BaseResponse<UserStatisticDto>> {
     const result = await this.statisticService.getTotalUsers();
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -52,6 +52,6 @@ export class StatisticController {
   async order(@Req() req: Request): Promise<BaseResponse<OrderStatisticDto>> {
     const result = await this.statisticService.getTotalOrders();
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

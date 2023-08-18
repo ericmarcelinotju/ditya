@@ -6,13 +6,13 @@ import {
   HttpException,
   BadRequestException,
 } from '@nestjs/common';
-import { text } from 'src/constant/text';
-import { BaseResponse } from 'src/utils/response';
 import {
   CannotCreateEntityIdMapError,
   EntityNotFoundError,
   QueryFailedError,
 } from 'typeorm';
+import { text } from 'src/constant/text';
+import { BaseResponse } from 'src/utils/response';
 
 @Catch()
 export default class AllExceptionFilter implements ExceptionFilter {
@@ -46,7 +46,6 @@ export default class AllExceptionFilter implements ExceptionFilter {
     const resp = new BaseResponse<string>(
       httpStatus,
       text.RESPONSE_FAILED,
-      null,
       errMessage,
     );
     response.status(httpStatus).json(resp);

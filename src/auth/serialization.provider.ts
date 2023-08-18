@@ -10,18 +10,14 @@ export class AuthSerializer extends PassportSerializer {
   constructor(private readonly userService: UserService) {
     super();
   }
-  serializeUser(
-    user: UserEntity,
-    done: (err: Error, user: { id: string; roleCode: string }) => void,
-  ) {
-    done(null, { id: user.id, roleCode: user.role.code });
+  serializeUser(user: UserEntity, done: (err: Error, user: UserDto) => void) {
+    done(null, new UserDto(user));
   }
 
   async deserializeUser(
-    payload: { id: string; roleCode: string },
+    payload: UserDto,
     done: (err: Error, user: Omit<UserDto, 'password'>) => void,
   ) {
-    const user = await this.userService.findOneById(payload.id);
-    done(null, user);
+    done(null, payload);
   }
 }

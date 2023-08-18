@@ -51,7 +51,6 @@ export class ProductCategoryController {
     return new BaseResponse<ProductCategoryDto>(
       200,
       text.RESPONSE_SUCCESS,
-      null,
       result,
     );
   }
@@ -82,7 +81,6 @@ export class ProductCategoryController {
     return new BaseResponse<ProductCategoryDto>(
       200,
       text.RESPONSE_SUCCESS,
-      null,
       result,
     );
   }
@@ -99,7 +97,7 @@ export class ProductCategoryController {
   ): Promise<BaseResponse<PagingResponse<ProductCategoryDto>>> {
     const result = await this.productService.read(body);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -111,6 +109,6 @@ export class ProductCategoryController {
   async delete(@Param('id') id: string): Promise<BaseResponse<null>> {
     await this.productService.remove(id);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
 }

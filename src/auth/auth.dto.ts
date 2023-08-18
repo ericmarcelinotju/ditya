@@ -21,14 +21,6 @@ export class LoginDto extends BaseDto {
 }
 
 export class LoginResponseDto extends BaseDto {
-  @Expose()
-  @ApiProperty({ description: 'JWT Access Token' })
-  accessToken: string;
-
-  @Exclude()
-  @ApiProperty({ description: 'JWT Refresh Token' })
-  refreshToken: string;
-
   @Type(() => UserDto)
   @ApiProperty({ description: 'Logged in user information' })
   user: UserDto;
@@ -55,10 +47,4 @@ export class RegisterDto extends BaseDto {
   @IsSameAs('password')
   @ApiProperty({ description: 'Your password' })
   confirmPassword: string;
-}
-
-export class RefreshDto extends BaseDto {
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Refresh token' })
-  refreshToken: string;
 }

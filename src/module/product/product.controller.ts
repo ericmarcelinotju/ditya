@@ -58,12 +58,7 @@ export class ProductController {
       }
       const result = await this.productService.create(body);
 
-      return new BaseResponse<ProductDto>(
-        200,
-        text.RESPONSE_SUCCESS,
-        null,
-        result,
-      );
+      return new BaseResponse<ProductDto>(200, text.RESPONSE_SUCCESS, result);
     } catch (err) {
       if (image) {
         unlinkSync(image.path);
@@ -119,12 +114,7 @@ export class ProductController {
       }
     } catch {}
 
-    return new BaseResponse<ProductDto>(
-      200,
-      text.RESPONSE_SUCCESS,
-      null,
-      result,
-    );
+    return new BaseResponse<ProductDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @ApiOperation({ summary: 'Get list of products' })
@@ -139,7 +129,7 @@ export class ProductController {
   ): Promise<BaseResponse<PagingResponse<ProductDto>>> {
     const result = await this.productService.read(body);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -151,7 +141,7 @@ export class ProductController {
   async delete(@Param('id') id: string): Promise<BaseResponse<null>> {
     await this.productService.remove(id);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
 
   @ApiOperation({ summary: 'Get product detail by id' })
@@ -160,6 +150,6 @@ export class ProductController {
   @Get('/:id')
   async detail(@Param('id') id: string): Promise<BaseResponse<ProductDto>> {
     const result = await this.productService.findOneById(id);
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

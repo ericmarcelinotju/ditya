@@ -58,12 +58,7 @@ export class PermissionController {
   ): Promise<BaseResponse<PermissionDto>> {
     const result = await this.permissionService.create(body);
 
-    return new BaseResponse<PermissionDto>(
-      200,
-      text.RESPONSE_SUCCESS,
-      null,
-      result,
-    );
+    return new BaseResponse<PermissionDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -99,12 +94,7 @@ export class PermissionController {
   ): Promise<BaseResponse<PermissionDto>> {
     const result = await this.permissionService.update(id, body);
 
-    return new BaseResponse<PermissionDto>(
-      200,
-      text.RESPONSE_SUCCESS,
-      null,
-      result,
-    );
+    return new BaseResponse<PermissionDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -121,7 +111,7 @@ export class PermissionController {
   ): Promise<BaseResponse<PagingResponse<PermissionDto>>> {
     const result = await this.permissionService.read(body);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -133,7 +123,7 @@ export class PermissionController {
   async delete(@Param('id') id: string): Promise<BaseResponse<null>> {
     await this.permissionService.remove(id);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
 
   @UseGuards(SessionGuard)
@@ -144,6 +134,6 @@ export class PermissionController {
   @Get('/:id')
   async detail(@Param('id') id: string): Promise<BaseResponse<PermissionDto>> {
     const result = await this.permissionService.findOneById(id);
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

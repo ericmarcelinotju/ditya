@@ -80,12 +80,7 @@ export class UserController {
       }
       const result = await this.userService.create(body);
 
-      return new BaseResponse<UserDto>(
-        200,
-        text.RESPONSE_SUCCESS,
-        null,
-        result,
-      );
+      return new BaseResponse<UserDto>(200, text.RESPONSE_SUCCESS, result);
     } catch (err) {
       if (avatar) {
         unlinkSync(avatar.path);
@@ -156,7 +151,7 @@ export class UserController {
       }
     } catch {}
 
-    return new BaseResponse<UserDto>(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse<UserDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -170,7 +165,7 @@ export class UserController {
   ): Promise<BaseResponse<PagingResponse<UserDto>>> {
     const result = await this.userService.read(body);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
@@ -182,7 +177,7 @@ export class UserController {
   async delete(@Param('id') id: string): Promise<BaseResponse<null>> {
     await this.userService.remove(id);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
 
   @UseGuards(SessionGuard)
@@ -193,6 +188,6 @@ export class UserController {
   @Get('/:id')
   async detail(@Param('id') id: string): Promise<BaseResponse<UserDto>> {
     const result = await this.userService.findOneById(id);
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null, result);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

@@ -1,24 +1,15 @@
 export class BaseResponse<T> {
   code: number;
-  message: string;
-  displayMessage: string;
-  result: T;
+  status: string;
+  data: T;
+  accessTime: Date;
 
-  constructor(
-    statusCode: number,
-    message: string,
-    displayMessage: string,
-    result: T,
-  ) {
+  constructor(statusCode: number, status: string, data: T) {
     this.code = statusCode;
-    this.message = message;
+    this.status = status;
 
-    if (displayMessage) {
-      this.displayMessage = displayMessage;
-    }
-
-    if (result != null) {
-      this.result = result;
+    if (data != null) {
+      this.data = data;
     }
   }
 }

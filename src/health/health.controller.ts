@@ -13,7 +13,7 @@ export class HealthController {
   @ApiResponse({ type: BaseResponse<any>, status: 200 })
   @Get('/health')
   async health(): Promise<BaseResponse<any>> {
-    return new BaseResponse<any>(200, text.RESPONSE_SUCCESS, null, {
+    return new BaseResponse<any>(200, text.RESPONSE_SUCCESS, {
       time: new Date(),
       version: process.env.npm_package_version,
       env: this.configService.get('NODE_ENV'),
