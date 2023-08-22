@@ -5,11 +5,13 @@ import { PermissionModule } from './permission/permission.module';
 import { ProductModule } from './product/product.module';
 import { ProductCategoryModule } from './product/category/category.module';
 import { StatisticModule } from './statistic/statistic.module';
+import { DivisionModule } from './division/division.module';
 
 @Module({
   imports: [
     UserModule,
     RoleModule,
+    DivisionModule,
     PermissionModule,
 
     ProductCategoryModule,

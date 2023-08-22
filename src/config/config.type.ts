@@ -5,5 +5,4 @@ export interface Config {
 
 export interface ProcessVariables {
   BASE_URL?: string;
-  npm_package_version?: string;
 }

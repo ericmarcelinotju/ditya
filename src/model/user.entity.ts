@@ -1,6 +1,7 @@
 import { Entity, Column, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { RoleEntity } from './role.entity';
+import { DivisionEntity } from './division.entity';
 
 @Entity({ name: 'tb_user' })
 export class UserEntity extends BaseEntity {
@@ -28,4 +29,8 @@ export class UserEntity extends BaseEntity {
   @ManyToOne(() => RoleEntity)
   @JoinColumn()
   role: RoleEntity;
+
+  @ManyToOne(() => DivisionEntity)
+  @JoinColumn()
+  division: DivisionEntity;
 }
