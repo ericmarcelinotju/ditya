@@ -6,6 +6,7 @@ import { UserEntity } from 'src/model/user.entity';
 import { RoleEntity } from 'src/model/role.entity';
 import * as dateUtils from 'src/utils/date';
 import { users } from './data';
+import { DivisionEntity } from 'src/model/division.entity';
 
 /**
  * Service dealing with user based operations.
@@ -73,12 +74,7 @@ export class UserSeederService {
  * @module
  */
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([
-      UserEntity,
-      RoleEntity,
-    ]),
-  ],
+  imports: [TypeOrmModule.forFeature([UserEntity, RoleEntity, DivisionEntity])],
   providers: [UserSeederService],
   exports: [UserSeederService],
 })

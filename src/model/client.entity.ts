@@ -14,17 +14,17 @@ export class ClientEntity extends BaseEntity {
 
   @Column()
   purchase_type: string;
-  
+
   @Column()
   business_unit: string;
 
   @Column()
   credit: number;
 
-  @Column()
+  @Column({ nullable: true })
   ticket_no: string;
 
-  @Column()
+  @Column({ nullable: true })
   field_coordinate: string;
 
 }

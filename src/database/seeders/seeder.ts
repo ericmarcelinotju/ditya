@@ -1,7 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { PermissionSeederService } from './permission/seed';
-import { ProductSeederService } from './product/seed';
-import { ProductCategorySeederService } from './product-category/seed';
 import { RoleSeederService } from './role/seed';
 import { UserSeederService } from './user/seed';
 
@@ -11,8 +9,6 @@ export class Seeder {
     private readonly userSeederService: UserSeederService,
     private readonly roleSeederService: RoleSeederService,
     private readonly permissionSeederService: PermissionSeederService,
-    private readonly productSeederService: ProductSeederService,
-    private readonly productCategorySeederService: ProductCategorySeederService,
   ) {}
   async seed() {
     try {
@@ -30,20 +26,6 @@ export class Seeder {
     }
 
     try {
-      await this.productCategories();
-      console.debug('Successfuly completed seeding product categories...');
-    } catch (err) {
-      console.error('Failed seeding product categories...');
-    }
-
-    try {
-      await this.products();
-      console.debug('Successfuly completed seeding products...');
-    } catch (err) {
-      console.error('Failed seeding products...', err);
-    }
-
-    try {
       await this.users();
       console.debug('Successfuly completed seeding users...');
     } catch (err) {
@@ -58,10 +40,10 @@ export class Seeder {
       .then((createdUsers) => {
         // Can also use this.logger.verbose('...');
         console.debug(
-          'No. of users created : ' +
-            // Remove all null values and return only created users.
+          `No. of users created : ${
             createdUsers.filter((nullValueOrCreated) => nullValueOrCreated)
-              .length,
+              .length
+          }`,
         );
         return Promise.resolve(true);
       })
@@ -93,37 +75,6 @@ export class Seeder {
             createdPermissions.filter(
               (nullValueOrCreated) => nullValueOrCreated,
             ).length,
-        );
-        return Promise.resolve(true);
-      })
-      .catch((error) => Promise.reject(error));
-  }
-
-  async productCategories() {
-    return await Promise.all(this.productCategorySeederService.create())
-      .then((createdProductCategories) => {
-        // Can also use this.logger.verbose('...');
-        console.debug(
-          'No. of product categories created : ' +
-            // Remove all null values and return only created users.
-            createdProductCategories.filter(
-              (nullValueOrCreated) => nullValueOrCreated,
-            ).length,
-        );
-        return Promise.resolve(true);
-      })
-      .catch((error) => Promise.reject(error));
-  }
-
-  async products() {
-    return await Promise.all(this.productSeederService.create())
-      .then((createdProducts) => {
-        // Can also use this.logger.verbose('...');
-        console.debug(
-          'No. of products created : ' +
-            // Remove all null values and return only created users.
-            createdProducts.filter((nullValueOrCreated) => nullValueOrCreated)
-              .length,
         );
         return Promise.resolve(true);
       })

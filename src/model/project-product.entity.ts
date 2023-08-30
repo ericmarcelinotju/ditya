@@ -1,11 +1,10 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
-import { UserEntity } from './user.entity';
 import { ProjectUpdateEntity } from './project-update.entity';
 import { ProductEntity } from './product.entity';
 
 @Entity({ name: 'project_product' })
-export class ProductProductsEntity extends BaseEntity {
+export class ProductProductEntity extends BaseEntity {
   @Column({ unique: true })
   id: string;
 
@@ -29,9 +28,9 @@ export class ProductProductsEntity extends BaseEntity {
 
   @ManyToOne(() => ProjectUpdateEntity)
   @JoinColumn()
-  project_updates: ProjectUpdateEntity;
+  project_update: ProjectUpdateEntity;
 
   @ManyToOne(() => ProductEntity)
   @JoinColumn()
-  products: ProductEntity;
+  product: ProductEntity;
 }

@@ -53,9 +53,6 @@ export class ProductController {
     @UploadedFile() image?: Express.Multer.File,
   ): Promise<BaseResponse<ProductDto>> {
     try {
-      if (image) {
-        body.image = image.path;
-      }
       const result = await this.productService.create(body);
 
       return new BaseResponse<ProductDto>(200, text.RESPONSE_SUCCESS, result);
@@ -90,29 +87,13 @@ export class ProductController {
     @Body() body: PutProductDto,
     @UploadedFile() image?: Express.Multer.File,
   ): Promise<BaseResponse<ProductDto>> {
-    let oldUser: ProductDto;
+    let oldProduct: ProductDto;
     let result: ProductDto;
-    if (body.image) {
-      body.image = body.image.replace(`${config.baseUrl}/`, '');
-    }
     try {
-      oldUser = await this.productService.findOneById(id);
-
-      if (image) {
-        body.image = image.path;
-      }
       result = await this.productService.update(id, body);
     } catch (err) {
-      if (image) {
-        unlinkSync(image.path);
-      }
       throw err;
     }
-    try {
-      if (image && oldUser.image && oldUser.image.length > 0) {
-        unlinkSync(oldUser.imagePath);
-      }
-    } catch {}
 
     return new BaseResponse<ProductDto>(200, text.RESPONSE_SUCCESS, result);
   }

@@ -5,8 +5,6 @@ import { Seeder } from './seeder';
 import { RoleSeederModule } from './role/seed';
 import { UserSeederModule } from './user/seed';
 import { PermissionSeederModule } from './permission/seed';
-import { ProductSeederModule } from './product/seed';
-import { ProductCategorySeederModule } from './product-category/seed';
 
 /**
  * Import and provide seeder classes.
@@ -34,8 +32,6 @@ import { ProductCategorySeederModule } from './product-category/seed';
     UserSeederModule,
     RoleSeederModule,
     PermissionSeederModule,
-    ProductSeederModule,
-    ProductCategorySeederModule,
   ],
   providers: [Seeder],
 })

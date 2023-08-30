@@ -1,6 +1,7 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { UserEntity } from './user.entity';
+import { ClientEntity } from './client.entity';
 
 @Entity({ name: 'projects' })
 export class ProjectEntity extends BaseEntity {
@@ -8,22 +9,20 @@ export class ProjectEntity extends BaseEntity {
   id: string;
 
   @Column()
-  number: number;
+  code: string;
 
   @Column()
   name: string;
 
   @Column()
   status: string;
-  
+
   @Column()
   source: string;
 
-  @Column()
-  user_id: string;
-
-  @Column()
-  client_id: string;
+  @ManyToOne(() => ClientEntity)
+  @JoinColumn()
+  client: ClientEntity;
 
   @ManyToOne(() => UserEntity)
   @JoinColumn()

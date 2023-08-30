@@ -2,7 +2,7 @@ import { Entity, Column, ManyToMany, JoinTable } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { PermissionEntity } from './permission.entity';
 
-@Entity({ name: 'tb_role' })
+@Entity({ name: 'roles' })
 export class RoleEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;
