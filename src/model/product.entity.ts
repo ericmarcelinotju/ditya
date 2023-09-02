@@ -1,4 +1,11 @@
-import { Entity, Column, ManyToOne, JoinColumn, ManyToMany } from 'typeorm';
+import {
+  Entity,
+  Column,
+  ManyToOne,
+  JoinColumn,
+  ManyToMany,
+  JoinTable,
+} from 'typeorm';
 import Decimal from 'decimal.js';
 import { BaseEntity } from 'src/utils/entities';
 import { currencyOptions } from './helper/currency.options';
@@ -30,6 +37,6 @@ export class ProductEntity extends BaseEntity {
   category: ProductCategoryEntity;
 
   @ManyToMany(() => VariantEntity, { cascade: true })
-  @JoinColumn()
+  @JoinTable()
   variants: VariantEntity[];
 }

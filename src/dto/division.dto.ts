@@ -1,7 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsNotEmpty,
-} from 'class-validator';
+import { IsNotEmpty } from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import { DivisionEntity } from 'src/model/division.entity';
@@ -14,7 +12,6 @@ export class PostDivisionDto extends BaseDto {
 }
 
 export class PutDivisionDto extends BaseDto {
-
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
   name?: string;
