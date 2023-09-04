@@ -1,8 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsNotEmpty,
-  IsOptional,
-} from 'class-validator';
+import { IsNotEmpty, IsOptional } from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import { DivisionEntity } from 'src/model/division.entity';
@@ -36,15 +33,14 @@ export class PostClientDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Company coordinates' })
-  field_coordiante: string;
-
+  field_coordiantes: string;
 }
 
 export class PutClientDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Company ID' })
   id: string;
-  
+
   @IsOptional()
   @ApiProperty({ description: 'Company name' })
   name: string;
@@ -71,7 +67,8 @@ export class PutClientDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Company coordinates' })
-  field_coordiante: string;}
+  field_coordiantes: string;
+}
 
 export class GetClientDto extends PagingRequest {}
 
@@ -86,9 +83,9 @@ export class ClientDto extends BaseDto {
     this.purchase_type = entity.purchase_type;
     this.credit = entity.credit;
     this.ticket_no = entity.ticket_no;
-    this.field_coordiante = entity.field_coordinate;
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.field_coordiantes = entity.field_coordinates;
+    this.createdAt = entity.createdAt;
+    this.updatedAt = entity.updatedAt;
   }
 
   @Expose() id: string;
@@ -96,11 +93,11 @@ export class ClientDto extends BaseDto {
   @Expose() company_type: string;
   @Expose() purchase_type: string;
   @Expose() business_unit: string;
-  @Expose() credit:number;
-  @Expose() ticket_no: string;
-  @Expose() field_coordiante: string;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() credit: number;
+  @Expose() ticket_no?: string;
+  @Expose() field_coordiantes?: string;
+  @Expose() createdAt: Date;
+  @Expose() updatedAt: Date;
 }
 
 export const dto2entity = async (
@@ -113,7 +110,7 @@ export const dto2entity = async (
   entity.business_unit = dto.business_unit;
   entity.credit = dto.credit;
   entity.ticket_no = dto.ticket_no;
-  entity.field_coordinate = dto.field_coordiante;
+  entity.field_coordinates = dto.field_coordiantes;
 
   return entity;
 };

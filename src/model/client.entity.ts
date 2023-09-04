@@ -25,6 +25,5 @@ export class ClientEntity extends BaseEntity {
   ticket_no: string;
 
   @Column({ nullable: true })
-  field_coordinate: string;
-
+  field_coordinates: string;
 }

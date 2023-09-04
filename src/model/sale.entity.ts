@@ -7,10 +7,10 @@ import { ClientEntity } from './client.entity';
 export class SaleEntity extends BaseEntity {
   @Column({ unique: true })
   id: string;
-  
+
   @Column()
   code: string;
-  
+
   @Column()
   name: string;
 
