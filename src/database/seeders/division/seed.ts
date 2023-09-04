@@ -32,7 +32,7 @@ export class DivisionSeederService {
   create(): Array<Promise<DivisionEntity>> {
     return divisions.map(async (division) => {
       return await this.divisionRepository
-        .findOneBy({ number: division.number })
+        .findOneBy({ code: division.code })
         .then(async (dbDivision) => {
           // We check if a division already exists.
           // If it does don't create a new one.
@@ -43,7 +43,7 @@ export class DivisionSeederService {
           const entity = new DivisionEntity();
 
           entity.name = division.name;
-          entity.number = division.number;
+          entity.code = division.code;
 
           return Promise.resolve(await this.divisionRepository.save(entity));
         })

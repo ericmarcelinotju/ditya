@@ -1,10 +1,10 @@
 export const divisions = [
   {
-    number: 'DVS001',
+    code: 'DVS001',
     name: 'Divisi 1',
   },
   {
-    number: 'DVS002',
+    code: 'DVS002',
     name: 'Divisi 2',
   },
 ];
