@@ -8,7 +8,7 @@ import { UserEntity } from './user.entity';
 @Entity({ name: 'project_costs' })
 export class ProjectCostEntity extends BaseEntity {
   @Column({ unique: true })
-  id: string; 
+  id: string;
 
   @Column()
   name: string;
