@@ -1,0 +1,60 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNotEmpty } from 'class-validator';
+import { Exclude, Expose } from 'class-transformer';
+import { BaseDto, PagingRequest } from 'src/utils/dto';
+import * as dateUtils from 'src/utils/date';
+import { VariantEntity } from 'src/model/variant.entity';
+import { VariantCategoryEntity } from 'src/model/variant-category.entity';
+
+export class PostVariantDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Variant name' })
+  name: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Variant category' })
+  categoryId: string;
+}
+
+export class PutVariantDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Variant name' })
+  name?: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Variant category' })
+  categoryId: string;
+}
+
+export class GetVariantDto extends PagingRequest {}
+
+@Exclude()
+export class VariantDto extends BaseDto {
+  constructor(entity: VariantEntity) {
+    super();
+
+    this.id = entity.id;
+    this.name = entity.name;
+    this.category = entity.category;
+    this.createdAt = entity.createdAt;
+    this.updatedAt = entity.updatedAt;
+  }
+
+  @Expose() id: string;
+  @Expose() name: string;
+  @Expose() category: VariantCategoryEntity;
+  @Expose() createdAt: Date;
+  @Expose() updatedAt: Date;
+}
+
+export const dto2entity = async (
+  dto: PostVariantDto | PutVariantDto,
+): Promise<VariantEntity> => {
+  const entity = new VariantEntity();
+  entity.name = dto.name;
+  if (dto.categoryId) {
+    entity.category = new VariantCategoryEntity();
+    entity.category.id = dto.categoryId;
+  }
+  return entity;
+};

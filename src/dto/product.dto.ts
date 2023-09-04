@@ -9,6 +9,7 @@ import { ProductEntity } from 'src/model/product.entity';
 import { ProductCategoryDto } from './product-category.dto';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { config } from 'src/config';
+import { VariantDto } from './variant.dto';
 
 export class PostProductDto extends BaseDto {
   @IsNotEmpty()
@@ -20,24 +21,13 @@ export class PostProductDto extends BaseDto {
   name: string;
 
   @ApiProperty({ description: 'Product description' })
-  description: string;
+  stock: number;
 
   @ApiProperty({ description: 'Product purchase price' })
-  purchasePrice: number;
+  cost: Decimal;
 
   @ApiProperty({ description: 'Product price list' })
-  listPrice: string;
-
-  @ApiProperty({ description: 'Product unit of measurement' })
-  uom: string;
-
-  @IsOptional()
-  @ApiProperty({
-    type: 'string',
-    format: 'binary',
-    description: 'Movie image',
-  })
-  image: string;
+  price: Decimal;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product category' })
@@ -45,41 +35,26 @@ export class PostProductDto extends BaseDto {
 }
 
 export class PutProductDto extends BaseDto {
-  @IsOptional()
+  @IsNotEmpty()
   @ApiProperty({ description: 'Product code' })
-  code?: string;
+  code: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @ApiProperty({ description: 'Product name' })
-  name?: string;
+  name: string;
 
-  @IsOptional()
   @ApiProperty({ description: 'Product description' })
-  description?: string;
+  stock: number;
 
-  @IsOptional()
   @ApiProperty({ description: 'Product purchase price' })
-  purchasePrice?: number;
+  cost: Decimal;
 
-  @IsOptional()
   @ApiProperty({ description: 'Product price list' })
-  listPrice?: string;
+  price: Decimal;
 
-  @IsOptional()
-  @ApiProperty({ description: 'Product unit of measurement' })
-  uom?: string;
-
-  @IsOptional()
-  @ApiProperty({
-    type: 'string',
-    format: 'binary',
-    description: 'Movie image',
-  })
-  image?: string;
-
-  @IsOptional()
+  @IsNotEmpty()
   @ApiProperty({ description: 'Product category' })
-  categoryId?: string;
+  categoryId: string;
 }
 
 export class GetProductDto extends PagingRequest {
@@ -96,17 +71,14 @@ export class ProductDto extends BaseDto {
     this.code = entity.code;
     this.name = entity.name;
     this.description = entity.description;
-    this.purchasePrice = formatCurrency(entity.purchasePrice);
-    this.purchasePriceNumber = entity.purchasePrice.toNumber();
-    this.listPrice = formatCurrency(entity.listPrice);
-    this.listPriceNumber = entity.listPrice.toNumber();
-    this.uom = entity.uom;
-    if (entity.image && entity.image.length > 0) {
-      this.image = `${config.baseUrl}/${entity.image}`;
-      this.imagePath = entity.image;
-    }
+    this.stock = entity.stock;
+    this.cost = entity.cost;
+    this.price = entity.price;
     if (entity.category) {
       this.category = entity.category;
+    }
+    if (entity.variants) {
+      this.variants = entity.variants;
     }
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
@@ -116,14 +88,11 @@ export class ProductDto extends BaseDto {
   @Expose() code: string;
   @Expose() name: string;
   @Expose() description: string;
-  @Expose() purchasePrice: string;
-  @Expose() purchasePriceNumber: number;
-  @Expose() listPrice: string;
-  @Expose() listPriceNumber: number;
-  @Expose() uom: string;
-  @Expose() image: string;
-  @Expose() imagePath: string;
+  @Expose() stock: number;
+  @Expose() price: Decimal;
+  @Expose() cost: Decimal;
   @Expose() category: ProductCategoryDto;
+  @Expose() variants: VariantDto[];
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
@@ -134,15 +103,9 @@ export const dto2entity = (
   const entity = new ProductEntity();
   entity.code = dto.code;
   entity.name = dto.name;
-  entity.description = dto.description;
-  entity.image = dto.image;
-  entity.uom = dto.uom;
-  if (dto.purchasePrice) {
-    entity.purchasePrice = new Decimal(dto.purchasePrice);
-  }
-  if (dto.listPrice) {
-    entity.listPrice = new Decimal(dto.listPrice);
-  }
+  entity.stock = dto.stock;
+  entity.price = dto.price;
+  entity.cost = dto.cost;
   if (dto.categoryId) {
     entity.category = new ProductCategoryEntity();
     entity.category.id = dto.categoryId;

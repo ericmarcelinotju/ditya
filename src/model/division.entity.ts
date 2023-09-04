@@ -1,10 +1,10 @@
 import { Entity, Column } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 
-@Entity({ name: 'tb_division' })
+@Entity({ name: 'divisions' })
 export class DivisionEntity extends BaseEntity {
   @Column({ unique: true })
-  number: string;
+  code: string;
 
   @Column()
   name: string;
