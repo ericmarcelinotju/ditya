@@ -44,7 +44,7 @@ export class DivisionController {
       a: {
         summary: 'Success create new division',
         value: {
-          number: 'DVS003',
+          code: 'DVS003',
           name: 'Division 3',
         } as PostDivisionDto,
       },

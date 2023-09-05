@@ -1,13 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { ForbiddenException } from '@nestjs/common/exceptions';
-import { ConfigService } from '@nestjs/config';
-import { JwtService } from '@nestjs/jwt';
 import { compare as compareHash } from 'bcrypt';
-import { PostUserDto, PutUserDto, UserDto } from 'src/dto/user.dto';
+import { PostUserDto, UserDto } from 'src/dto/user.dto';
 import { RoleService } from 'src/module/role/role.service';
 import { UserService } from 'src/module/user/user.service';
-import { AuthTokenDto, RegisterDto } from './auth.dto';
-import { AuthDto } from 'src/dto/auth.dto';
+import { RegisterDto } from './auth.dto';
 
 @Injectable()
 export class AuthService {

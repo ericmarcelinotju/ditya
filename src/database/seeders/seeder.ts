@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PermissionSeederService } from './permission/seed';
 import { RoleSeederService } from './role/seed';
 import { UserSeederService } from './user/seed';
+import { DivisionSeederService } from './division/seed';
 
 @Injectable()
 export class Seeder {
@@ -9,6 +10,7 @@ export class Seeder {
     private readonly userSeederService: UserSeederService,
     private readonly roleSeederService: RoleSeederService,
     private readonly permissionSeederService: PermissionSeederService,
+    private readonly divisionSeederService: DivisionSeederService,
   ) {}
   async seed() {
     try {
@@ -30,6 +32,13 @@ export class Seeder {
       console.debug('Successfuly completed seeding users...');
     } catch (err) {
       console.error('Failed seeding users...', err);
+    }
+
+    try {
+      await this.divisions();
+      console.debug('Successfuly completed seeding divisions...');
+    } catch (err) {
+      console.error('Failed seeding divisions...', err);
     }
 
     return;
@@ -75,6 +84,21 @@ export class Seeder {
             createdPermissions.filter(
               (nullValueOrCreated) => nullValueOrCreated,
             ).length,
+        );
+        return Promise.resolve(true);
+      })
+      .catch((error) => Promise.reject(error));
+  }
+
+  async divisions() {
+    return await Promise.all(this.divisionSeederService.create())
+      .then((createdDivisions) => {
+        // Can also use this.logger.verbose('...');
+        console.debug(
+          `No. of division created : ${
+            createdDivisions.filter((nullValueOrCreated) => nullValueOrCreated)
+              .length
+          }`,
         );
         return Promise.resolve(true);
       })

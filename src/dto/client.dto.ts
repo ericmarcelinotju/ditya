@@ -2,7 +2,6 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional } from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
-import { DivisionEntity } from 'src/model/division.entity';
 import * as dateUtils from 'src/utils/date';
 import { ClientEntity } from 'src/model/client.entity';
 
@@ -33,7 +32,11 @@ export class PostClientDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Company coordinates' })
+<<<<<<< Updated upstream
   field_coordiantes: string;
+=======
+  field_coordiante: string;
+>>>>>>> Stashed changes
 }
 
 export class PutClientDto extends BaseDto {
@@ -67,7 +70,7 @@ export class PutClientDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Company coordinates' })
-  field_coordiantes: string;
+  field_coordiante: string;
 }
 
 export class GetClientDto extends PagingRequest {}
@@ -94,10 +97,10 @@ export class ClientDto extends BaseDto {
   @Expose() purchase_type: string;
   @Expose() business_unit: string;
   @Expose() credit: number;
-  @Expose() ticket_no?: string;
-  @Expose() field_coordiantes?: string;
-  @Expose() createdAt: Date;
-  @Expose() updatedAt: Date;
+  @Expose() ticket_no: string;
+  @Expose() field_coordiante: string;
+  @Expose() createdAt: string;
+  @Expose() updatedAt: string;
 }
 
 export const dto2entity = async (
