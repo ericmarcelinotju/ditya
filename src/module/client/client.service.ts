@@ -1,46 +1,46 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { DivisionEntity } from 'src/model/division.entity';
+import { ClientEntity } from 'src/model/client.entity';
 import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import {
   dto2entity,
-  GetDivisionDto,
-  PostDivisionDto,
-  PutDivisionDto,
-  DivisionDto,
-} from 'src/dto/division.dto';
+  GetClientDto,
+  PostClientDto,
+  PutClientDto,
+  ClientDto,
+} from 'src/dto/client.dto';
 
 @Injectable()
 export class ClientService {
   constructor(
-    @InjectRepository(DivisionEntity)
-    private divisionRepository: Repository<DivisionEntity>,
+    @InjectRepository(ClientEntity)
+    private clientRepository: Repository<ClientEntity>,
   ) {}
 
-  async findOneById(id: string): Promise<DivisionDto> {
-    const entity = await this.divisionRepository.findOneOrFail({
+  async findOneById(id: string): Promise<ClientDto> {
+    const entity = await this.clientRepository.findOneOrFail({
       where: { id },
     });
-    return new DivisionDto(entity);
+    return new ClientDto(entity);
   }
 
   async remove(id: string): Promise<void> {
-    await this.divisionRepository.softDelete(id);
+    await this.clientRepository.softDelete(id);
   }
 
-  async create(dto: PostDivisionDto): Promise<DivisionDto> {
+  async create(dto: PostClientDto): Promise<ClientDto> {
     const entity = await dto2entity(dto);
 
-    await this.divisionRepository.save(entity);
-    return new DivisionDto(entity);
+    await this.clientRepository.save(entity);
+    return new ClientDto(entity);
   }
 
-  async read(dto: GetDivisionDto): Promise<PagingResponse<DivisionDto>> {
+  async read(dto: GetClientDto): Promise<PagingResponse<ClientDto>> {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
-    const list = await this.divisionRepository.find({
+    const list = await this.clientRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
@@ -48,13 +48,13 @@ export class ClientService {
       take: limit,
     });
 
-    const entities: DivisionDto[] = [];
+    const entities: ClientDto[] = [];
     for (let i = 0; i < list.length; i++) {
       const entity = list[i];
-      entities.push(new DivisionDto(entity));
+      entities.push(new ClientDto(entity));
     }
 
-    const totalItem = await this.divisionRepository.count({ where });
+    const totalItem = await this.clientRepository.count({ where });
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: entities,
@@ -66,10 +66,10 @@ export class ClientService {
     return out;
   }
 
-  async update(id: string, dto: PutDivisionDto): Promise<DivisionDto> {
+  async update(id: string, dto: PutClientDto): Promise<ClientDto> {
     const entity = await dto2entity(dto);
 
-    await this.divisionRepository.update(id, entity);
+    await this.clientRepository.update(id, entity);
     return await this.findOneById(id);
   }
 }

@@ -1,10 +1,10 @@
 import { Entity, Column } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 
-@Entity({ name: 'clients' })
+@Entity()
 export class ClientEntity extends BaseEntity {
   @Column({ unique: true })
-  id: string;
+  code: string;
 
   @Column()
   name: string;
@@ -16,14 +16,17 @@ export class ClientEntity extends BaseEntity {
   purchase_type: string;
 
   @Column()
-  business_unit: string;
-
-  @Column()
   credit: number;
 
-  @Column({ nullable: true })
-  ticket_no: string;
+  @Column('int', { array: true, nullable: true })
+  coordinates: number[];
 
   @Column({ nullable: true })
-  field_coordinates: string;
+  phone_number: string;
+
+  @Column({ nullable: true })
+  email: string;
+
+  @Column({ nullable: true })
+  website: string;
 }

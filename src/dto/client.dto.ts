@@ -1,5 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsPhoneNumber,
+  IsUrl,
+} from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
@@ -19,24 +25,27 @@ export class PostClientDto extends BaseDto {
   purchase_type: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Company business unit' })
-  business_unit: string;
-
-  @IsNotEmpty()
   @ApiProperty({ description: 'Company credit' })
   credit: number;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company ticket' })
-  ticket_no: string;
+  @ApiProperty({ description: 'Company coordinates' })
+  coordinates: number[];
 
   @IsOptional()
-  @ApiProperty({ description: 'Company coordinates' })
-<<<<<<< Updated upstream
-  field_coordiantes: string;
-=======
-  field_coordiante: string;
->>>>>>> Stashed changes
+  @IsPhoneNumber('ID')
+  @ApiProperty({ description: 'Company phone number' })
+  phone_number: string;
+
+  @IsOptional()
+  @IsEmail()
+  @ApiProperty({ description: 'Company email' })
+  email: string;
+
+  @IsOptional()
+  @IsUrl()
+  @ApiProperty({ description: 'Company website' })
+  website: string;
 }
 
 export class PutClientDto extends BaseDto {
@@ -57,20 +66,27 @@ export class PutClientDto extends BaseDto {
   purchase_type: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company business unit' })
-  business_unit: string;
-
-  @IsOptional()
   @ApiProperty({ description: 'Company credit' })
   credit: number;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company ticket' })
-  ticket_no: string;
+  @ApiProperty({ description: 'Company coordinates' })
+  coordinates: number[];
 
   @IsOptional()
-  @ApiProperty({ description: 'Company coordinates' })
-  field_coordiante: string;
+  @IsPhoneNumber('ID')
+  @ApiProperty({ description: 'Company phone number' })
+  phone_number: string;
+
+  @IsOptional()
+  @IsEmail()
+  @ApiProperty({ description: 'Company email' })
+  email: string;
+
+  @IsOptional()
+  @IsUrl()
+  @ApiProperty({ description: 'Company website' })
+  website: string;
 }
 
 export class GetClientDto extends PagingRequest {}
@@ -85,20 +101,23 @@ export class ClientDto extends BaseDto {
     this.company_type = entity.company_type;
     this.purchase_type = entity.purchase_type;
     this.credit = entity.credit;
-    this.ticket_no = entity.ticket_no;
-    this.field_coordiantes = entity.field_coordinates;
-    this.createdAt = entity.createdAt;
-    this.updatedAt = entity.updatedAt;
+    this.coordinates = entity.coordinates;
+    this.phone_number = entity.phone_number;
+    this.email = entity.email;
+    this.website = entity.website;
+    this.createdAt = dateUtils.toString(entity.createdAt);
+    this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
   @Expose() name: string;
   @Expose() company_type: string;
   @Expose() purchase_type: string;
-  @Expose() business_unit: string;
   @Expose() credit: number;
-  @Expose() ticket_no: string;
-  @Expose() field_coordiante: string;
+  @Expose() coordinates: number[];
+  @Expose() phone_number: string;
+  @Expose() email: string;
+  @Expose() website: string;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
@@ -110,10 +129,11 @@ export const dto2entity = async (
   entity.name = dto.name;
   entity.company_type = dto.company_type;
   entity.purchase_type = dto.purchase_type;
-  entity.business_unit = dto.business_unit;
   entity.credit = dto.credit;
-  entity.ticket_no = dto.ticket_no;
-  entity.field_coordinates = dto.field_coordiantes;
+  entity.coordinates = dto.coordinates;
+  entity.phone_number = dto.phone_number;
+  entity.email = dto.email;
+  entity.website = dto.website;
 
   return entity;
 };

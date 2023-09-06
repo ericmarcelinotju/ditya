@@ -9,8 +9,8 @@ dayjs.extend(duration);
 dayjs.extend(relativeTime);
 dayjs.extend(dayjsBusinessTime);
 
-export const format = (value: string, format: string): dayjs.Dayjs => {
-  return dayjs(value, format);
+export const toDate = (value: string, format = 'YYYY-MM-DDThh:mm:ss'): Date => {
+  return dayjs(value, format).toDate();
 };
 
 export const toString = (value: Date, format = 'DD MMMM YYYY'): string => {

@@ -8,15 +8,16 @@ import { ClientEntity } from 'src/model/client.entity';
 import { ProjectDto } from './project.dto';
 import { ClientDto } from './client.dto';
 import { ProjectEntity } from 'src/model/project.entity';
+import { formatCurrency } from 'src/utils/string';
 
 export class PostSaleDto extends BaseDto {
   @IsNotEmpty()
-  @ApiProperty({ description: 'Sale name' })
-  name: string;
+  @ApiProperty({ description: 'Sale code' })
+  code: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Sale Code' })
-  code: string;
+  @ApiProperty({ description: 'Sale note' })
+  note: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Sale Project' })
@@ -33,12 +34,16 @@ export class PutSaleDto extends BaseDto {
   id: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Sale name' })
-  name: string;
+  @ApiProperty({ description: 'Sale code' })
+  code: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Sale Code' })
-  code: string;
+  @ApiProperty({ description: 'Sale note' })
+  note: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Sale total price' })
+  total_price: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Sale Project' })
@@ -57,17 +62,19 @@ export class SaleDto extends BaseDto {
     super();
 
     this.id = entity.id;
-    this.name = entity.name;
     this.code = entity.code;
-    this.project = entity.project;
-    this.client = entity.client;
+    this.note = entity.note;
+    this.total_price = formatCurrency(entity.total_price);
+    this.project = new ProjectDto(entity.project);
+    this.client = new ClientDto(entity.client);
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
-  @Expose() name: string;
+  @Expose() note: string;
   @Expose() code: string;
+  @Expose() total_price: string;
   @Expose() project: ProjectDto;
   @Expose() client: ClientDto;
   @Expose() createdAt: string;
@@ -78,8 +85,8 @@ export const dto2entity = async (
   dto: PostSaleDto | PutSaleDto,
 ): Promise<SaleEntity> => {
   const entity = new SaleEntity();
-  entity.name = dto.name;
   entity.code = dto.code;
+  entity.note = dto.note;
   entity.project = new ProjectEntity();
   entity.project.id = dto.projectId;
   entity.client = new ClientEntity();

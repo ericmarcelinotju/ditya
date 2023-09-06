@@ -44,7 +44,7 @@ export class PutProjectDto extends BaseDto {
   source: string;
 }
 
-export class GetProjectDto extends PagingRequest { }
+export class GetProjectDto extends PagingRequest {}
 
 @Exclude()
 export class ProjectDto extends BaseDto {

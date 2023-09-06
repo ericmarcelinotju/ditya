@@ -1,9 +1,9 @@
-import { Entity, Column, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
+import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { RoleEntity } from './role.entity';
 import { DivisionEntity } from './division.entity';
 
-@Entity({ name: 'users' })
+@Entity()
 export class UserEntity extends BaseEntity {
   @Column({ unique: true })
   username: string;

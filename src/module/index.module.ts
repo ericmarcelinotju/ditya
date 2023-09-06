@@ -8,6 +8,7 @@ import { StatisticModule } from './statistic/statistic.module';
 import { DivisionModule } from './division/division.module';
 import { VariantCategoryModule } from './variant/category/category.module';
 import { VariantModule } from './variant/variant.module';
+import { ClientModule } from './client/client.module';
 
 @Module({
   imports: [
@@ -15,6 +16,8 @@ import { VariantModule } from './variant/variant.module';
     RoleModule,
     DivisionModule,
     PermissionModule,
+
+    ClientModule,
 
     VariantCategoryModule,
     VariantModule,

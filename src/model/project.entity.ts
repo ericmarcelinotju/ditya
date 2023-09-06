@@ -3,10 +3,9 @@ import { BaseEntity } from 'src/utils/entities';
 import { UserEntity } from './user.entity';
 import { ClientEntity } from './client.entity';
 
-@Entity({ name: 'projects' })
+@Entity()
 export class ProjectEntity extends BaseEntity {
-  @Column({ unique: true })
-  id: string;
+  
 
   @Column()
   code: string;

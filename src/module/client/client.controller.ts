@@ -20,111 +20,124 @@ import {
 } from '@nestjs/swagger';
 import { ClientService } from './client.service';
 import {
-  DivisionDto,
-  PostDivisionDto,
-  GetDivisionDto,
-  PutDivisionDto,
-} from 'src/dto/division.dto';
+  ClientDto,
+  PostClientDto,
+  GetClientDto,
+  PutClientDto,
+} from 'src/dto/client.dto';
 import { SessionGuard } from '../../auth/session.guard';
 import { BaseResponse } from 'src/utils/response';
 import { text } from 'src/constant/text';
 import { PagingResponse } from 'src/utils/dto';
 
-@ApiTags('division')
-@Controller('api/division')
-export class DivisionController {
-  constructor(private readonly divisionService: ClientService) {}
+@ApiTags('client')
+@Controller('api/client')
+export class ClientController {
+  constructor(private readonly clientService: ClientService) {}
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Creates new division' })
+  @ApiOperation({ summary: 'Creates new client' })
   @ApiBody({
-    type: PostDivisionDto,
+    type: PostClientDto,
     examples: {
       a: {
-        summary: 'Success create new division',
+        summary: 'Success create new client',
         value: {
-          code: 'DVS003',
-          name: 'Division 3',
-        } as PostDivisionDto,
+          code: 'C001',
+          name: 'Client 001',
+          company_type: 'education',
+          purchase_type: 'contract',
+          credit: 1000000,
+          coordinates: [10, 10],
+          phone_number: '0172121212',
+          email: 'client@client.com',
+          website: 'client.com',
+        } as PostClientDto,
       },
     },
   })
-  @ApiResponse({ type: BaseResponse<DivisionDto>, status: 200 })
+  @ApiResponse({ type: BaseResponse<ClientDto>, status: 200 })
   @UsePipes(ValidationPipe)
   @Post()
-  async post(
-    @Body() body: PostDivisionDto,
-  ): Promise<BaseResponse<DivisionDto>> {
-    const result = await this.divisionService.create(body);
+  async post(@Body() body: PostClientDto): Promise<BaseResponse<ClientDto>> {
+    const result = await this.clientService.create(body);
 
-    return new BaseResponse<DivisionDto>(200, text.RESPONSE_SUCCESS, result);
+    return new BaseResponse<ClientDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Update division data' })
+  @ApiOperation({ summary: 'Update client data' })
   @ApiBody({
-    type: PutDivisionDto,
+    type: PutClientDto,
     examples: {
       a: {
-        summary: 'Success create new division',
+        summary: 'Success create new client',
         value: {
-          number: 'DVS003',
-          name: 'Divisi 3',
-        } as PutDivisionDto,
+          id: 'uuid',
+          code: 'C001',
+          name: 'Client 001',
+          company_type: 'education',
+          purchase_type: 'contract',
+          credit: 1000000,
+          coordinates: [10, 10],
+          phone_number: '0172121212',
+          email: 'client@client.com',
+          website: 'client.com',
+        } as PutClientDto,
       },
     },
   })
-  @ApiResponse({ type: BaseResponse<DivisionDto>, status: 200 })
+  @ApiResponse({ type: BaseResponse<ClientDto>, status: 200 })
   @UsePipes(ValidationPipe)
   @Put('/:id')
   async put(
     @Param('id') id: string,
-    @Body() body: PutDivisionDto,
-  ): Promise<BaseResponse<DivisionDto>> {
-    const result = await this.divisionService.update(id, body);
+    @Body() body: PutClientDto,
+  ): Promise<BaseResponse<ClientDto>> {
+    const result = await this.clientService.update(id, body);
 
-    return new BaseResponse<DivisionDto>(200, text.RESPONSE_SUCCESS, result);
+    return new BaseResponse<ClientDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Get list of divisions' })
+  @ApiOperation({ summary: 'Get list of clients' })
   @ApiResponse({
-    type: BaseResponse<PagingResponse<DivisionDto>>,
+    type: BaseResponse<PagingResponse<ClientDto>>,
     status: 200,
   })
   @UsePipes(ValidationPipe)
   @Get()
   async get(
-    @Query() body: GetDivisionDto,
-  ): Promise<BaseResponse<PagingResponse<DivisionDto>>> {
-    const result = await this.divisionService.read(body);
+    @Query() body: GetClientDto,
+  ): Promise<BaseResponse<PagingResponse<ClientDto>>> {
+    const result = await this.clientService.read(body);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Get list of divisions' })
+  @ApiOperation({ summary: 'Get list of clients' })
   @ApiResponse({ type: BaseResponse<null>, status: 200 })
   @UsePipes(ValidationPipe)
   @Delete('/:id')
   async delete(@Param('id') id: string): Promise<BaseResponse<null>> {
-    await this.divisionService.remove(id);
+    await this.clientService.remove(id);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Get division detail by id' })
-  @ApiResponse({ type: BaseResponse<DivisionDto>, status: 200 })
+  @ApiOperation({ summary: 'Get client detail by id' })
+  @ApiResponse({ type: BaseResponse<ClientDto>, status: 200 })
   @UsePipes(ValidationPipe)
   @Get('/:id')
-  async detail(@Param('id') id: string): Promise<BaseResponse<DivisionDto>> {
-    const result = await this.divisionService.findOneById(id);
+  async detail(@Param('id') id: string): Promise<BaseResponse<ClientDto>> {
+    const result = await this.clientService.findOneById(id);
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }
