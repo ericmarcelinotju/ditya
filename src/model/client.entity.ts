@@ -1,5 +1,7 @@
-import { Entity, Column } from 'typeorm';
+import { Entity, Column, OneToMany } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
+import { ClientAddressEntity } from './client-address.entity';
+import { ClientContactEntity } from './client-contact.entity';
 
 @Entity()
 export class ClientEntity extends BaseEntity {
@@ -18,9 +20,6 @@ export class ClientEntity extends BaseEntity {
   @Column()
   credit: number;
 
-  @Column('int', { array: true, nullable: true })
-  coordinates: number[];
-
   @Column({ nullable: true })
   phone_number: string;
 
@@ -29,4 +28,10 @@ export class ClientEntity extends BaseEntity {
 
   @Column({ nullable: true })
   website: string;
+
+  @OneToMany(() => ClientAddressEntity, (address) => address.client)
+  addresses: ClientAddressEntity[];
+
+  @OneToMany(() => ClientContactEntity, (contact) => contact.client)
+  contacts: ClientContactEntity[];
 }

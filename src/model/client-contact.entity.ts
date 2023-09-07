@@ -17,6 +17,5 @@ export class ClientContactEntity extends BaseEntity {
   email: string;
 
   @ManyToOne(() => ClientEntity)
-  @JoinColumn()
   client: ClientEntity;
 }

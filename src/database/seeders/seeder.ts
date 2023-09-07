@@ -3,100 +3,67 @@ import { PermissionSeederService } from './permission/seed';
 import { RoleSeederService } from './role/seed';
 import { UserSeederService } from './user/seed';
 import { DivisionSeederService } from './division/seed';
+import { ClientSeederService } from './client/seed';
+
+interface SeederService {
+  create();
+}
 
 @Injectable()
 export class Seeder {
   constructor(
-    private readonly userSeederService: UserSeederService,
-    private readonly roleSeederService: RoleSeederService,
-    private readonly permissionSeederService: PermissionSeederService,
+    private readonly clientSeederService: ClientSeederService,
     private readonly divisionSeederService: DivisionSeederService,
+    private readonly permissionSeederService: PermissionSeederService,
+    private readonly roleSeederService: RoleSeederService,
+    private readonly userSeederService: UserSeederService,
   ) {}
   async seed() {
     try {
-      await this.permissions();
+      await this.doSeed('permission', this.permissionSeederService);
       console.debug('Successfuly completed seeding permissions...');
     } catch (err) {
       console.error('Failed seeding permissions...', err);
     }
 
     try {
-      await this.roles();
+      await this.doSeed('role', this.roleSeederService);
       console.debug('Successfuly completed seeding roles...');
     } catch (err) {
       console.error('Failed seeding roles...', err);
     }
 
     try {
-      await this.users();
+      await this.doSeed('user', this.userSeederService);
       console.debug('Successfuly completed seeding users...');
     } catch (err) {
       console.error('Failed seeding users...', err);
     }
 
     try {
-      await this.divisions();
+      await this.doSeed('division', this.divisionSeederService);
       console.debug('Successfuly completed seeding divisions...');
     } catch (err) {
       console.error('Failed seeding divisions...', err);
     }
 
+    try {
+      await this.doSeed('client', this.clientSeederService);
+      console.debug('Successfuly completed seeding clients...');
+    } catch (err) {
+      console.error('Failed seeding clients...', err);
+    }
+
     return;
   }
 
-  async users() {
-    return await Promise.all(this.userSeederService.create())
-      .then((createdUsers) => {
+  async doSeed(moduleName: string, service: SeederService) {
+    return await Promise.all(service.create())
+      .then((createdRows) => {
         // Can also use this.logger.verbose('...');
         console.debug(
-          `No. of users created : ${
-            createdUsers.filter((nullValueOrCreated) => nullValueOrCreated)
-              .length
-          }`,
-        );
-        return Promise.resolve(true);
-      })
-      .catch((error) => Promise.reject(error));
-  }
-
-  async roles() {
-    return await Promise.all(this.roleSeederService.create())
-      .then((createdRoles) => {
-        // Can also use this.logger.verbose('...');
-        console.debug(
-          'No. of roles created : ' +
-            // Remove all null values and return only created users.
-            createdRoles.filter((nullValueOrCreated) => nullValueOrCreated)
-              .length,
-        );
-        return Promise.resolve(true);
-      })
-      .catch((error) => Promise.reject(error));
-  }
-
-  async permissions() {
-    return await Promise.all(this.permissionSeederService.create())
-      .then((createdPermissions) => {
-        // Can also use this.logger.verbose('...');
-        console.debug(
-          'No. of permissions created : ' +
-            // Remove all null values and return only created users.
-            createdPermissions.filter(
-              (nullValueOrCreated) => nullValueOrCreated,
-            ).length,
-        );
-        return Promise.resolve(true);
-      })
-      .catch((error) => Promise.reject(error));
-  }
-
-  async divisions() {
-    return await Promise.all(this.divisionSeederService.create())
-      .then((createdDivisions) => {
-        // Can also use this.logger.verbose('...');
-        console.debug(
-          `No. of division created : ${
-            createdDivisions.filter((nullValueOrCreated) => nullValueOrCreated)
+          `No. of ${moduleName} created : ${
+            createdRows.filter((nullValueOrCreated) => nullValueOrCreated)
               .length
           }`,
         );

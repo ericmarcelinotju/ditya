@@ -5,6 +5,9 @@ import { ClientEntity } from './client.entity';
 @Entity()
 export class ClientAddressEntity extends BaseEntity {
   @Column()
+  name: string;
+
+  @Column()
   address: string;
 
   @Column()
@@ -17,15 +20,14 @@ export class ClientAddressEntity extends BaseEntity {
   district: string;
 
   @Column()
-  subDistrict: string;
+  sub_district: string;
 
   @Column()
-  postalCode: string;
+  postal_code: string;
 
   @Column('int', { array: true, nullable: true })
   coordinates: number[];
 
   @ManyToOne(() => ClientEntity)
-  @JoinColumn()
   client: ClientEntity;
 }

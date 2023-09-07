@@ -10,6 +10,9 @@ import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
 import { ClientEntity } from 'src/model/client.entity';
+import { ClientAddressDto } from './client-address.dto';
+import { ClientContactDto } from './client-contact.dto';
+import { ClientAddressEntity } from 'src/model/client-address.entity';
 
 export class PostClientDto extends BaseDto {
   @IsNotEmpty()
@@ -29,10 +32,6 @@ export class PostClientDto extends BaseDto {
   credit: number;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company coordinates' })
-  coordinates: number[];
-
-  @IsOptional()
   @IsPhoneNumber('ID')
   @ApiProperty({ description: 'Company phone number' })
   phone_number: string;
@@ -46,6 +45,35 @@ export class PostClientDto extends BaseDto {
   @IsUrl()
   @ApiProperty({ description: 'Company website' })
   website: string;
+
+  // Deafult address
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address' })
+  address: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address province' })
+  province: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address city' })
+  city: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address district' })
+  district: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address sub district' })
+  sub_district: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address postal code' })
+  postal_code: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address coordinates' })
+  coordinates: number[];
 }
 
 export class PutClientDto extends BaseDto {
@@ -70,10 +98,6 @@ export class PutClientDto extends BaseDto {
   credit: number;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company coordinates' })
-  coordinates: number[];
-
-  @IsOptional()
   @IsPhoneNumber('ID')
   @ApiProperty({ description: 'Company phone number' })
   phone_number: string;
@@ -87,6 +111,35 @@ export class PutClientDto extends BaseDto {
   @IsUrl()
   @ApiProperty({ description: 'Company website' })
   website: string;
+
+  // Deafult address
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address' })
+  address: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address province' })
+  province: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address city' })
+  city: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address district' })
+  district: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address sub district' })
+  sub_district: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address postal code' })
+  postal_code: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Company default address coordinates' })
+  coordinates: number[];
 }
 
 export class GetClientDto extends PagingRequest {}
@@ -97,27 +150,38 @@ export class ClientDto extends BaseDto {
     super();
 
     this.id = entity.id;
+    this.code = entity.code;
     this.name = entity.name;
     this.company_type = entity.company_type;
     this.purchase_type = entity.purchase_type;
     this.credit = entity.credit;
-    this.coordinates = entity.coordinates;
     this.phone_number = entity.phone_number;
     this.email = entity.email;
     this.website = entity.website;
+
+    this.addresses = entity.addresses.map(
+      (address) => new ClientAddressDto(address),
+    );
+
+    this.contacts = entity.contacts.map(
+      (contact) => new ClientContactDto(contact),
+    );
+
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
+  @Expose() code: string;
   @Expose() name: string;
   @Expose() company_type: string;
   @Expose() purchase_type: string;
   @Expose() credit: number;
-  @Expose() coordinates: number[];
   @Expose() phone_number: string;
   @Expose() email: string;
   @Expose() website: string;
+  @Expose() addresses: ClientAddressDto[];
+  @Expose() contacts: ClientContactDto[];
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
@@ -130,10 +194,21 @@ export const dto2entity = async (
   entity.company_type = dto.company_type;
   entity.purchase_type = dto.purchase_type;
   entity.credit = dto.credit;
-  entity.coordinates = dto.coordinates;
   entity.phone_number = dto.phone_number;
   entity.email = dto.email;
   entity.website = dto.website;
+
+  const addressEntity = new ClientAddressEntity();
+  addressEntity.name = 'default';
+  addressEntity.address = dto.address;
+  addressEntity.province = dto.province;
+  addressEntity.city = dto.city;
+  addressEntity.district = dto.district;
+  addressEntity.sub_district = dto.sub_district;
+  addressEntity.postal_code = dto.postal_code;
+  addressEntity.coordinates = dto.coordinates;
+
+  entity.addresses = [addressEntity];
 
   return entity;
 };
