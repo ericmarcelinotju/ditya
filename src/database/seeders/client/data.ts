@@ -18,6 +18,7 @@ export const clients = [
         sub_district: 'RW 10',
         postal_code: '169119',
         coordinates: [10, 10],
+        is_default: true,
       },
     ],
   },
@@ -40,6 +41,7 @@ export const clients = [
         sub_district: 'RW 10',
         postal_code: '169119',
         coordinates: [10, 10],
+        is_default: true,
       },
       {
         name: 'gudang',

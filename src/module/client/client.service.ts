@@ -71,7 +71,7 @@ export class ClientService {
   async update(id: string, dto: PutClientDto): Promise<ClientDto> {
     const entity = await dto2entity(dto);
 
-    await this.clientRepository.update(id, entity);
+    await this.clientRepository.save(entity);
     return await this.findOneById(id);
   }
 }

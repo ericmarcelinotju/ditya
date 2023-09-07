@@ -65,6 +65,7 @@ export class ClientSeederService {
               addressEntity.sub_district = address.sub_district;
               addressEntity.postal_code = address.postal_code;
               addressEntity.coordinates = address.coordinates;
+              addressEntity.is_default = address.is_default === true;
 
               return addressEntity;
             });

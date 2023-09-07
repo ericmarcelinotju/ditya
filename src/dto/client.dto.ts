@@ -12,9 +12,12 @@ import * as dateUtils from 'src/utils/date';
 import { ClientEntity } from 'src/model/client.entity';
 import { ClientAddressDto } from './client-address.dto';
 import { ClientContactDto } from './client-contact.dto';
-import { ClientAddressEntity } from 'src/model/client-address.entity';
 
 export class PostClientDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Company code' })
+  code: string;
+
   @IsNotEmpty()
   @ApiProperty({ description: 'Company name' })
   name: string;
@@ -45,35 +48,6 @@ export class PostClientDto extends BaseDto {
   @IsUrl()
   @ApiProperty({ description: 'Company website' })
   website: string;
-
-  // Deafult address
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address' })
-  address: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address province' })
-  province: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address city' })
-  city: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address district' })
-  district: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address sub district' })
-  sub_district: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address postal code' })
-  postal_code: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address coordinates' })
-  coordinates: number[];
 }
 
 export class PutClientDto extends BaseDto {
@@ -81,6 +55,10 @@ export class PutClientDto extends BaseDto {
   @ApiProperty({ description: 'Company ID' })
   id: string;
 
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Company code' })
+  code: string;
+
   @IsOptional()
   @ApiProperty({ description: 'Company name' })
   name: string;
@@ -111,35 +89,6 @@ export class PutClientDto extends BaseDto {
   @IsUrl()
   @ApiProperty({ description: 'Company website' })
   website: string;
-
-  // Deafult address
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address' })
-  address: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address province' })
-  province: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address city' })
-  city: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address district' })
-  district: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address sub district' })
-  sub_district: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address postal code' })
-  postal_code: string;
-
-  @IsOptional()
-  @ApiProperty({ description: 'Company default address coordinates' })
-  coordinates: number[];
 }
 
 export class GetClientDto extends PagingRequest {}
@@ -159,13 +108,13 @@ export class ClientDto extends BaseDto {
     this.email = entity.email;
     this.website = entity.website;
 
-    this.addresses = entity.addresses.map(
-      (address) => new ClientAddressDto(address),
-    );
+    this.addresses = entity.addresses
+      ? entity.addresses.map((address) => new ClientAddressDto(address))
+      : [];
 
-    this.contacts = entity.contacts.map(
-      (contact) => new ClientContactDto(contact),
-    );
+    this.contacts = entity.contacts
+      ? entity.contacts.map((contact) => new ClientContactDto(contact))
+      : [];
 
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
@@ -190,6 +139,7 @@ export const dto2entity = async (
   dto: PostClientDto | PutClientDto,
 ): Promise<ClientEntity> => {
   const entity = new ClientEntity();
+  entity.code = dto.code;
   entity.name = dto.name;
   entity.company_type = dto.company_type;
   entity.purchase_type = dto.purchase_type;
@@ -197,18 +147,6 @@ export const dto2entity = async (
   entity.phone_number = dto.phone_number;
   entity.email = dto.email;
   entity.website = dto.website;
-
-  const addressEntity = new ClientAddressEntity();
-  addressEntity.name = 'default';
-  addressEntity.address = dto.address;
-  addressEntity.province = dto.province;
-  addressEntity.city = dto.city;
-  addressEntity.district = dto.district;
-  addressEntity.sub_district = dto.sub_district;
-  addressEntity.postal_code = dto.postal_code;
-  addressEntity.coordinates = dto.coordinates;
-
-  entity.addresses = [addressEntity];
 
   return entity;
 };

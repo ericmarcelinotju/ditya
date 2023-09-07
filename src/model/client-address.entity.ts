@@ -1,4 +1,4 @@
-import { Entity, Column, JoinColumn, ManyToOne } from 'typeorm';
+import { Entity, Column, ManyToOne } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { ClientEntity } from './client.entity';
 
@@ -27,6 +27,9 @@ export class ClientAddressEntity extends BaseEntity {
 
   @Column('int', { array: true, nullable: true })
   coordinates: number[];
+
+  @Column()
+  is_default: boolean;
 
   @ManyToOne(() => ClientEntity)
   client: ClientEntity;
