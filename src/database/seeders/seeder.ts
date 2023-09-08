@@ -4,6 +4,7 @@ import { RoleSeederService } from './role/seed';
 import { UserSeederService } from './user/seed';
 import { DivisionSeederService } from './division/seed';
 import { ClientSeederService } from './client/seed';
+import { ProjectSeederService } from './project/seed';
 
 interface SeederService {
   create();
@@ -13,6 +14,7 @@ interface SeederService {
 export class Seeder {
   constructor(
     private readonly clientSeederService: ClientSeederService,
+    private readonly projectSeederService: ProjectSeederService,
     private readonly divisionSeederService: DivisionSeederService,
     private readonly permissionSeederService: PermissionSeederService,
     private readonly roleSeederService: RoleSeederService,
@@ -52,6 +54,13 @@ export class Seeder {
       console.debug('Successfuly completed seeding clients...');
     } catch (err) {
       console.error('Failed seeding clients...', err);
+    }
+
+    try {
+      await this.doSeed('project', this.projectSeederService);
+      console.debug('Successfuly completed seeding projects...');
+    } catch (err) {
+      console.error('Failed seeding projects...', err);
     }
 
     return;

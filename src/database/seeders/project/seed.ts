@@ -1,0 +1,132 @@
+import { Injectable, Module } from '@nestjs/common';
+import { InjectRepository, TypeOrmModule } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { projects } from './data';
+import { ProjectEntity } from 'src/model/project.entity';
+import { UserEntity } from 'src/model/user.entity';
+import { ClientEntity } from 'src/model/client.entity';
+import { ProjectCostEntity } from 'src/model/project-cost.entity';
+import { ProjectUpdateEntity } from 'src/model/project-update.entity';
+import { toDate } from 'src/utils/date';
+
+/**
+ * Service dealing with project based operations.
+ *
+ * @class
+ */
+@Injectable()
+export class ProjectSeederService {
+  /**
+   * Create an instance of class.
+   *
+   * @constructs
+   *
+   * @param {Repository<ProjectEntity>} projectRepository
+   *
+   */
+  constructor(
+    @InjectRepository(ProjectEntity)
+    private readonly projectRepository: Repository<ProjectEntity>,
+    @InjectRepository(ProjectCostEntity)
+    private readonly projectCostRepository: Repository<ProjectCostEntity>,
+    @InjectRepository(ProjectUpdateEntity)
+    private readonly projectUpdateRepository: Repository<ProjectUpdateEntity>,
+    @InjectRepository(UserEntity)
+    private readonly userRepository: Repository<UserEntity>,
+    @InjectRepository(ClientEntity)
+    private readonly clientRepository: Repository<ClientEntity>,
+  ) {}
+  /**
+   * Seed all projects.
+   *
+   * @function
+   */
+  create(): Array<Promise<ProjectEntity>> {
+    return projects.map(async (project) => {
+      return await this.projectRepository
+        .findOneBy({ code: project.code })
+        .then(async (dbProject) => {
+          // We check if a project already exists.
+          // If it does don't create a new one.
+          if (dbProject) {
+            return Promise.resolve(null);
+          }
+
+          const entity = new ProjectEntity();
+
+          entity.name = project.name;
+          entity.code = project.code;
+          entity.description = project.description;
+          entity.status = project.status;
+          entity.source = project.source;
+
+          const user = await this.userRepository.findOneByOrFail({
+            username: project.user_username,
+          });
+          entity.user = user;
+
+          const client = await this.clientRepository.findOneByOrFail({
+            code: project.client_code,
+          });
+          entity.client = client;
+
+          if (project.updates) {
+            const promises = project.updates.map(async (update) => {
+              const updateEntity = new ProjectUpdateEntity();
+
+              updateEntity.status = update.status;
+              updateEntity.note = update.note;
+              updateEntity.date = toDate(update.date, 'DD MMMM YYYY');
+
+              const user = await this.userRepository.findOneByOrFail({
+                username: update.user_username,
+              });
+              updateEntity.user = user;
+
+              return updateEntity;
+            });
+            entity.updates = await Promise.all(promises);
+
+            await this.projectUpdateRepository.insert(entity.updates);
+          }
+
+          if (project.costs) {
+            entity.costs = project.costs.map((cost) => {
+              const costEntity = new ProjectCostEntity();
+
+              costEntity.name = cost.name;
+              costEntity.description = cost.description;
+              costEntity.date = toDate(cost.date, 'DD MMMM YYYY');
+
+              return costEntity;
+            });
+
+            await this.projectCostRepository.insert(entity.costs);
+          }
+
+          return Promise.resolve(await this.projectRepository.save(entity));
+        })
+        .catch((error) => Promise.reject(error));
+    });
+  }
+}
+
+/**
+ * Import and provide seeder classes for projects.
+ *
+ * @module
+ */
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([
+      ProjectEntity,
+      ProjectCostEntity,
+      ProjectUpdateEntity,
+      UserEntity,
+      ClientEntity,
+    ]),
+  ],
+  providers: [ProjectSeederService],
+  exports: [ProjectSeederService],
+})
+export class ProjectSeederModule {}

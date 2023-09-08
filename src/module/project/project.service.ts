@@ -21,6 +21,7 @@ export class ProjectService {
   async findOneById(id: string): Promise<ProjectDto> {
     const entity = await this.projectRepository.findOneOrFail({
       where: { id },
+      relations: ['costs', 'updates'],
     });
     return new ProjectDto(entity);
   }
@@ -30,7 +31,7 @@ export class ProjectService {
   }
 
   async create(dto: PostProjectDto): Promise<ProjectDto> {
-    const entity = await dto2entity(dto);
+    const entity = dto2entity(dto);
 
     await this.projectRepository.save(entity);
     return new ProjectDto(entity);
@@ -40,8 +41,17 @@ export class ProjectService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
+    if (dto.clientId) {
+      where.client = { id: dto.clientId };
+    }
+
+    if (dto.userId) {
+      where.user = { id: dto.userId };
+    }
+
     const list = await this.projectRepository.find({
       where: where,
+      relations: ['costs', 'updates'],
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
       skip: offset,
@@ -67,7 +77,7 @@ export class ProjectService {
   }
 
   async update(id: string, dto: PutProjectDto): Promise<ProjectDto> {
-    const entity = await dto2entity(dto);
+    const entity = dto2entity(dto);
 
     await this.projectRepository.update(id, entity);
     return await this.findOneById(id);

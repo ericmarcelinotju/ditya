@@ -29,13 +29,9 @@ export class ClientEntity extends BaseEntity {
   @Column({ nullable: true })
   website: string;
 
-  @OneToMany(() => ClientAddressEntity, (address) => address.client, {
-    cascade: true,
-  })
+  @OneToMany(() => ClientAddressEntity, (address) => address.client)
   addresses: ClientAddressEntity[];
 
-  @OneToMany(() => ClientContactEntity, (contact) => contact.client, {
-    cascade: true,
-  })
+  @OneToMany(() => ClientContactEntity, (contact) => contact.client)
   contacts: ClientContactEntity[];
 }

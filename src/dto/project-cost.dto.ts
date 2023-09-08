@@ -60,7 +60,10 @@ export class PutProjectCostDto extends BaseDto {
   userId: string;
 }
 
-export class GetProjectCostDto extends PagingRequest {}
+export class GetProjectCostDto extends PagingRequest {
+  @ApiProperty({ description: 'Update project' })
+  projectId?: string;
+}
 
 @Exclude()
 export class ProjectCostDto extends BaseDto {
@@ -69,9 +72,9 @@ export class ProjectCostDto extends BaseDto {
 
     this.id = entity.id;
     this.name = entity.name;
-    this.project = entity.project;
     this.description = entity.description;
-    this.date = entity.date;
+    this.date = dateUtils.toString(entity.date);
+    this.project = new ProjectDto(entity.project);
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
@@ -96,7 +99,7 @@ export const dto2entity = async (
     entity.project.id = dto.projectId;
   }
   entity.description = dto.description;
-  entity.date = dto.date;
+  entity.date = dateUtils.toDate(dto.date);
 
   return entity;
 };

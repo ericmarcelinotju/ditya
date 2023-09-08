@@ -48,6 +48,8 @@ export class ProjectController {
           name: 'Division 3',
           status: 'pending',
           source: 'Cold Call',
+          userId: 'uuid',
+          clientId: 'uuid',
         } as PostProjectDto,
       },
     },
@@ -70,11 +72,12 @@ export class ProjectController {
       a: {
         summary: 'Success update project',
         value: {
-          id: 'thisisuuid',
           code: 'DVS003',
           name: 'Division 3',
           status: 'pending',
           source: 'Cold Call',
+          userId: 'uuid',
+          clientId: 'uuid',
         } as PutProjectDto,
       },
     },

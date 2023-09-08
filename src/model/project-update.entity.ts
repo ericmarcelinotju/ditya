@@ -2,6 +2,7 @@ import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { ProjectEntity } from './project.entity';
 import { ProjectStatus } from 'src/constant/enum';
+import { UserEntity } from './user.entity';
 
 @Entity()
 export class ProjectUpdateEntity extends BaseEntity {
@@ -17,4 +18,8 @@ export class ProjectUpdateEntity extends BaseEntity {
   @ManyToOne(() => ProjectEntity)
   @JoinColumn()
   project: ProjectEntity;
+
+  @ManyToOne(() => UserEntity)
+  @JoinColumn()
+  user: UserEntity;
 }

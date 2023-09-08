@@ -7,6 +7,7 @@ import { UserSeederModule } from './user/seed';
 import { PermissionSeederModule } from './permission/seed';
 import { DivisionSeederModule } from './division/seed';
 import { ClientSeederModule } from './client/seed';
+import { ProjectSeederModule } from './project/seed';
 
 /**
  * Import and provide seeder classes.
@@ -36,6 +37,7 @@ import { ClientSeederModule } from './client/seed';
     PermissionSeederModule,
     RoleSeederModule,
     UserSeederModule,
+    ProjectSeederModule,
   ],
   providers: [Seeder],
 })

@@ -9,11 +9,11 @@ export class ProjectCostEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ length: 2048 })
   description: string;
 
   @Column()
-  date: string;
+  date: Date;
 
   @Column('decimal', currencyOptions)
   price: Decimal;

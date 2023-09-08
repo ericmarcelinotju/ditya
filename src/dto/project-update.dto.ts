@@ -28,10 +28,6 @@ export class PostProjectUpdateDto extends BaseDto {
 
 export class PutProjectUpdateDto extends BaseDto {
   @IsNotEmpty()
-  @ApiProperty({ description: 'ID' })
-  id: string;
-
-  @IsNotEmpty()
   @ApiProperty({ description: 'Project ID' })
   projectId: string;
 
@@ -48,7 +44,10 @@ export class PutProjectUpdateDto extends BaseDto {
   note: string;
 }
 
-export class GetProjectUpdateDto extends PagingRequest {}
+export class GetProjectUpdateDto extends PagingRequest {
+  @ApiProperty({ description: 'Update project' })
+  projectId?: string;
+}
 
 @Exclude()
 export class ProjectUpdateDto extends BaseDto {

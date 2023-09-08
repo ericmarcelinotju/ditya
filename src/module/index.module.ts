@@ -8,6 +8,7 @@ import { DivisionModule } from './division/division.module';
 import { VariantCategoryModule } from './variant/category/category.module';
 import { VariantModule } from './variant/variant.module';
 import { ClientModule } from './client/client.module';
+import { ProjectModule } from './project/project.module';
 
 @Module({
   imports: [
@@ -21,6 +22,8 @@ import { ClientModule } from './client/client.module';
     VariantCategoryModule,
     VariantModule,
     ProductModule,
+
+    ProjectModule,
 
     StatisticModule,
   ],

@@ -25,6 +25,10 @@ export class ClientSeederService {
   constructor(
     @InjectRepository(ClientEntity)
     private readonly clientRepository: Repository<ClientEntity>,
+    @InjectRepository(ClientAddressEntity)
+    private readonly clientAddressRepository: Repository<ClientAddressEntity>,
+    @InjectRepository(ClientContactEntity)
+    private readonly clientContactRepository: Repository<ClientContactEntity>,
   ) {}
   /**
    * Seed all clients.
@@ -69,6 +73,8 @@ export class ClientSeederService {
 
               return addressEntity;
             });
+
+            await this.clientAddressRepository.insert(entity.addresses);
           }
 
           if (client.contacts) {
@@ -82,6 +88,7 @@ export class ClientSeederService {
 
               return contactEntity;
             });
+            await this.clientContactRepository.insert(entity.contacts);
           }
 
           return Promise.resolve(await this.clientRepository.save(entity));
