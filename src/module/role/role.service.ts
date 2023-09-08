@@ -2,11 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { RoleEntity } from 'src/model/role.entity';
-import {
-  dto2entity,
-  getConditionsFromPagingRequest,
-  PagingResponse,
-} from 'src/utils/dto';
+import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import { GetRoleDto, PostRoleDto, PutRoleDto, RoleDto } from 'src/dto/role.dto';
 import { PermissionEntity } from 'src/model/permission.entity';
 
@@ -36,17 +32,18 @@ export class RoleService {
   }
 
   async create(dto: PostRoleDto): Promise<RoleDto> {
-    const role = new RoleEntity();
-    dto2entity(dto, role);
-
+    const permissions: PermissionEntity[] = [];
     for (const permissionId of dto.permissionIds) {
       const permission = new PermissionEntity();
       permission.id = permissionId;
-      role.permissions.push(permission);
+      permissions.push(permission);
     }
 
-    await this.roleRepository.save(role);
-    return role;
+    const result = await this.roleRepository.save({
+      ...dto,
+      permissions,
+    });
+    return result;
   }
 
   async read(dto: GetRoleDto): Promise<PagingResponse<RoleDto>> {
@@ -66,29 +63,32 @@ export class RoleService {
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: list,
-      totalItem: totalItem,
-      totalPage: totalPage,
-      currentPage: page,
+      total_item: totalItem,
+      total_page: totalPage,
+      current_page: page,
     };
 
     return out;
   }
 
   async update(id: string, dto: PutRoleDto): Promise<RoleDto> {
-    const entity = new RoleEntity();
-    dto2entity(dto, entity);
-
-    entity.id = id;
     // Delete all relationship first
-    await this.roleRepository.save(entity);
+    await this.roleRepository.save({
+      ...dto,
+      id,
+    });
 
+    const permissions: PermissionEntity[] = [];
     for (const permissionId of dto.permissionIds) {
       const permission = new PermissionEntity();
       permission.id = permissionId;
-      entity.permissions.push(permission);
+      permissions.push(permission);
     }
 
-    await this.roleRepository.save(entity);
+    await this.roleRepository.save({
+      ...dto,
+      permissions,
+    });
     return await this.findOneById(id);
   }
 }

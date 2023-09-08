@@ -1,7 +1,61 @@
 import { Exclude, Expose } from 'class-transformer';
-import { BaseDto } from 'src/utils/dto';
+import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
 import { ClientContactEntity } from 'src/model/client-contact.entity';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsPhoneNumber,
+} from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+
+export class PostClientContactDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Contact name' })
+  name: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Contact division in the company' })
+  division: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Contact phone number' })
+  phone_number: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Contact email' })
+  email: string;
+}
+
+export class PutClientContactDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Company ID' })
+  id: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Contact name' })
+  name: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Contact division in the company' })
+  division: string;
+
+  @IsOptional()
+  @IsPhoneNumber('ID')
+  @ApiProperty({ description: 'Contact phone number' })
+  phone_number: string;
+
+  @IsOptional()
+  @IsEmail()
+  @ApiProperty({ description: 'Contact email' })
+  email: string;
+}
+
+export class GetClientContactDto extends PagingRequest {
+  @ApiProperty({ description: 'Contact client' })
+  clientId?: string;
+}
 
 @Exclude()
 export class ClientContactDto extends BaseDto {

@@ -2,11 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { VariantCategoryEntity } from 'src/model/variant-category.entity';
-import {
-  dto2entity,
-  getConditionsFromPagingRequest,
-  PagingResponse,
-} from 'src/utils/dto';
+import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import {
   GetVariantCategoryDto,
   PostVariantCategoryDto,
@@ -31,11 +27,8 @@ export class VariantCategoryService {
   }
 
   async create(dto: PostVariantCategoryDto): Promise<VariantCategoryDto> {
-    const entity = new VariantCategoryEntity();
-    dto2entity(dto, entity);
-
-    await this.variantCategoryRepository.save(entity);
-    return new VariantCategoryDto(entity);
+    const result = await this.variantCategoryRepository.save(dto);
+    return new VariantCategoryDto(result);
   }
 
   async read(
@@ -62,9 +55,9 @@ export class VariantCategoryService {
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: entities,
-      totalItem: totalItem,
-      totalPage: totalPage,
-      currentPage: page,
+      total_item: totalItem,
+      total_page: totalPage,
+      current_page: page,
     };
 
     return out;
@@ -74,10 +67,7 @@ export class VariantCategoryService {
     id: string,
     dto: PutVariantCategoryDto,
   ): Promise<VariantCategoryDto> {
-    const variantCategory = new VariantCategoryEntity();
-    dto2entity(dto, variantCategory);
-
-    await this.variantCategoryRepository.update(id, variantCategory);
+    await this.variantCategoryRepository.update(id, dto);
     return await this.findOneById(id);
   }
 }

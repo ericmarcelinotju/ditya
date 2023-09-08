@@ -29,9 +29,9 @@ export class PagingRequest extends BaseDto {
 
 export class PagingResponse<T> extends BaseDto {
   @IsNotEmpty() data: Array<T>;
-  @IsNotEmpty() totalItem: number;
-  @IsNotEmpty() totalPage: number;
-  @IsNotEmpty() currentPage: number;
+  @IsNotEmpty() total_item: number;
+  @IsNotEmpty() total_page: number;
+  @IsNotEmpty() current_page: number;
 }
 
 export class PagingRequestCondition {
@@ -42,15 +42,6 @@ export class PagingRequestCondition {
   limit: number;
   page: number;
 }
-
-export const dto2entity = (dto, entity) => {
-  for (const key of Object.keys(dto)) {
-    if (dto[key]) {
-      entity[key] = dto[key];
-    }
-  }
-  return entity;
-};
 
 export const getConditionsFromPagingRequest = (
   dto: PagingRequest,

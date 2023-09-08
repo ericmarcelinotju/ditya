@@ -1,5 +1,5 @@
 import { Exclude, Expose } from 'class-transformer';
-import { BaseDto } from 'src/utils/dto';
+import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
 import { ClientAddressEntity } from 'src/model/client-address.entity';
 import { IsNotEmpty, IsOptional } from 'class-validator';
@@ -75,6 +75,11 @@ export class PutClientAddressDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Company default address coordinates' })
   coordinates: number[];
+}
+
+export class GetClientAddressDto extends PagingRequest {
+  @ApiProperty({ description: 'Address client' })
+  clientId?: string;
 }
 
 @Exclude()
