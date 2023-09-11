@@ -12,7 +12,7 @@ export class ProjectUpdateEntity extends BaseEntity {
   @Column()
   date: Date;
 
-  @Column()
+  @Column({ nullable: true })
   note: string;
 
   @ManyToOne(() => ProjectEntity)

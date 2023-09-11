@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import { ProjectEntity } from 'src/model/project.entity';
+import { ProjectUpdateEntity } from 'src/model/project-update.entity';
 import {
   dto2entity,
   GetProjectDto,
@@ -10,18 +11,22 @@ import {
   ProjectDto,
   PutProjectDto,
 } from 'src/dto/project.dto';
+import { UserDto } from 'src/dto/user.dto';
+import { AuthDto } from 'src/dto/auth.dto';
 
 @Injectable()
 export class ProjectService {
   constructor(
     @InjectRepository(ProjectEntity)
     private projectRepository: Repository<ProjectEntity>,
+    @InjectRepository(ProjectUpdateEntity)
+    private projectUpdateRepository: Repository<ProjectUpdateEntity>,
   ) {}
 
   async findOneById(id: string): Promise<ProjectDto> {
     const entity = await this.projectRepository.findOneOrFail({
       where: { id },
-      relations: ['costs', 'updates'],
+      relations: ['client', 'user', 'costs', 'updates'],
     });
     return new ProjectDto(entity);
   }
@@ -41,22 +46,23 @@ export class ProjectService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
-    if (dto.clientId) {
-      where.client = { id: dto.clientId };
+    if (dto.client_id) {
+      where.client = { id: dto.client_id };
     }
 
-    if (dto.userId) {
-      where.user = { id: dto.userId };
+    if (dto.user_id) {
+      where.user = { id: dto.user_id };
     }
 
     const list = await this.projectRepository.find({
       where: where,
-      relations: ['costs', 'updates'],
+      relations: ['client', 'user', 'costs', 'updates'],
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
       skip: offset,
       take: limit,
     });
+    console.log(list);
 
     const entities: ProjectDto[] = [];
     for (let i = 0; i < list.length; i++) {
@@ -76,8 +82,24 @@ export class ProjectService {
     return out;
   }
 
-  async update(id: string, dto: PutProjectDto): Promise<ProjectDto> {
+  async update(
+    id: string,
+    dto: PutProjectDto,
+    user: AuthDto,
+  ): Promise<ProjectDto> {
     const entity = dto2entity(dto);
+
+    const oldEntity = await this.findOneById(id);
+
+    // Status is updated. Save
+    if (oldEntity.status !== entity.status) {
+      this.projectUpdateRepository.insert({
+        status: entity.status,
+        date: new Date(),
+        project: { id: id },
+        user: { id: user.id },
+      });
+    }
 
     await this.projectRepository.update(id, entity);
     return await this.findOneById(id);

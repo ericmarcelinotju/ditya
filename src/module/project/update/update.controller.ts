@@ -31,8 +31,8 @@ import {
 import { ProjectUpdateService } from './update.service';
 import { ProjectStatus } from 'src/constant/enum';
 
-@ApiTags('product-update')
-@Controller('api/product/update')
+@ApiTags('project-update')
+@Controller('api/project/update')
 export class ProjectUpdateController {
   constructor(private readonly productUpdateService: ProjectUpdateService) {}
 

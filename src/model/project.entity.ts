@@ -1,4 +1,5 @@
 import { Entity, Column, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
+import { ProjectStatus } from 'src/constant/enum';
 import { BaseEntity } from 'src/utils/entities';
 import { UserEntity } from './user.entity';
 import { ClientEntity } from './client.entity';
@@ -13,11 +14,11 @@ export class ProjectEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column({ length: 2048 })
+  @Column({ length: 2048, nullable: true })
   description: string;
 
   @Column()
-  status: string;
+  status: ProjectStatus;
 
   @Column()
   source: string;

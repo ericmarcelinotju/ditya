@@ -75,8 +75,8 @@ export class ProjectCostDto extends BaseDto {
     this.description = entity.description;
     this.date = dateUtils.toString(entity.date);
     this.project = new ProjectDto(entity.project);
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -85,8 +85,8 @@ export class ProjectCostDto extends BaseDto {
   @Expose() description: string;
   @Expose() date: string;
   @Expose() price: Decimal;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (

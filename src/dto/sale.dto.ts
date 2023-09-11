@@ -67,8 +67,8 @@ export class SaleDto extends BaseDto {
     this.total_price = formatCurrency(entity.total_price);
     this.project = new ProjectDto(entity.project);
     this.client = new ClientDto(entity.client);
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -77,8 +77,8 @@ export class SaleDto extends BaseDto {
   @Expose() total_price: string;
   @Expose() project: ProjectDto;
   @Expose() client: ClientDto;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (

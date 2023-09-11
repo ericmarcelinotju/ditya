@@ -97,8 +97,8 @@ export class ClientAddressDto extends BaseDto {
     this.postal_code = entity.postal_code;
     this.coordinates = entity.coordinates;
     this.is_default = entity.is_default;
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -111,6 +111,6 @@ export class ClientAddressDto extends BaseDto {
   @Expose() postal_code: string;
   @Expose() coordinates: number[];
   @Expose() is_default: boolean;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }

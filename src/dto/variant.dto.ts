@@ -36,15 +36,15 @@ export class VariantDto extends BaseDto {
     this.id = entity.id;
     this.name = entity.name;
     this.category = entity.category;
-    this.createdAt = entity.createdAt;
-    this.updatedAt = entity.updatedAt;
+    this.created_at = entity.created_at;
+    this.updated_at = entity.updated_at;
   }
 
   @Expose() id: string;
   @Expose() name: string;
   @Expose() category: VariantCategoryEntity;
-  @Expose() createdAt: Date;
-  @Expose() updatedAt: Date;
+  @Expose() created_at: Date;
+  @Expose() updated_at: Date;
 }
 
 export const dto2entity = async (

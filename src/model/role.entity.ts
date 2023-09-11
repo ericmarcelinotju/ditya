@@ -10,7 +10,7 @@ export class RoleEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column({ length: 2048 })
+  @Column({ length: 2048, nullable: true })
   description: string;
 
   @ManyToMany(() => PermissionEntity, { cascade: true })

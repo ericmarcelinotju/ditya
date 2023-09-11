@@ -73,8 +73,8 @@ export class ContractDto extends BaseDto {
     this.client = entity.client;
     this.project = entity.project;
     this.contract = entity.contract;
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -84,8 +84,8 @@ export class ContractDto extends BaseDto {
   @Expose() client: ClientEntity;
   @Expose() project: ProjectEntity;
   @Expose() contract: ContractEntity;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (

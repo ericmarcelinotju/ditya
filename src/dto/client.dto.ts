@@ -116,8 +116,8 @@ export class ClientDto extends BaseDto {
       ? entity.contacts.map((contact) => new ClientContactDto(contact))
       : [];
 
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -131,8 +131,8 @@ export class ClientDto extends BaseDto {
   @Expose() website: string;
   @Expose() addresses: ClientAddressDto[];
   @Expose() contacts: ClientContactDto[];
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (

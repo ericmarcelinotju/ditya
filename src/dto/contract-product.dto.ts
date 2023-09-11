@@ -53,16 +53,16 @@ export class ContractProductDto extends BaseDto {
     this.price = entity.price;
     this.product = entity.product;
     this.contract = entity.contract;
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
   @Expose() price: Decimal;
   @Expose() product: ProductEntity;
   @Expose() contract: ContractEntity;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (

@@ -2,14 +2,15 @@ import {
   Controller,
   Get,
   Post,
-  Body,
+  Put,
+  Delete,
+  UseGuards,
   UsePipes,
   ValidationPipe,
-  UseGuards,
+  Body,
   Param,
-  Put,
   Query,
-  Delete,
+  Req,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -29,6 +30,8 @@ import {
   ProjectDto,
   PutProjectDto,
 } from 'src/dto/project.dto';
+import { getUser } from 'src/utils/request';
+import { Request } from 'express';
 
 @ApiTags('project')
 @Controller('api/project')
@@ -46,10 +49,10 @@ export class ProjectController {
         value: {
           code: 'DVS003',
           name: 'Division 3',
-          status: 'pending',
+          status: 'initiate',
           source: 'Cold Call',
-          userId: 'uuid',
-          clientId: 'uuid',
+          user_id: 'uuid',
+          client_id: 'uuid',
         } as PostProjectDto,
       },
     },
@@ -74,10 +77,10 @@ export class ProjectController {
         value: {
           code: 'DVS003',
           name: 'Division 3',
-          status: 'pending',
+          status: 'initiate',
           source: 'Cold Call',
-          userId: 'uuid',
-          clientId: 'uuid',
+          user_id: 'uuid',
+          client_id: 'uuid',
         } as PutProjectDto,
       },
     },
@@ -88,8 +91,10 @@ export class ProjectController {
   async put(
     @Param('id') id: string,
     @Body() body: PutProjectDto,
+    @Req() req: Request,
   ): Promise<BaseResponse<ProjectDto>> {
-    const result = await this.projectService.update(id, body);
+    const user = getUser(req);
+    const result = await this.projectService.update(id, body, user);
 
     return new BaseResponse<ProjectDto>(200, text.RESPONSE_SUCCESS, result);
   }
@@ -106,6 +111,7 @@ export class ProjectController {
   async get(
     @Query() body: GetProjectDto,
   ): Promise<BaseResponse<PagingResponse<ProjectDto>>> {
+    console.log(body);
     const result = await this.projectService.read(body);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);

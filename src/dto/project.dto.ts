@@ -7,6 +7,7 @@ import { UserDto } from './user.dto';
 import { ClientDto } from './client.dto';
 import { ClientEntity } from 'src/model/client.entity';
 import { UserEntity } from 'src/model/user.entity';
+import { ProjectStatus } from 'src/constant/enum';
 
 export class PostProjectDto extends BaseDto {
   @IsNotEmpty()
@@ -17,9 +18,13 @@ export class PostProjectDto extends BaseDto {
   @ApiProperty({ description: 'Project name' })
   name: string;
 
+  @IsOptional()
+  @ApiProperty({ description: 'Project description' })
+  description: string;
+
   @IsNotEmpty()
   @ApiProperty({ description: 'Project status' })
-  status: string;
+  status: ProjectStatus;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project source' })
@@ -27,11 +32,11 @@ export class PostProjectDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project user' })
-  userId: string;
+  user_id: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project client' })
-  clientId: string;
+  client_id: string;
 }
 
 export class PutProjectDto extends BaseDto {
@@ -44,8 +49,12 @@ export class PutProjectDto extends BaseDto {
   name: string;
 
   @IsOptional()
+  @ApiProperty({ description: 'Project description' })
+  description: string;
+
+  @IsOptional()
   @ApiProperty({ description: 'Project status' })
-  status: string;
+  status: ProjectStatus;
 
   @IsOptional()
   @ApiProperty({ description: 'Project source' })
@@ -53,19 +62,19 @@ export class PutProjectDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Project user' })
-  userId: string;
+  user_id: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Project client' })
-  clientId: string;
+  client_id: string;
 }
 
 export class GetProjectDto extends PagingRequest {
   @ApiProperty({ description: 'Project user' })
-  userId?: string;
+  user_id?: string;
 
   @ApiProperty({ description: 'Project client' })
-  clientId?: string;
+  client_id?: string;
 }
 
 @Exclude()
@@ -80,15 +89,17 @@ export class ProjectDto extends BaseDto {
     this.source = entity.source;
 
     if (entity.user) {
+      this.user_id = entity.user.id;
       this.user = new UserDto(entity.user);
     }
 
     if (entity.client) {
+      this.client_id = entity.client.id;
       this.client = new ClientDto(entity.client);
     }
 
-    this.createdAt = entity.createdAt;
-    this.updatedAt = entity.updatedAt;
+    this.created_at = entity.created_at;
+    this.updated_at = entity.updated_at;
   }
 
   @Expose() id: string;
@@ -96,10 +107,12 @@ export class ProjectDto extends BaseDto {
   @Expose() name: string;
   @Expose() status: string;
   @Expose() source: string;
+  @Expose() user_id: string;
   @Expose() user: UserDto;
+  @Expose() client_id: string;
   @Expose() client: ClientDto;
-  @Expose() createdAt: Date;
-  @Expose() updatedAt: Date;
+  @Expose() created_at: Date;
+  @Expose() updated_at: Date;
 }
 
 export const dto2entity = (
@@ -112,10 +125,10 @@ export const dto2entity = (
   entity.source = dto.source;
 
   entity.client = new ClientEntity();
-  entity.client.id = dto.clientId;
+  entity.client.id = dto.client_id;
 
   entity.user = new UserEntity();
-  entity.user.id = dto.userId;
+  entity.user.id = dto.user_id;
 
   return entity;
 };

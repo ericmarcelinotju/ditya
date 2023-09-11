@@ -12,7 +12,7 @@ export class SessionStrategy extends PassportStrategy(Strategy, 'session') {
   }
 
   cookieLookup(request: Request): string {
-    const cookies = request.headers.cookie.split(';');
+    const cookies = request.headers.cookie?.split(';');
     if (!cookies || cookies.length <= 0) {
       return null;
     }
