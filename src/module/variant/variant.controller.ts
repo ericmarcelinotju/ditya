@@ -30,8 +30,8 @@ import {
   PutVariantDto,
 } from 'src/dto/variant.dto';
 
-@ApiTags('project')
-@Controller('api/project')
+@ApiTags('variant')
+@Controller('api/variant')
 export class VariantController {
   constructor(private readonly variantService: VariantService) {}
 

@@ -1,7 +1,7 @@
 import { Entity, Column } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 
-@Entity({ name: 'product_categories' })
+@Entity()
 export class ProductCategoryEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;
@@ -9,6 +9,6 @@ export class ProductCategoryEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ length: 2048, nullable: true })
   description: string;
 }

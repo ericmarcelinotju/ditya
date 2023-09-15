@@ -1,8 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 
 @Injectable()
-export class SessionGuard implements CanActivate {
-  canActivate(context: ExecutionContext) {
-    return context.switchToHttp().getRequest().isAuthenticated();
-  }
+export class SessionGuard extends AuthGuard('session') {
+  // implement role guard
 }

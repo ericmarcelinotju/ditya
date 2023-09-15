@@ -40,7 +40,6 @@ export class SaleController {
         summary: 'Success create new sale',
         value: {
           code: 'DVS003',
-          name: 'Sale 3',
           clientId: 'somerandomuuid',
           projectId: 'somerandomuuid',
         } as PostSaleDto,
@@ -67,7 +66,6 @@ export class SaleController {
         value: {
           id: 'uuid',
           code: 'DVS003',
-          name: 'Sale 3',
           clientId: 'somerandomuuid',
           projectId: 'somerandomuuid',
         } as PutSaleDto,

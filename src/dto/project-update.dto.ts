@@ -1,13 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsNotEmpty,
-} from 'class-validator';
+import { IsNotEmpty, IsOptional } from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
 import { ProjectDto } from './project.dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { ProjectUpdateEntity } from 'src/model/project-update.entity';
+import { ProjectStatus } from 'src/constant/enum';
 
 export class PostProjectUpdateDto extends BaseDto {
   @IsNotEmpty()
@@ -16,42 +15,39 @@ export class PostProjectUpdateDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project name' })
-  status: string;
+  status: ProjectStatus;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project date' })
   date: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Project price' })
+  @ApiProperty({ description: 'Project note' })
   note: string;
-
 }
 
 export class PutProjectUpdateDto extends BaseDto {
-  @IsNotEmpty()
-  @ApiProperty({ description: 'ID' })
-  id: string;
-
   @IsNotEmpty()
   @ApiProperty({ description: 'Project ID' })
   projectId: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project name' })
-  status: string;
+  status: ProjectStatus;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project date' })
   date: string;
 
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Project price' })
+  @IsOptional()
+  @ApiProperty({ description: 'Project note' })
   note: string;
-
 }
 
-export class GetProjectUpdateDto extends PagingRequest { }
+export class GetProjectUpdateDto extends PagingRequest {
+  @ApiProperty({ description: 'Update project' })
+  projectId?: string;
+}
 
 @Exclude()
 export class ProjectUpdateDto extends BaseDto {
@@ -59,22 +55,22 @@ export class ProjectUpdateDto extends BaseDto {
     super();
 
     this.id = entity.id;
-    this.project = entity.project;
     this.status = entity.status;
-    this.date = entity.date;
+    this.date = dateUtils.toString(entity.date);
     this.note = entity.note;
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.project = new ProjectDto(entity.project);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
-  @Expose() project: ProjectDto;
-  @Expose() status: string;
+  @Expose() status: ProjectStatus;
   @Expose() description: string;
   @Expose() date: string;
   @Expose() note: string;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() project: ProjectDto;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (
@@ -86,8 +82,8 @@ export const dto2entity = async (
     entity.project = new ProjectEntity();
     entity.project.id = dto.projectId;
   }
+  entity.date = dateUtils.toDate(dto.date);
   entity.note = dto.note;
-  entity.date = dto.date;
 
   return entity;
 };

@@ -3,6 +3,11 @@ import { IsNotEmpty, IsOptional } from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import { ProjectEntity } from 'src/model/project.entity';
+import { UserDto } from './user.dto';
+import { ClientDto } from './client.dto';
+import { ClientEntity } from 'src/model/client.entity';
+import { UserEntity } from 'src/model/user.entity';
+import { ProjectStatus } from 'src/constant/enum';
 
 export class PostProjectDto extends BaseDto {
   @IsNotEmpty()
@@ -13,20 +18,28 @@ export class PostProjectDto extends BaseDto {
   @ApiProperty({ description: 'Project name' })
   name: string;
 
+  @IsOptional()
+  @ApiProperty({ description: 'Project description' })
+  description: string;
+
   @IsNotEmpty()
   @ApiProperty({ description: 'Project status' })
-  status: string;
+  status: ProjectStatus;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project source' })
   source: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project user' })
+  user_id: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project client' })
+  client_id: string;
 }
 
 export class PutProjectDto extends BaseDto {
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Company ID' })
-  id: string;
-
   @IsOptional()
   @ApiProperty({ description: 'Project Code' })
   code: string;
@@ -36,15 +49,33 @@ export class PutProjectDto extends BaseDto {
   name: string;
 
   @IsOptional()
+  @ApiProperty({ description: 'Project description' })
+  description: string;
+
+  @IsOptional()
   @ApiProperty({ description: 'Project status' })
-  status: string;
+  status: ProjectStatus;
 
   @IsOptional()
   @ApiProperty({ description: 'Project source' })
   source: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project user' })
+  user_id: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project client' })
+  client_id: string;
 }
 
-export class GetProjectDto extends PagingRequest { }
+export class GetProjectDto extends PagingRequest {
+  @ApiProperty({ description: 'Project user' })
+  user_id?: string;
+
+  @ApiProperty({ description: 'Project client' })
+  client_id?: string;
+}
 
 @Exclude()
 export class ProjectDto extends BaseDto {
@@ -56,8 +87,19 @@ export class ProjectDto extends BaseDto {
     this.code = entity.code;
     this.status = entity.status;
     this.source = entity.source;
-    this.createdAt = entity.createdAt;
-    this.updatedAt = entity.updatedAt;
+
+    if (entity.user) {
+      this.user_id = entity.user.id;
+      this.user = new UserDto(entity.user);
+    }
+
+    if (entity.client) {
+      this.client_id = entity.client.id;
+      this.client = new ClientDto(entity.client);
+    }
+
+    this.created_at = entity.created_at;
+    this.updated_at = entity.updated_at;
   }
 
   @Expose() id: string;
@@ -65,18 +107,28 @@ export class ProjectDto extends BaseDto {
   @Expose() name: string;
   @Expose() status: string;
   @Expose() source: string;
-  @Expose() createdAt: Date;
-  @Expose() updatedAt: Date;
+  @Expose() user_id: string;
+  @Expose() user: UserDto;
+  @Expose() client_id: string;
+  @Expose() client: ClientDto;
+  @Expose() created_at: Date;
+  @Expose() updated_at: Date;
 }
 
-export const dto2entity = async (
+export const dto2entity = (
   dto: PostProjectDto | PutProjectDto,
-): Promise<ProjectEntity> => {
+): ProjectEntity => {
   const entity = new ProjectEntity();
   entity.name = dto.name;
   entity.code = dto.code;
   entity.status = dto.status;
   entity.source = dto.source;
+
+  entity.client = new ClientEntity();
+  entity.client.id = dto.client_id;
+
+  entity.user = new UserEntity();
+  entity.user.id = dto.user_id;
 
   return entity;
 };

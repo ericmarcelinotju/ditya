@@ -5,6 +5,9 @@ import { Seeder } from './seeder';
 import { RoleSeederModule } from './role/seed';
 import { UserSeederModule } from './user/seed';
 import { PermissionSeederModule } from './permission/seed';
+import { DivisionSeederModule } from './division/seed';
+import { ClientSeederModule } from './client/seed';
+import { ProjectSeederModule } from './project/seed';
 
 /**
  * Import and provide seeder classes.
@@ -29,9 +32,12 @@ import { PermissionSeederModule } from './permission/seed';
       }),
       inject: [ConfigService],
     }),
-    UserSeederModule,
-    RoleSeederModule,
+    ClientSeederModule,
+    DivisionSeederModule,
     PermissionSeederModule,
+    RoleSeederModule,
+    UserSeederModule,
+    ProjectSeederModule,
   ],
   providers: [Seeder],
 })

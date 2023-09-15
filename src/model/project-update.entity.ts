@@ -1,25 +1,25 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
-import { UserEntity } from './user.entity';
 import { ProjectEntity } from './project.entity';
+import { ProjectStatus } from 'src/constant/enum';
+import { UserEntity } from './user.entity';
 
-@Entity({ name: 'project_updates' })
+@Entity()
 export class ProjectUpdateEntity extends BaseEntity {
-  @Column({ unique: true })
-  id: string;
-
-
-  
   @Column()
-  status: string;
-  
-  @Column()
-  date: string;
+  status: ProjectStatus;
 
   @Column()
+  date: Date;
+
+  @Column({ nullable: true })
   note: string;
 
   @ManyToOne(() => ProjectEntity)
   @JoinColumn()
   project: ProjectEntity;
+
+  @ManyToOne(() => UserEntity)
+  @JoinColumn()
+  user: UserEntity;
 }

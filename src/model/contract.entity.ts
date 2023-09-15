@@ -2,20 +2,22 @@ import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { ProjectEntity } from './project.entity';
 import { ClientEntity } from './client.entity';
+import Decimal from 'decimal.js';
+import { currencyOptions } from './helper/currency.options';
 
-@Entity({ name: 'contracts' })
+@Entity()
 export class ContractEntity extends BaseEntity {
   @Column({ unique: true })
-  id: string;
-
-  @Column()
   code: string;
 
   @Column()
-  date_from: string;
+  date_from: Date;
 
   @Column()
-  date_to: string;
+  date_to: Date;
+
+  @Column('decimal', currencyOptions)
+  total_price: Decimal;
 
   @Column()
   content: string;
@@ -28,7 +30,7 @@ export class ContractEntity extends BaseEntity {
   @JoinColumn()
   project: ProjectEntity;
 
-  @ManyToOne(() => ClientEntity, { nullable: true })
+  @ManyToOne(() => ClientEntity)
   @JoinColumn()
   client: ClientEntity;
 }

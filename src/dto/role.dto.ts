@@ -50,6 +50,6 @@ export class RoleDto extends BaseDto {
   @Expose() name: string;
   @Expose() description: string;
   @Expose() permissions: PermissionDto[];
-  @Expose() createdAt: Date;
-  @Expose() updatedAt: Date;
+  @Expose() created_at: Date;
+  @Expose() updated_at: Date;
 }

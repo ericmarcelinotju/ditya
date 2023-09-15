@@ -2,16 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ProjectCostEntity } from 'src/model/project-cost.entity';
-import {
-  dto2entity,
-  getConditionsFromPagingRequest,
-  PagingResponse,
-} from 'src/utils/dto';
+import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import {
   GetProjectCostDto,
   PostProjectCostDto,
   PutProjectCostDto,
   ProjectCostDto,
+  dto2entity,
 } from 'src/dto/project-cost.dto';
 
 @Injectable()
@@ -31,8 +28,8 @@ export class ProjectCostService {
   }
 
   async create(dto: PostProjectCostDto): Promise<ProjectCostDto> {
-    const entity = new ProjectCostEntity();
-    dto2entity(dto, entity);
+    let entity = new ProjectCostEntity();
+    entity = await dto2entity(dto);
 
     await this.projectCostRepository.save(entity);
     return new ProjectCostDto(entity);
@@ -60,17 +57,17 @@ export class ProjectCostService {
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: entities,
-      totalItem: totalItem,
-      totalPage: totalPage,
-      currentPage: page,
+      total_item: totalItem,
+      total_page: totalPage,
+      current_page: page,
     };
 
     return out;
   }
 
   async update(id: string, dto: PutProjectCostDto): Promise<ProjectCostDto> {
-    const projectCost = new ProjectCostEntity();
-    dto2entity(dto, projectCost);
+    let projectCost = new ProjectCostEntity();
+    projectCost = await dto2entity(dto);
 
     await this.projectCostRepository.update(id, projectCost);
     return await this.findOneById(id);

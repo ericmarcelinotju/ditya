@@ -1,34 +1,21 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
+import Decimal from 'decimal.js';
 import { BaseEntity } from 'src/utils/entities';
-import { ProjectUpdateEntity } from './project-update.entity';
 import { ProductEntity } from './product.entity';
+import { SaleEntity } from './sale.entity';
+import { currencyOptions } from './helper/currency.options';
 
-@Entity({ name: 'sale_product' })
+@Entity()
 export class SaleProductEntity extends BaseEntity {
-  @Column({ unique: true })
-  id: string;
-
   @Column()
   quantity: number;
 
-  @Column()
-  price: number;
+  @Column('decimal', currencyOptions)
+  price: Decimal;
 
-  @Column()
-  status: string;
-  
-  @Column()
-  source: string;
-
-  @Column()
-  user_id: string;
-
-  @Column()
-  client_id: string;
-
-  @ManyToOne(() => ProjectUpdateEntity)
+  @ManyToOne(() => SaleEntity)
   @JoinColumn()
-  project_update: ProjectUpdateEntity;
+  sale: SaleEntity;
 
   @ManyToOne(() => ProductEntity)
   @JoinColumn()

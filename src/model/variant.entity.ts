@@ -2,10 +2,9 @@ import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { VariantCategoryEntity } from './variant-category.entity';
 
-@Entity({ name: 'variants' })
+@Entity()
 export class VariantEntity extends BaseEntity {
-  @Column({ unique: true })
-  id: string;
+  
 
   @Column()
   name: string;
@@ -13,5 +12,4 @@ export class VariantEntity extends BaseEntity {
   @ManyToOne(() => VariantCategoryEntity)
   @JoinColumn()
   category: VariantCategoryEntity;
-
 }

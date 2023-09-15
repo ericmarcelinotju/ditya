@@ -68,13 +68,13 @@ export class ContractDto extends BaseDto {
 
     this.id = entity.id;
     this.code = entity.code;
-    this.date_from = entity.date_from;
-    this.date_to = entity.date_to;
+    this.date_from = dateUtils.toString(entity.date_from);
+    this.date_to = dateUtils.toString(entity.date_to);
     this.client = entity.client;
     this.project = entity.project;
     this.contract = entity.contract;
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -84,8 +84,8 @@ export class ContractDto extends BaseDto {
   @Expose() client: ClientEntity;
   @Expose() project: ProjectEntity;
   @Expose() contract: ContractEntity;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (
@@ -93,8 +93,8 @@ export const dto2entity = async (
 ): Promise<ContractEntity> => {
   const entity = new ContractEntity();
   entity.code = dto.code;
-  entity.date_from = dto.date_from;
-  entity.date_to = dto.date_to;
+  entity.date_from = dateUtils.toDate(dto.date_from);
+  entity.date_to = dateUtils.toDate(dto.date_to);
   if (dto.projectId) {
     entity.project = new ProjectEntity();
     entity.project.id = dto.projectId;

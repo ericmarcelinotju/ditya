@@ -12,7 +12,7 @@ import { currencyOptions } from './helper/currency.options';
 import { ProductCategoryEntity } from './product-category.entity';
 import { VariantEntity } from './variant.entity';
 
-@Entity({ name: 'products' })
+@Entity()
 export class ProductEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;
@@ -20,7 +20,7 @@ export class ProductEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ length: 2048, nullable: true })
   description: string;
 
   @Column()

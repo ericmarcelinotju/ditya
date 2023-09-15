@@ -5,6 +5,8 @@ import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { ProductController } from './product.controller';
 import { ProductService } from './product.service';
 import { VariantEntity } from 'src/model/variant.entity';
+import { ProductCategoryController } from './category/category.controller';
+import { ProductCategoryService } from './category/category.service';
 
 @Module({
   imports: [
@@ -14,8 +16,8 @@ import { VariantEntity } from 'src/model/variant.entity';
       VariantEntity,
     ]),
   ],
-  controllers: [ProductController],
-  providers: [ProductService],
-  exports: [ProductService],
+  controllers: [ProductController, ProductCategoryController],
+  providers: [ProductService, ProductCategoryService],
+  exports: [ProductService, ProductCategoryService],
 })
 export class ProductModule {}

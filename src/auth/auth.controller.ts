@@ -1,11 +1,5 @@
-import {
-  Body,
-  Controller,
-  Post,
-  Req,
-  Request,
-  UseGuards,
-} from '@nestjs/common';
+import { Request, Response } from 'express';
+import { Body, Controller, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody, ApiResponse } from '@nestjs/swagger';
 import { text } from 'src/constant/text';
 import { UserDto } from 'src/dto/user.dto';
@@ -15,6 +9,7 @@ import { LoginDto, LoginResponseDto, RegisterDto } from './auth.dto';
 import { AuthService } from './auth.service';
 import { SessionGuard } from './session.guard';
 import { LocalGuard } from './local.guard';
+import { config } from 'src/config';
 
 @ApiTags('auth')
 @Controller('api/auth')
@@ -44,11 +39,25 @@ export class AuthController {
   })
   @ApiResponse({ type: BaseResponse<LoginResponseDto>, status: 200 })
   @Post('login')
-  async login(@Req() req: Request): Promise<BaseResponse<LoginResponseDto>> {
-    // Logic in LocalGuard
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, {
-      user: req['session'].passport.user,
+  async login(
+    @Req() req: Request,
+    @Res({ passthrough: true }) resp: Response,
+    @Body() body: LoginDto,
+  ): Promise<BaseResponse<LoginResponseDto>> {
+    const user = getLocalUser(req);
+    const accessToken = await this.authService.login(user, body.remember_me);
+
+    const response: LoginResponseDto = {
+      accessToken: accessToken,
+      user,
+    };
+
+    resp.cookie(config.authName, accessToken, {
+      maxAge: 900000,
+      httpOnly: true,
     });
+
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, response);
   }
 
   @UseGuards(SessionGuard)

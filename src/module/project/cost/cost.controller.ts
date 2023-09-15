@@ -30,8 +30,8 @@ import {
 } from 'src/dto/project-cost.dto';
 import { ProjectCostService } from './cost.service';
 
-@ApiTags('product-cost')
-@Controller('api/product/cost')
+@ApiTags('project-cost')
+@Controller('api/project/cost')
 export class ProjectCostController {
   constructor(private readonly productCostService: ProjectCostService) {}
 

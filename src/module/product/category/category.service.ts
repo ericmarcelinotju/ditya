@@ -2,11 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
-import {
-  dto2entity,
-  getConditionsFromPagingRequest,
-  PagingResponse,
-} from 'src/utils/dto';
+import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import {
   GetProductCategoryDto,
   PostProductCategoryDto,
@@ -31,11 +27,7 @@ export class ProductCategoryService {
   }
 
   async create(dto: PostProductCategoryDto): Promise<ProductCategoryDto> {
-    const entity = new ProductCategoryEntity();
-    dto2entity(dto, entity);
-
-    await this.productCategoryRepository.save(entity);
-    return new ProductCategoryDto(entity);
+    return await this.productCategoryRepository.save(dto);
   }
 
   async read(
@@ -62,9 +54,9 @@ export class ProductCategoryService {
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: entities,
-      totalItem: totalItem,
-      totalPage: totalPage,
-      currentPage: page,
+      total_item: totalItem,
+      total_page: totalPage,
+      current_page: page,
     };
 
     return out;
@@ -74,10 +66,7 @@ export class ProductCategoryService {
     id: string,
     dto: PutProductCategoryDto,
   ): Promise<ProductCategoryDto> {
-    const productCategory = new ProductCategoryEntity();
-    dto2entity(dto, productCategory);
-
-    await this.productCategoryRepository.update(id, productCategory);
+    await this.productCategoryRepository.update(id, dto);
     return await this.findOneById(id);
   }
 }

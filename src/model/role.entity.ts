@@ -2,7 +2,7 @@ import { Entity, Column, ManyToMany, JoinTable } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { PermissionEntity } from './permission.entity';
 
-@Entity({ name: 'roles' })
+@Entity()
 export class RoleEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;
@@ -10,7 +10,7 @@ export class RoleEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ length: 2048, nullable: true })
   description: string;
 
   @ManyToMany(() => PermissionEntity, { cascade: true })

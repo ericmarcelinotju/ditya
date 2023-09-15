@@ -68,9 +68,9 @@ export class ProductService {
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: entities,
-      totalItem: totalItem,
-      totalPage: totalPage,
-      currentPage: page,
+      total_item: totalItem,
+      total_page: totalPage,
+      current_page: page,
     };
 
     return out;

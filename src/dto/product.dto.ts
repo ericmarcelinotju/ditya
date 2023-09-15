@@ -80,8 +80,8 @@ export class ProductDto extends BaseDto {
     if (entity.variants) {
       this.variants = entity.variants;
     }
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -93,8 +93,8 @@ export class ProductDto extends BaseDto {
   @Expose() cost: Decimal;
   @Expose() category: ProductCategoryDto;
   @Expose() variants: VariantDto[];
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = (

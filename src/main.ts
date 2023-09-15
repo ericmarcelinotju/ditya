@@ -11,7 +11,7 @@ async function bootstrap() {
     origin: ['http://localhost:3000', 'http://localhost:9099'],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTION'],
-    allowedHeaders: ['Origin', 'Authorization', 'Content-Type'],
+    allowedHeaders: ['Origin', 'Authorization', 'Content-Type', 'X-XSRF-Token'],
   });
 
   app.useGlobalFilters(new AllExceptionFilter());

@@ -3,34 +3,23 @@ import Decimal from 'decimal.js';
 import { BaseEntity } from 'src/utils/entities';
 import { currencyOptions } from './helper/currency.options';
 import { ProjectEntity } from './project.entity';
-import { UserEntity } from './user.entity';
 
-@Entity({ name: 'project_costs' })
+@Entity()
 export class ProjectCostEntity extends BaseEntity {
-  @Column({ unique: true })
-  id: string;
-
   @Column()
   name: string;
 
-  @Column()
+  @Column({ length: 2048, nullable: true })
   description: string;
 
   @Column()
-  date: string;
+  date: Date;
 
   @Column('decimal', currencyOptions)
   price: Decimal;
 
-  @Column()
-  uom: string;
-
   @Column({ nullable: true })
-  image: string;
-
-  @ManyToOne(() => UserEntity)
-  @JoinColumn()
-  user: UserEntity;
+  picture: string;
 
   @ManyToOne(() => ProjectEntity)
   @JoinColumn()

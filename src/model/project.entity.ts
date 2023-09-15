@@ -1,21 +1,24 @@
-import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, Column, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
+import { ProjectStatus } from 'src/constant/enum';
 import { BaseEntity } from 'src/utils/entities';
 import { UserEntity } from './user.entity';
 import { ClientEntity } from './client.entity';
+import { ProjectCostEntity } from './project-cost.entity';
+import { ProjectUpdateEntity } from './project-update.entity';
 
-@Entity({ name: 'projects' })
+@Entity()
 export class ProjectEntity extends BaseEntity {
-  @Column({ unique: true })
-  id: string;
-
   @Column()
   code: string;
 
   @Column()
   name: string;
 
+  @Column({ length: 2048, nullable: true })
+  description: string;
+
   @Column()
-  status: string;
+  status: ProjectStatus;
 
   @Column()
   source: string;
@@ -27,4 +30,10 @@ export class ProjectEntity extends BaseEntity {
   @ManyToOne(() => UserEntity)
   @JoinColumn()
   user: UserEntity;
+
+  @OneToMany(() => ProjectCostEntity, (cost) => cost.project)
+  costs: ProjectCostEntity[];
+
+  @OneToMany(() => ProjectUpdateEntity, (update) => update.project)
+  updates: ProjectUpdateEntity[];
 }

@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional } from 'class-validator';
+import { IsNotEmpty } from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
@@ -60,7 +60,10 @@ export class PutProjectCostDto extends BaseDto {
   userId: string;
 }
 
-export class GetProjectCostDto extends PagingRequest {}
+export class GetProjectCostDto extends PagingRequest {
+  @ApiProperty({ description: 'Update project' })
+  projectId?: string;
+}
 
 @Exclude()
 export class ProjectCostDto extends BaseDto {
@@ -69,11 +72,11 @@ export class ProjectCostDto extends BaseDto {
 
     this.id = entity.id;
     this.name = entity.name;
-    this.project = entity.project;
     this.description = entity.description;
-    this.date = entity.date;
-    this.createdAt = dateUtils.toString(entity.createdAt);
-    this.updatedAt = dateUtils.toString(entity.updatedAt);
+    this.date = dateUtils.toString(entity.date);
+    this.project = new ProjectDto(entity.project);
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
@@ -82,8 +85,8 @@ export class ProjectCostDto extends BaseDto {
   @Expose() description: string;
   @Expose() date: string;
   @Expose() price: Decimal;
-  @Expose() createdAt: string;
-  @Expose() updatedAt: string;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (
@@ -96,7 +99,7 @@ export const dto2entity = async (
     entity.project.id = dto.projectId;
   }
   entity.description = dto.description;
-  entity.date = dto.date;
+  entity.date = dateUtils.toDate(dto.date);
 
   return entity;
 };

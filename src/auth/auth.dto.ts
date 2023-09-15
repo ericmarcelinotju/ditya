@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose, Type } from 'class-transformer';
-import { IsEmail, IsNotEmpty } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional } from 'class-validator';
 import { BaseDto } from 'src/utils/dto';
 import { UserDto } from 'src/dto/user.dto';
 import { IsSameAs } from 'src/decorator/match.decorator';
@@ -18,9 +18,17 @@ export class LoginDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Login password' })
   password: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Remember me' })
+  remember_me: boolean;
 }
 
 export class LoginResponseDto extends BaseDto {
+  @Expose()
+  @ApiProperty({ description: 'Access Token' })
+  accessToken: string;
+
   @Type(() => UserDto)
   @ApiProperty({ description: 'Logged in user information' })
   user: UserDto;

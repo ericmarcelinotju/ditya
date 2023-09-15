@@ -1,10 +1,12 @@
-import { Entity, Column } from 'typeorm';
+import { Entity, Column, OneToMany } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
+import { ClientAddressEntity } from './client-address.entity';
+import { ClientContactEntity } from './client-contact.entity';
 
-@Entity({ name: 'clients' })
+@Entity()
 export class ClientEntity extends BaseEntity {
   @Column({ unique: true })
-  id: string;
+  code: string;
 
   @Column()
   name: string;
@@ -16,14 +18,20 @@ export class ClientEntity extends BaseEntity {
   purchase_type: string;
 
   @Column()
-  business_unit: string;
-
-  @Column()
   credit: number;
 
   @Column({ nullable: true })
-  ticket_no: string;
+  phone_number: string;
 
   @Column({ nullable: true })
-  field_coordinates: string;
+  email: string;
+
+  @Column({ nullable: true })
+  website: string;
+
+  @OneToMany(() => ClientAddressEntity, (address) => address.client)
+  addresses: ClientAddressEntity[];
+
+  @OneToMany(() => ClientContactEntity, (contact) => contact.client)
+  contacts: ClientContactEntity[];
 }

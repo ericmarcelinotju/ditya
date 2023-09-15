@@ -1,12 +1,23 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsPhoneNumber,
+  IsUrl,
+} from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
-import { DivisionEntity } from 'src/model/division.entity';
 import * as dateUtils from 'src/utils/date';
 import { ClientEntity } from 'src/model/client.entity';
+import { ClientAddressDto } from './client-address.dto';
+import { ClientContactDto } from './client-contact.dto';
 
 export class PostClientDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Company code' })
+  code: string;
+
   @IsNotEmpty()
   @ApiProperty({ description: 'Company name' })
   name: string;
@@ -20,20 +31,23 @@ export class PostClientDto extends BaseDto {
   purchase_type: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Company business unit' })
-  business_unit: string;
-
-  @IsNotEmpty()
   @ApiProperty({ description: 'Company credit' })
   credit: number;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company ticket' })
-  ticket_no: string;
+  @IsPhoneNumber('ID')
+  @ApiProperty({ description: 'Company phone number' })
+  phone_number: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company coordinates' })
-  field_coordiantes: string;
+  @IsEmail()
+  @ApiProperty({ description: 'Company email' })
+  email: string;
+
+  @IsOptional()
+  @IsUrl()
+  @ApiProperty({ description: 'Company website' })
+  website: string;
 }
 
 export class PutClientDto extends BaseDto {
@@ -41,6 +55,10 @@ export class PutClientDto extends BaseDto {
   @ApiProperty({ description: 'Company ID' })
   id: string;
 
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Company code' })
+  code: string;
+
   @IsOptional()
   @ApiProperty({ description: 'Company name' })
   name: string;
@@ -54,20 +72,23 @@ export class PutClientDto extends BaseDto {
   purchase_type: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company business unit' })
-  business_unit: string;
-
-  @IsOptional()
   @ApiProperty({ description: 'Company credit' })
   credit: number;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company ticket' })
-  ticket_no: string;
+  @IsPhoneNumber('ID')
+  @ApiProperty({ description: 'Company phone number' })
+  phone_number: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Company coordinates' })
-  field_coordiantes: string;
+  @IsEmail()
+  @ApiProperty({ description: 'Company email' })
+  email: string;
+
+  @IsOptional()
+  @IsUrl()
+  @ApiProperty({ description: 'Company website' })
+  website: string;
 }
 
 export class GetClientDto extends PagingRequest {}
@@ -78,39 +99,54 @@ export class ClientDto extends BaseDto {
     super();
 
     this.id = entity.id;
+    this.code = entity.code;
     this.name = entity.name;
     this.company_type = entity.company_type;
     this.purchase_type = entity.purchase_type;
     this.credit = entity.credit;
-    this.ticket_no = entity.ticket_no;
-    this.field_coordiantes = entity.field_coordinates;
-    this.createdAt = entity.createdAt;
-    this.updatedAt = entity.updatedAt;
+    this.phone_number = entity.phone_number;
+    this.email = entity.email;
+    this.website = entity.website;
+
+    this.addresses = entity.addresses
+      ? entity.addresses.map((address) => new ClientAddressDto(address))
+      : [];
+
+    this.contacts = entity.contacts
+      ? entity.contacts.map((contact) => new ClientContactDto(contact))
+      : [];
+
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
   }
 
   @Expose() id: string;
+  @Expose() code: string;
   @Expose() name: string;
   @Expose() company_type: string;
   @Expose() purchase_type: string;
-  @Expose() business_unit: string;
   @Expose() credit: number;
-  @Expose() ticket_no?: string;
-  @Expose() field_coordiantes?: string;
-  @Expose() createdAt: Date;
-  @Expose() updatedAt: Date;
+  @Expose() phone_number: string;
+  @Expose() email: string;
+  @Expose() website: string;
+  @Expose() addresses: ClientAddressDto[];
+  @Expose() contacts: ClientContactDto[];
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
 }
 
 export const dto2entity = async (
   dto: PostClientDto | PutClientDto,
 ): Promise<ClientEntity> => {
   const entity = new ClientEntity();
+  entity.code = dto.code;
   entity.name = dto.name;
   entity.company_type = dto.company_type;
   entity.purchase_type = dto.purchase_type;
-  entity.business_unit = dto.business_unit;
   entity.credit = dto.credit;
-  entity.ticket_no = dto.ticket_no;
-  entity.field_coordinates = dto.field_coordiantes;
+  entity.phone_number = dto.phone_number;
+  entity.email = dto.email;
+  entity.website = dto.website;
 
   return entity;
 };
