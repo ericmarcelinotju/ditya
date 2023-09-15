@@ -18,23 +18,23 @@ import {
 export class ProjectCostService {
   constructor(
     @InjectRepository(ProjectCostEntity)
-    private productCategoryRepository: Repository<ProjectCostEntity>,
+    private projectCostRepository: Repository<ProjectCostEntity>,
   ) {}
 
   async findOneById(id: string): Promise<ProjectCostDto> {
-    const entity = await this.productCategoryRepository.findOneBy({ id });
+    const entity = await this.projectCostRepository.findOneBy({ id });
     return new ProjectCostDto(entity);
   }
 
   async remove(id: string): Promise<void> {
-    await this.productCategoryRepository.softDelete(id);
+    await this.projectCostRepository.softDelete(id);
   }
 
   async create(dto: PostProjectCostDto): Promise<ProjectCostDto> {
     const entity = new ProjectCostEntity();
     dto2entity(dto, entity);
 
-    await this.productCategoryRepository.save(entity);
+    await this.projectCostRepository.save(entity);
     return new ProjectCostDto(entity);
   }
 
@@ -42,7 +42,7 @@ export class ProjectCostService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
-    const list = await this.productCategoryRepository.find({
+    const list = await this.projectCostRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
@@ -56,7 +56,7 @@ export class ProjectCostService {
       entities.push(new ProjectCostDto(entity));
     }
 
-    const totalItem = await this.productCategoryRepository.count({ where });
+    const totalItem = await this.projectCostRepository.count({ where });
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: entities,
@@ -69,10 +69,10 @@ export class ProjectCostService {
   }
 
   async update(id: string, dto: PutProjectCostDto): Promise<ProjectCostDto> {
-    const productCategory = new ProjectCostEntity();
-    dto2entity(dto, productCategory);
+    const projectCost = new ProjectCostEntity();
+    dto2entity(dto, projectCost);
 
-    await this.productCategoryRepository.update(id, productCategory);
+    await this.projectCostRepository.update(id, projectCost);
     return await this.findOneById(id);
   }
 }

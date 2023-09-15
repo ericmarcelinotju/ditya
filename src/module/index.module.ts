@@ -15,6 +15,7 @@ import { VariantModule } from './variant/variant.module';
     RoleModule,
     DivisionModule,
     PermissionModule,
+    
 
     VariantCategoryModule,
     VariantModule,
