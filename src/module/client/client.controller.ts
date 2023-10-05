@@ -81,7 +81,6 @@ export class ClientController {
       a: {
         summary: 'Success create new client',
         value: {
-          id: 'uuid',
           code: 'C001',
           name: 'Client 001',
           company_type: 'education',

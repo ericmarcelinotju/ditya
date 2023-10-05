@@ -6,7 +6,7 @@ import { ClientEntity } from './client.entity';
 import { ProjectCostEntity } from './project-cost.entity';
 import { ProjectUpdateEntity } from './project-update.entity';
 
-@Entity()
+@Entity({ name: 'project' })
 export class ProjectEntity extends BaseEntity {
   @Column()
   code: string;

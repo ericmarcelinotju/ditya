@@ -2,7 +2,7 @@ import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { ProjectUpdateEntity } from './project-update.entity';
 
-@Entity()
+@Entity({ name: 'project_meeting' })
 export class ProjectMeetingEntity extends BaseEntity {
   @Column()
   date: Date;
@@ -11,18 +11,18 @@ export class ProjectMeetingEntity extends BaseEntity {
   subject: string;
 
   @Column()
-  attendees: string[];
+  attendee: string;
 
   @Column()
   summary: string;
 
   @Column()
-  pictures: string[];
+  picture: string;
 
   @Column()
-  attachments: string[];
+  attachment: string;
 
   @ManyToOne(() => ProjectUpdateEntity)
   @JoinColumn()
-  project_update: ProjectUpdateEntity;
+  projectUpdate: ProjectUpdateEntity;
 }

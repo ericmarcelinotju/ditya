@@ -9,6 +9,7 @@ import { ProjectDto } from './project.dto';
 import { ClientDto } from './client.dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { formatCurrency } from 'src/utils/string';
+import Decimal from 'decimal.js';
 
 export class PostSaleDto extends BaseDto {
   @IsNotEmpty()
@@ -18,6 +19,10 @@ export class PostSaleDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Sale note' })
   note: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Sale total price' })
+  totalPrice: Decimal;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Sale Project' })
@@ -30,10 +35,6 @@ export class PostSaleDto extends BaseDto {
 
 export class PutSaleDto extends BaseDto {
   @IsNotEmpty()
-  @ApiProperty({ description: 'Sale ID' })
-  id: string;
-
-  @IsNotEmpty()
   @ApiProperty({ description: 'Sale code' })
   code: string;
 
@@ -43,7 +44,7 @@ export class PutSaleDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Sale total price' })
-  total_price: string;
+  totalPrice: Decimal;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Sale Project' })
@@ -65,8 +66,8 @@ export class SaleDto extends BaseDto {
     this.code = entity.code;
     this.note = entity.note;
     this.total_price = formatCurrency(entity.total_price);
-    this.project = new ProjectDto(entity.project);
-    this.client = new ClientDto(entity.client);
+    if (entity.project) this.project = new ProjectDto(entity.project);
+    if (entity.client) this.client = new ClientDto(entity.client);
     this.created_at = dateUtils.toString(entity.created_at);
     this.updated_at = dateUtils.toString(entity.updated_at);
   }
@@ -91,6 +92,7 @@ export const dto2entity = async (
   entity.project.id = dto.projectId;
   entity.client = new ClientEntity();
   entity.client.id = dto.clientId;
+  entity.total_price = dto.totalPrice;
 
   return entity;
 };

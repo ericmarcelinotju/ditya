@@ -51,7 +51,6 @@ export class RoleService {
       getConditionsFromPagingRequest(dto);
 
     const list = await this.roleRepository.find({
-      relations: ['permissions'],
       where: where,
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },

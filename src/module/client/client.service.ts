@@ -43,7 +43,6 @@ export class ClientService {
 
     const list = await this.clientRepository.find({
       where: where,
-      relations: ['addresses', 'contacts'],
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
       skip: offset,

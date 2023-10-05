@@ -23,7 +23,7 @@ export class PostProjectCostDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project date' })
-  date: string;
+  date: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project price' })
@@ -49,7 +49,7 @@ export class PutProjectCostDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project date' })
-  date: string;
+  date: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project price' })
@@ -99,7 +99,7 @@ export const dto2entity = async (
     entity.project.id = dto.projectId;
   }
   entity.description = dto.description;
-  entity.date = dateUtils.toDate(dto.date);
+  entity.date = new Date(dto.date);
 
   return entity;
 };

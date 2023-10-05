@@ -52,10 +52,6 @@ export class PostClientDto extends BaseDto {
 
 export class PutClientDto extends BaseDto {
   @IsNotEmpty()
-  @ApiProperty({ description: 'Company ID' })
-  id: string;
-
-  @IsNotEmpty()
   @ApiProperty({ description: 'Company code' })
   code: string;
 
@@ -107,14 +103,17 @@ export class ClientDto extends BaseDto {
     this.phone_number = entity.phone_number;
     this.email = entity.email;
     this.website = entity.website;
+    if (entity.addresses) {
+      this.addresses = entity.addresses
+        ? entity.addresses.map((address) => new ClientAddressDto(address))
+        : [];
+    }
 
-    this.addresses = entity.addresses
-      ? entity.addresses.map((address) => new ClientAddressDto(address))
-      : [];
-
-    this.contacts = entity.contacts
-      ? entity.contacts.map((contact) => new ClientContactDto(contact))
-      : [];
+    if (entity.contacts) {
+      this.contacts = entity.contacts
+        ? entity.contacts.map((contact) => new ClientContactDto(contact))
+        : [];
+    }
 
     this.created_at = dateUtils.toString(entity.created_at);
     this.updated_at = dateUtils.toString(entity.updated_at);

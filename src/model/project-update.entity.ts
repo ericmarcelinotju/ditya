@@ -4,7 +4,7 @@ import { ProjectEntity } from './project.entity';
 import { ProjectStatus } from 'src/constant/enum';
 import { UserEntity } from './user.entity';
 
-@Entity()
+@Entity({ name: 'project_update' })
 export class ProjectUpdateEntity extends BaseEntity {
   @Column()
   status: ProjectStatus;

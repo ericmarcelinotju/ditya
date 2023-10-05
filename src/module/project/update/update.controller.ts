@@ -32,7 +32,7 @@ import { ProjectUpdateService } from './update.service';
 import { ProjectStatus } from 'src/constant/enum';
 
 @ApiTags('project-update')
-@Controller('api/project/update')
+@Controller('api/project-update')
 export class ProjectUpdateController {
   constructor(private readonly productUpdateService: ProjectUpdateService) {}
 
@@ -47,7 +47,7 @@ export class ProjectUpdateController {
         value: {
           projectId: 'uuid',
           status: ProjectStatus.LEAD,
-          date: '22 March 1997',
+          date: 0,
           note: 'Notes',
         } as PutProjectUpdateDto,
       },
@@ -79,7 +79,7 @@ export class ProjectUpdateController {
         value: {
           projectId: 'uuid',
           status: ProjectStatus.LEAD,
-          date: '22 March 1997',
+          date: 0,
           note: 'Notes',
         } as PutProjectUpdateDto,
       },

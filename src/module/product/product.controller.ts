@@ -30,6 +30,7 @@ import {
   PostProductDto,
   GetProductDto,
   PutProductDto,
+  AddVariantDto,
 } from 'src/dto/product.dto';
 import { ProductService } from './product.service';
 import { unlinkSync } from 'fs';
@@ -131,6 +132,18 @@ export class ProductController {
   @Get('/:id')
   async detail(@Param('id') id: string): Promise<BaseResponse<ProductDto>> {
     const result = await this.productService.findOneById(id);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @ApiOperation({ summary: 'Get product detail by id' })
+  @ApiResponse({ type: BaseResponse<ProductDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Post('/:id')
+  async addProductVariant(
+    @Param('id') id: string,
+    @Body() body: AddVariantDto,
+  ): Promise<BaseResponse<ProductDto>> {
+    const result = await this.productService.addVariant(id, body);
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

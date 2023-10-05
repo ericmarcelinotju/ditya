@@ -2,7 +2,7 @@ import { Entity, Column } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { PermissionMethod } from 'src/constant/enum';
 
-@Entity()
+@Entity({ name: 'permission' })
 export class PermissionEntity extends BaseEntity {
   @Column()
   module: string;

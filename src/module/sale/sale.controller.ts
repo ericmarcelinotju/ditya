@@ -26,7 +26,7 @@ import { text } from 'src/constant/text';
 import { PagingResponse } from 'src/utils/dto';
 
 @ApiTags('division')
-@Controller('api/division')
+@Controller('api/sale')
 export class SaleController {
   constructor(private readonly saleService: SaleService) {}
 
@@ -64,7 +64,6 @@ export class SaleController {
       a: {
         summary: 'Success update sale',
         value: {
-          id: 'uuid',
           code: 'DVS003',
           clientId: 'somerandomuuid',
           projectId: 'somerandomuuid',
@@ -86,7 +85,7 @@ export class SaleController {
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Get list of divisions' })
+  @ApiOperation({ summary: 'Get list of sales' })
   @ApiResponse({
     type: BaseResponse<PagingResponse<SaleDto>>,
     status: 200,

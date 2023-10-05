@@ -4,7 +4,7 @@ import { BaseEntity } from 'src/utils/entities';
 import { currencyOptions } from './helper/currency.options';
 import { ProjectEntity } from './project.entity';
 
-@Entity()
+@Entity({ name: 'project_cost' })
 export class ProjectCostEntity extends BaseEntity {
   @Column()
   name: string;

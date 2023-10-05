@@ -9,6 +9,7 @@ import { ProjectEntity } from 'src/model/project.entity';
 import Decimal from 'decimal.js';
 import { ContractProductEntity } from 'src/model/contract-product.entity';
 import { ProductEntity } from 'src/model/product.entity';
+import { formatCurrency } from 'src/utils/string';
 
 export class PostContractProductDto extends BaseDto {
   @IsNotEmpty()
@@ -50,7 +51,7 @@ export class ContractProductDto extends BaseDto {
     super();
 
     this.id = entity.id;
-    this.price = entity.price;
+    this.price = formatCurrency(entity.price);
     this.product = entity.product;
     this.contract = entity.contract;
     this.created_at = dateUtils.toString(entity.created_at);
@@ -58,7 +59,7 @@ export class ContractProductDto extends BaseDto {
   }
 
   @Expose() id: string;
-  @Expose() price: Decimal;
+  @Expose() price: string;
   @Expose() product: ProductEntity;
   @Expose() contract: ContractEntity;
   @Expose() created_at: string;

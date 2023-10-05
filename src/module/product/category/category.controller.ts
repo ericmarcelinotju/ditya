@@ -30,9 +30,10 @@ import {
   PutProductCategoryDto,
 } from 'src/dto/product-category.dto';
 import { ProductCategoryService } from './category.service';
+import { ProductDto } from 'src/dto/product.dto';
 
 @ApiTags('product-category')
-@Controller('api/product/category')
+@Controller('api/product-category')
 export class ProductCategoryController {
   constructor(private readonly productService: ProductCategoryService) {}
 
@@ -45,14 +46,10 @@ export class ProductCategoryController {
   @Post()
   async post(
     @Body() body: PostProductCategoryDto,
-  ): Promise<BaseResponse<ProductCategoryDto>> {
+  ): Promise<BaseResponse<ProductDto>> {
     const result = await this.productService.create(body);
 
-    return new BaseResponse<ProductCategoryDto>(
-      200,
-      text.RESPONSE_SUCCESS,
-      result,
-    );
+    return new BaseResponse<ProductDto>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
