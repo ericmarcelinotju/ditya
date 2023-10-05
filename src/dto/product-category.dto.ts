@@ -4,6 +4,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose } from 'class-transformer';
 import { PagingRequest } from 'src/utils/dto';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
+import Decimal from 'decimal.js';
 
 export class PostProductCategoryDto extends BaseDto {
   @IsNotEmpty()
@@ -16,6 +17,18 @@ export class PostProductCategoryDto extends BaseDto {
 
   @ApiProperty({ description: 'Product category description' })
   description: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product cost' })
+  cost: Decimal;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product price' })
+  price: Decimal;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product stock' })
+  stock: number;
 }
 
 export class PutProductCategoryDto extends BaseDto {
@@ -52,3 +65,14 @@ export class ProductCategoryDto extends BaseDto {
   @Expose() created_at: Date;
   @Expose() updated_at: Date;
 }
+
+export const dto2entity = async (
+  dto: PostProductCategoryDto | PutProductCategoryDto,
+): Promise<ProductCategoryEntity> => {
+  const entity = new ProductCategoryEntity();
+  entity.name = dto.name;
+  entity.code = dto.code;
+  entity.description = dto.description;
+
+  return entity;
+};

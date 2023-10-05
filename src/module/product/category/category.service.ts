@@ -4,17 +4,23 @@ import { Repository } from 'typeorm';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import {
+  dto2entity,
   GetProductCategoryDto,
   PostProductCategoryDto,
   PutProductCategoryDto,
   ProductCategoryDto,
 } from 'src/dto/product-category.dto';
 
+import { ProductEntity } from 'src/model/product.entity';
+import { ProductDto } from 'src/dto/product.dto';
+
 @Injectable()
 export class ProductCategoryService {
   constructor(
     @InjectRepository(ProductCategoryEntity)
     private productCategoryRepository: Repository<ProductCategoryEntity>,
+    @InjectRepository(ProductEntity)
+    private productRepository: Repository<ProductEntity>,
   ) {}
 
   async findOneById(id: string): Promise<ProductCategoryDto> {
@@ -26,8 +32,21 @@ export class ProductCategoryService {
     await this.productCategoryRepository.softDelete(id);
   }
 
-  async create(dto: PostProductCategoryDto): Promise<ProductCategoryDto> {
-    return await this.productCategoryRepository.save(dto);
+  async create(dto: PostProductCategoryDto): Promise<ProductDto> {
+    const entity = await dto2entity(dto);
+
+    await this.productCategoryRepository.save(entity);
+
+    const productEntity = new ProductEntity();
+    productEntity.code = dto.code;
+    productEntity.name = dto.name;
+    productEntity.cost = dto.cost;
+    productEntity.price = dto.price;
+    productEntity.stock = dto.stock;
+    productEntity.category = entity;
+
+    await this.productRepository.save(productEntity);
+    return new ProductDto(productEntity);
   }
 
   async read(
@@ -66,7 +85,9 @@ export class ProductCategoryService {
     id: string,
     dto: PutProductCategoryDto,
   ): Promise<ProductCategoryDto> {
-    await this.productCategoryRepository.update(id, dto);
+    const productCategory = await dto2entity(dto);
+
+    await this.productCategoryRepository.update(id, productCategory);
     return await this.findOneById(id);
   }
 }

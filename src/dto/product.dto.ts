@@ -62,6 +62,12 @@ export class GetProductDto extends PagingRequest {
   categoryCode?: string;
 }
 
+export class AddVariantDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Variants' })
+  variants: string[];
+}
+
 @Exclude()
 export class ProductDto extends BaseDto {
   constructor(entity: ProductEntity) {
@@ -78,8 +84,10 @@ export class ProductDto extends BaseDto {
       this.category = entity.category;
     }
     const variants = [];
-    for (let i = 0; i < entity.variants.length; i++) {
-      variants.push(new VariantDto(entity.variants[i]));
+    if (entity.variants) {
+      for (let i = 0; i < entity.variants.length; i++) {
+        variants.push(new VariantDto(entity.variants[i]));
+      }
     }
     this.variants = variants;
     this.created_at = dateUtils.toString(entity.created_at);

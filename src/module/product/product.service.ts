@@ -9,13 +9,17 @@ import {
   PostProductDto,
   PutProductDto,
   ProductDto,
+  AddVariantDto,
 } from 'src/dto/product.dto';
+import { VariantEntity } from 'src/model/variant.entity';
 
 @Injectable()
 export class ProductService {
   constructor(
     @InjectRepository(ProductEntity)
     private productRepository: Repository<ProductEntity>,
+    @InjectRepository(VariantEntity)
+    private variantRepository: Repository<VariantEntity>,
   ) {}
 
   async findOneById(id: string): Promise<ProductDto> {
@@ -80,9 +84,26 @@ export class ProductService {
     const entity = dto2entity(dto);
 
     entity.id = id;
-    
+
     await this.productRepository.save(entity);
 
     return await this.findOneById(id);
+  }
+
+  async addVariant(id: string, dto: AddVariantDto): Promise<ProductDto> {
+    const entity = await this.productRepository.findOneOrFail({
+      where: { id: id },
+    });
+    const variants = [];
+    for (let i = 0; i < dto.variants.length; i++) {
+      const variantId = dto.variants[i];
+      const variantEntity = await this.variantRepository.findOneOrFail({
+        where: { id: variantId },
+      });
+      variants.push(variantEntity);
+    }
+    entity.variants = variants;
+    this.productRepository.save(entity);
+    return new ProductDto(entity);
   }
 }
