@@ -56,13 +56,11 @@ export class ProjectService {
 
     const list = await this.projectRepository.find({
       where: where,
-      relations: ['client', 'user', 'costs', 'updates'],
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
       skip: offset,
       take: limit,
     });
-    console.log(list);
 
     const entities: ProjectDto[] = [];
     for (let i = 0; i < list.length; i++) {

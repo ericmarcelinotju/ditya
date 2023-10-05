@@ -31,7 +31,7 @@ import {
 import { ProjectCostService } from './cost.service';
 
 @ApiTags('project-cost')
-@Controller('api/project/cost')
+@Controller('api/project-cost')
 export class ProjectCostController {
   constructor(private readonly productCostService: ProjectCostService) {}
 

@@ -5,7 +5,7 @@ import { ClientEntity } from './client.entity';
 import Decimal from 'decimal.js';
 import { currencyOptions } from './helper/currency.options';
 
-@Entity()
+@Entity({ name: 'contract' })
 export class ContractEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;

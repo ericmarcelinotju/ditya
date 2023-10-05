@@ -3,7 +3,7 @@ import { BaseEntity } from 'src/utils/entities';
 import { ClientAddressEntity } from './client-address.entity';
 import { ClientContactEntity } from './client-contact.entity';
 
-@Entity()
+@Entity({ name: 'client' })
 export class ClientEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;

@@ -32,7 +32,7 @@ import {
 import { ProductCategoryService } from './category.service';
 
 @ApiTags('product-category')
-@Controller('api/product/category')
+@Controller('api/product-category')
 export class ProductCategoryController {
   constructor(private readonly productService: ProductCategoryService) {}
 

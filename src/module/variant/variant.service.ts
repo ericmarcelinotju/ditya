@@ -21,6 +21,7 @@ export class VariantService {
   async findOneById(id: string): Promise<VariantDto> {
     const entity = await this.variantRepository.findOneOrFail({
       where: { id },
+      relations: ['category'],
     });
     return new VariantDto(entity);
   }

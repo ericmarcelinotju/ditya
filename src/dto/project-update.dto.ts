@@ -19,7 +19,7 @@ export class PostProjectUpdateDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project date' })
-  date: string;
+  date: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project note' })
@@ -37,7 +37,7 @@ export class PutProjectUpdateDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project date' })
-  date: string;
+  date: number;
 
   @IsOptional()
   @ApiProperty({ description: 'Project note' })
@@ -58,7 +58,7 @@ export class ProjectUpdateDto extends BaseDto {
     this.status = entity.status;
     this.date = dateUtils.toString(entity.date);
     this.note = entity.note;
-    this.project = new ProjectDto(entity.project);
+    if (entity.project) this.project = new ProjectDto(entity.project);
     this.created_at = dateUtils.toString(entity.created_at);
     this.updated_at = dateUtils.toString(entity.updated_at);
   }
@@ -82,7 +82,7 @@ export const dto2entity = async (
     entity.project = new ProjectEntity();
     entity.project.id = dto.projectId;
   }
-  entity.date = dateUtils.toDate(dto.date);
+  entity.date = new Date(dto.date);
   entity.note = dto.note;
 
   return entity;

@@ -28,8 +28,7 @@ export class ProjectCostService {
   }
 
   async create(dto: PostProjectCostDto): Promise<ProjectCostDto> {
-    let entity = new ProjectCostEntity();
-    entity = await dto2entity(dto);
+    const entity = await dto2entity(dto);
 
     await this.projectCostRepository.save(entity);
     return new ProjectCostDto(entity);

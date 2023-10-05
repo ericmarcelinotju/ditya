@@ -1,7 +1,7 @@
 import { Entity, Column } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 
-@Entity()
+@Entity({ name: 'division' })
 export class DivisionEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;

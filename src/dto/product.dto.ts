@@ -72,14 +72,16 @@ export class ProductDto extends BaseDto {
     this.name = entity.name;
     this.description = entity.description;
     this.stock = entity.stock;
-    this.cost = entity.cost;
-    this.price = entity.price;
+    this.cost = formatCurrency(entity.cost);
+    this.price = formatCurrency(entity.price);
     if (entity.category) {
       this.category = entity.category;
     }
-    if (entity.variants) {
-      this.variants = entity.variants;
+    const variants = [];
+    for (let i = 0; i < entity.variants.length; i++) {
+      variants.push(new VariantDto(entity.variants[i]));
     }
+    this.variants = variants;
     this.created_at = dateUtils.toString(entity.created_at);
     this.updated_at = dateUtils.toString(entity.updated_at);
   }
@@ -89,8 +91,8 @@ export class ProductDto extends BaseDto {
   @Expose() name: string;
   @Expose() description: string;
   @Expose() stock: number;
-  @Expose() price: Decimal;
-  @Expose() cost: Decimal;
+  @Expose() price: string;
+  @Expose() cost: string;
   @Expose() category: ProductCategoryDto;
   @Expose() variants: VariantDto[];
   @Expose() created_at: string;

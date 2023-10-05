@@ -9,6 +9,7 @@ import { VariantCategoryModule } from './variant/category/category.module';
 import { VariantModule } from './variant/variant.module';
 import { ClientModule } from './client/client.module';
 import { ProjectModule } from './project/project.module';
+import { SaleModule } from './sale/sale.module';
 
 @Module({
   imports: [
@@ -16,17 +17,13 @@ import { ProjectModule } from './project/project.module';
     RoleModule,
     DivisionModule,
     PermissionModule,
-    
-
     ClientModule,
-
     VariantCategoryModule,
     VariantModule,
     ProductModule,
-
     ProjectModule,
-
     StatisticModule,
+    SaleModule,
   ],
 })
 export class IndexModule {}

@@ -5,6 +5,7 @@ import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
 import { VariantEntity } from 'src/model/variant.entity';
 import { VariantCategoryEntity } from 'src/model/variant-category.entity';
+import { VariantCategoryDto } from './variant-category.dto';
 
 export class PostVariantDto extends BaseDto {
   @IsNotEmpty()
@@ -35,14 +36,15 @@ export class VariantDto extends BaseDto {
 
     this.id = entity.id;
     this.name = entity.name;
-    this.category = entity.category;
+    if (entity.category)
+      this.category = new VariantCategoryDto(entity.category);
     this.created_at = entity.created_at;
     this.updated_at = entity.updated_at;
   }
 
   @Expose() id: string;
   @Expose() name: string;
-  @Expose() category: VariantCategoryEntity;
+  @Expose() category: VariantCategoryDto;
   @Expose() created_at: Date;
   @Expose() updated_at: Date;
 }

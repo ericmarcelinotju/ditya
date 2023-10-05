@@ -3,7 +3,7 @@ import { BaseEntity } from 'src/utils/entities';
 import { RoleEntity } from './role.entity';
 import { DivisionEntity } from './division.entity';
 
-@Entity()
+@Entity({ name: 'user' })
 export class UserEntity extends BaseEntity {
   @Column({ unique: true })
   username: string;

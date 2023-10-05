@@ -21,6 +21,7 @@ export class SaleService {
   async findOneById(id: string): Promise<SaleDto> {
     const entity = await this.saleRepository.findOneOrFail({
       where: { id },
+      relations: ['client', 'project'],
     });
     return new SaleDto(entity);
   }

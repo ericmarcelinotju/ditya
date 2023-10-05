@@ -2,7 +2,7 @@ import { Entity, Column, ManyToOne } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { ClientEntity } from './client.entity';
 
-@Entity()
+@Entity({ name: 'client_address' })
 export class ClientAddressEntity extends BaseEntity {
   @Column()
   name: string;
