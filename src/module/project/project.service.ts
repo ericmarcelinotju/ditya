@@ -11,7 +11,6 @@ import {
   ProjectDto,
   PutProjectDto,
 } from 'src/dto/project.dto';
-import { UserDto } from 'src/dto/user.dto';
 import { AuthDto } from 'src/dto/auth.dto';
 
 @Injectable()
@@ -26,7 +25,7 @@ export class ProjectService {
   async findOneById(id: string): Promise<ProjectDto> {
     const entity = await this.projectRepository.findOneOrFail({
       where: { id },
-      relations: ['client', 'user', 'costs', 'updates'],
+      relations: ['client', 'user', 'costs', 'updates', 'updates.user'],
     });
     return new ProjectDto(entity);
   }
@@ -57,6 +56,7 @@ export class ProjectService {
     const list = await this.projectRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,
+      relations: ['client', 'user'],
       order: { [orderField]: orderSort },
       skip: offset,
       take: limit,

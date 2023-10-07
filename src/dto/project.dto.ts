@@ -8,6 +8,8 @@ import { ClientDto } from './client.dto';
 import { ClientEntity } from 'src/model/client.entity';
 import { UserEntity } from 'src/model/user.entity';
 import { ProjectStatus } from 'src/constant/enum';
+import { ProjectUpdateDto } from './project-update.dto';
+import { ProjectCostDto } from './project-cost.dto';
 
 export class PostProjectDto extends BaseDto {
   @IsNotEmpty()
@@ -98,6 +100,20 @@ export class ProjectDto extends BaseDto {
       this.client = new ClientDto(entity.client);
     }
 
+    if (entity.costs) {
+      this.costs = [];
+      for (let i = 0; i < entity.costs.length; i++) {
+        this.costs.push(new ProjectCostDto(entity.costs[i]));
+      }
+    }
+
+    if (entity.updates) {
+      this.updates = [];
+      for (let i = 0; i < entity.updates.length; i++) {
+        this.updates.push(new ProjectUpdateDto(entity.updates[i]));
+      }
+    }
+
     this.created_at = entity.created_at;
     this.updated_at = entity.updated_at;
   }
@@ -111,6 +127,10 @@ export class ProjectDto extends BaseDto {
   @Expose() user: UserDto;
   @Expose() client_id: string;
   @Expose() client: ClientDto;
+
+  @Expose() costs: ProjectCostDto[];
+  @Expose() updates: ProjectUpdateDto[];
+
   @Expose() created_at: Date;
   @Expose() updated_at: Date;
 }

@@ -111,7 +111,6 @@ export class ProjectController {
   async get(
     @Query() body: GetProjectDto,
   ): Promise<BaseResponse<PagingResponse<ProjectDto>>> {
-    console.log(body);
     const result = await this.projectService.read(body);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);

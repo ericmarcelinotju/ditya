@@ -7,6 +7,7 @@ import { ProjectDto } from './project.dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { ProjectUpdateEntity } from 'src/model/project-update.entity';
 import { ProjectStatus } from 'src/constant/enum';
+import { UserDto } from './user.dto';
 
 export class PostProjectUpdateDto extends BaseDto {
   @IsNotEmpty()
@@ -58,7 +59,12 @@ export class ProjectUpdateDto extends BaseDto {
     this.status = entity.status;
     this.date = dateUtils.toString(entity.date);
     this.note = entity.note;
-    if (entity.project) this.project = new ProjectDto(entity.project);
+    if (entity.project) {
+      this.project = new ProjectDto(entity.project);
+    }
+    if (entity.user) {
+      this.user = new UserDto(entity.user);
+    }
     this.created_at = dateUtils.toString(entity.created_at);
     this.updated_at = dateUtils.toString(entity.updated_at);
   }
@@ -69,6 +75,7 @@ export class ProjectUpdateDto extends BaseDto {
   @Expose() date: string;
   @Expose() note: string;
   @Expose() project: ProjectDto;
+  @Expose() user: UserDto;
   @Expose() created_at: string;
   @Expose() updated_at: string;
 }
