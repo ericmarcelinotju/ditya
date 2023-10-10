@@ -25,7 +25,14 @@ export class ProjectService {
   async findOneById(id: string): Promise<ProjectDto> {
     const entity = await this.projectRepository.findOneOrFail({
       where: { id },
-      relations: ['client', 'user', 'costs', 'updates', 'updates.user'],
+      relations: [
+        'client',
+        'user',
+        'costs',
+        'updates',
+        'updates.user',
+        'tasks',
+      ],
     });
     return new ProjectDto(entity);
   }

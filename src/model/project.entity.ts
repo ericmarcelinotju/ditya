@@ -5,6 +5,7 @@ import { UserEntity } from './user.entity';
 import { ClientEntity } from './client.entity';
 import { ProjectCostEntity } from './project-cost.entity';
 import { ProjectUpdateEntity } from './project-update.entity';
+import { ProjectTaskEntity } from './project-task.entity';
 
 @Entity({ name: 'project' })
 export class ProjectEntity extends BaseEntity {
@@ -36,4 +37,7 @@ export class ProjectEntity extends BaseEntity {
 
   @OneToMany(() => ProjectUpdateEntity, (update) => update.project)
   updates: ProjectUpdateEntity[];
+
+  @OneToMany(() => ProjectTaskEntity, (task) => task.project)
+  tasks: ProjectTaskEntity[];
 }

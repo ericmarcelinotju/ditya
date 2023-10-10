@@ -9,9 +9,9 @@ import { ProjectCostService } from './cost/cost.service';
 import { ProjectUpdateEntity } from 'src/model/project-update.entity';
 import { ProjectUpdateController } from './update/update.controller';
 import { ProjectUpdateService } from './update/update.service';
-import { ProjectMeetingEntity } from 'src/model/project-meeting.entity';
-import { ProjectMeetingController } from './meeting/meeting.controller';
-import { ProjectMeetingService } from './meeting/meeting.service';
+import { ProjectTaskEntity } from 'src/model/project-task.entity';
+import { ProjectTaskController } from './task/task.controller';
+import { ProjectTaskService } from './task/task.service';
 
 @Module({
   imports: [
@@ -19,26 +19,26 @@ import { ProjectMeetingService } from './meeting/meeting.service';
       ProjectEntity,
       ProjectCostEntity,
       ProjectUpdateEntity,
-      ProjectMeetingEntity,
+      ProjectTaskEntity,
     ]),
   ],
   controllers: [
     ProjectController,
     ProjectCostController,
     ProjectUpdateController,
-    ProjectMeetingController,
+    ProjectTaskController,
   ],
   providers: [
     ProjectService,
     ProjectCostService,
     ProjectUpdateService,
-    ProjectMeetingService,
+    ProjectTaskService,
   ],
   exports: [
     ProjectService,
     ProjectCostService,
     ProjectUpdateService,
-    ProjectMeetingService,
+    ProjectTaskService,
   ],
 })
 export class ProjectModule {}

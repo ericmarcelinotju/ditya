@@ -1,0 +1,31 @@
+import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
+import { BaseEntity } from 'src/utils/entities';
+import { ProjectEntity } from './project.entity';
+
+@Entity({ name: 'project_task' })
+export class ProjectTaskEntity extends BaseEntity {
+  @Column()
+  name: string;
+
+  @Column({ nullable: true })
+  description: string;
+
+  @Column({ nullable: true })
+  date: Date;
+
+  @Column('text', { nullable: true, array: true })
+  attendees: string[];
+
+  @Column({ nullable: true })
+  picture: string;
+
+  @Column({ nullable: true })
+  attachment: string;
+
+  @Column()
+  isFinish: boolean;
+
+  @ManyToOne(() => ProjectEntity)
+  @JoinColumn()
+  project: ProjectEntity;
+}

@@ -1,0 +1,130 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { Exclude, Expose } from 'class-transformer';
+import { IsNotEmpty, IsOptional } from 'class-validator';
+import { BaseDto, PagingRequest } from 'src/utils/dto';
+import * as dateUtils from 'src/utils/date';
+import { ProjectTaskEntity } from 'src/model/project-task.entity';
+import { ProjectDto } from './project.dto';
+import { ProjectEntity } from 'src/model/project.entity';
+
+export class PostProjectTaskDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project Task name' })
+  name: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task description' })
+  description: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  date: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task attendee' })
+  attendees: string[];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task picture' })
+  picture: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task attachment' })
+  attachment: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task is finish' })
+  isFinish: boolean;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project Task date' })
+  projectId: string;
+}
+
+export class PutProjectTaskDto extends BaseDto {
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  name: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  description: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  date: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  attendees: string[];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  picture: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  attachment: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task is finish' })
+  isFinish: boolean;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project Task date' })
+  projectId: string;
+}
+
+export class GetProjectTaskDto extends PagingRequest {}
+
+@Exclude()
+export class ProjectTaskDto extends BaseDto {
+  constructor(entity: ProjectTaskEntity) {
+    super();
+    this.id = entity.id;
+    this.name = entity.name;
+    this.description = entity.description;
+    this.date = dateUtils.toString(entity.date);
+    this.attendees = entity.attendees;
+    this.picture = entity.picture;
+    this.attachment = entity.attachment;
+    this.is_finish = entity.isFinish;
+    if (entity.project) {
+      this.project = new ProjectDto(entity.project);
+    }
+    this.created_at = dateUtils.toString(entity.created_at);
+    this.updated_at = dateUtils.toString(entity.updated_at);
+  }
+
+  @Expose() id: string;
+  @Expose() name: string;
+  @Expose() description: string;
+  @Expose() date: string;
+  @Expose() attendees: string[];
+  @Expose() picture: string;
+  @Expose() attachment: string;
+  @Expose() is_finish: boolean;
+  @Expose() project: ProjectDto;
+  @Expose() created_at: string;
+  @Expose() updated_at: string;
+}
+
+export const dto2entity = async (
+  dto: PostProjectTaskDto | PutProjectTaskDto,
+): Promise<ProjectTaskEntity> => {
+  const entity = new ProjectTaskEntity();
+  entity.date = new Date(dto.date);
+  entity.name = dto.name;
+  entity.description = dto.description;
+  entity.attendees = dto.attendees;
+  entity.picture = dto.picture;
+  entity.attachment = dto.attachment;
+  entity.isFinish = dto.isFinish;
+
+  if (dto.projectId) {
+    entity.project = new ProjectEntity();
+    entity.project.id = dto.projectId;
+  }
+
+  return entity;
+};

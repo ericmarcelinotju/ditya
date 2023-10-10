@@ -10,6 +10,7 @@ import { UserEntity } from 'src/model/user.entity';
 import { ProjectStatus } from 'src/constant/enum';
 import { ProjectUpdateDto } from './project-update.dto';
 import { ProjectCostDto } from './project-cost.dto';
+import { ProjectTaskDto } from './project-task.dto';
 
 export class PostProjectDto extends BaseDto {
   @IsNotEmpty()
@@ -114,6 +115,13 @@ export class ProjectDto extends BaseDto {
       }
     }
 
+    if (entity.tasks) {
+      this.tasks = [];
+      for (let i = 0; i < entity.tasks.length; i++) {
+        this.tasks.push(new ProjectTaskDto(entity.tasks[i]));
+      }
+    }
+
     this.created_at = entity.created_at;
     this.updated_at = entity.updated_at;
   }
@@ -130,6 +138,7 @@ export class ProjectDto extends BaseDto {
 
   @Expose() costs: ProjectCostDto[];
   @Expose() updates: ProjectUpdateDto[];
+  @Expose() tasks: ProjectTaskDto[];
 
   @Expose() created_at: Date;
   @Expose() updated_at: Date;

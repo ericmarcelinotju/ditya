@@ -27,7 +27,7 @@ export class AuthService {
     await this.cacheManager.set(
       `${config.authName}-${accessToken}`,
       user,
-      isRememberMe ? 31536000 : undefined,
+      isRememberMe ? undefined : 86400000,
     );
     return accessToken;
   }

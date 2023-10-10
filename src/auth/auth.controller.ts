@@ -53,7 +53,7 @@ export class AuthController {
     };
 
     resp.cookie(config.authName, accessToken, {
-      maxAge: 900000,
+      maxAge: body.remember_me ? undefined : 86400000,
       httpOnly: true,
     });
 

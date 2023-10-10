@@ -1,0 +1,73 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import {
+  GetProjectTaskDto,
+  PostProjectTaskDto,
+  ProjectTaskDto,
+  PutProjectTaskDto,
+  dto2entity,
+} from 'src/dto/project-task.dto';
+import { ProjectTaskEntity } from 'src/model/project-task.entity';
+import { PagingResponse, getConditionsFromPagingRequest } from 'src/utils/dto';
+import { Repository } from 'typeorm';
+
+@Injectable()
+export class ProjectTaskService {
+  constructor(
+    @InjectRepository(ProjectTaskEntity)
+    private projectTaskRepository: Repository<ProjectTaskEntity>,
+  ) {}
+
+  async findOneById(id: string): Promise<ProjectTaskDto> {
+    const entity = await this.projectTaskRepository.findOneBy({ id });
+    return new ProjectTaskDto(entity);
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.projectTaskRepository.softDelete(id);
+  }
+
+  async create(dto: PostProjectTaskDto): Promise<ProjectTaskDto> {
+    const entity = await dto2entity(dto);
+
+    await this.projectTaskRepository.save(entity);
+    return new ProjectTaskDto(entity);
+  }
+
+  async read(dto: GetProjectTaskDto): Promise<PagingResponse<ProjectTaskDto>> {
+    const { where, orderField, orderSort, offset, limit, page } =
+      getConditionsFromPagingRequest(dto);
+
+    const list = await this.projectTaskRepository.find({
+      where: where,
+      withDeleted: dto.isShowDeleted,
+      order: { [orderField]: orderSort },
+      skip: offset,
+      take: limit,
+    });
+
+    const entities: ProjectTaskDto[] = [];
+    for (let i = 0; i < list.length; i++) {
+      const entity = list[i];
+      entities.push(new ProjectTaskDto(entity));
+    }
+
+    const totalItem = await this.projectTaskRepository.count({ where });
+    const totalPage = Math.ceil(totalItem / limit);
+    const out = {
+      data: entities,
+      total_item: totalItem,
+      total_page: totalPage,
+      current_page: page,
+    };
+
+    return out;
+  }
+
+  async update(id: string, dto: PutProjectTaskDto): Promise<ProjectTaskDto> {
+    const entity = await dto2entity(dto);
+
+    await this.projectTaskRepository.update(id, entity);
+    return await this.findOneById(id);
+  }
+}
