@@ -51,6 +51,7 @@ export class SessionStrategy extends PassportStrategy(Strategy, 'session') {
     if (!user) {
       throw new UnauthorizedException('access token invalid');
     }
+    (request as any).accessToken = accessToken;
     return user;
   }
 }

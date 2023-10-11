@@ -21,7 +21,7 @@ import { ConfigService } from '@nestjs/config';
         host: configService.get('CACHE_HOST'),
         port: configService.get('CACHE_PORT'),
         password: configService.get('CACHE_PASSWORD'),
-        ttl: 3600,
+        ttl: 86400,
       }),
       inject: [ConfigService],
     }),

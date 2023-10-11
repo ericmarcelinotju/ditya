@@ -24,11 +24,9 @@ export class AuthService {
     isRememberMe = false,
   ): Promise<AuthToken> {
     const accessToken = randomUUID();
-    await this.cacheManager.set(
-      `${config.authName}-${accessToken}`,
-      user,
-      isRememberMe ? undefined : 86400000,
-    );
+    await this.cacheManager.set(`${config.authName}-${accessToken}`, user, {
+      ttl: isRememberMe ? 31540000 : undefined,
+    });
     return accessToken;
   }
 

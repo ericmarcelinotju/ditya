@@ -88,6 +88,7 @@ export class ProjectDto extends BaseDto {
     this.id = entity.id;
     this.name = entity.name;
     this.code = entity.code;
+    this.description = entity.description;
     this.status = entity.status;
     this.source = entity.source;
 
@@ -129,6 +130,7 @@ export class ProjectDto extends BaseDto {
   @Expose() id: string;
   @Expose() code: string;
   @Expose() name: string;
+  @Expose() description: string;
   @Expose() status: string;
   @Expose() source: string;
   @Expose() user_id: string;
@@ -148,8 +150,9 @@ export const dto2entity = (
   dto: PostProjectDto | PutProjectDto,
 ): ProjectEntity => {
   const entity = new ProjectEntity();
-  entity.name = dto.name;
   entity.code = dto.code;
+  entity.name = dto.name;
+  entity.description = dto.description;
   entity.status = dto.status;
   entity.source = dto.source;
 

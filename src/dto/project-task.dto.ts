@@ -18,7 +18,7 @@ export class PostProjectTaskDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Project Task date' })
-  date: number;
+  date?: number;
 
   @IsOptional()
   @ApiProperty({ description: 'Project Task attendee' })
@@ -52,7 +52,7 @@ export class PutProjectTaskDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Project Task date' })
-  date: number;
+  date?: number;
 
   @IsOptional()
   @ApiProperty({ description: 'Project Task date' })
@@ -81,14 +81,17 @@ export class GetProjectTaskDto extends PagingRequest {}
 export class ProjectTaskDto extends BaseDto {
   constructor(entity: ProjectTaskEntity) {
     super();
+
     this.id = entity.id;
     this.name = entity.name;
     this.description = entity.description;
-    this.date = dateUtils.toString(entity.date);
+    if (entity.date) {
+      this.date = dateUtils.toString(entity.date);
+    }
     this.attendees = entity.attendees;
     this.picture = entity.picture;
     this.attachment = entity.attachment;
-    this.is_finish = entity.isFinish;
+    this.isFinish = entity.isFinish;
     if (entity.project) {
       this.project = new ProjectDto(entity.project);
     }
@@ -99,11 +102,11 @@ export class ProjectTaskDto extends BaseDto {
   @Expose() id: string;
   @Expose() name: string;
   @Expose() description: string;
-  @Expose() date: string;
+  @Expose() date?: string;
   @Expose() attendees: string[];
-  @Expose() picture: string;
-  @Expose() attachment: string;
-  @Expose() is_finish: boolean;
+  @Expose() picture?: string;
+  @Expose() attachment?: string;
+  @Expose() isFinish: boolean;
   @Expose() project: ProjectDto;
   @Expose() created_at: string;
   @Expose() updated_at: string;
@@ -113,7 +116,9 @@ export const dto2entity = async (
   dto: PostProjectTaskDto | PutProjectTaskDto,
 ): Promise<ProjectTaskEntity> => {
   const entity = new ProjectTaskEntity();
-  entity.date = new Date(dto.date);
+  if (dto.date) {
+    entity.date = new Date(dto.date);
+  }
   entity.name = dto.name;
   entity.description = dto.description;
   entity.attendees = dto.attendees;

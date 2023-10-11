@@ -53,7 +53,6 @@ export class AuthController {
     };
 
     resp.cookie(config.authName, accessToken, {
-      maxAge: body.remember_me ? undefined : 86400000,
       httpOnly: true,
     });
 
@@ -65,7 +64,8 @@ export class AuthController {
   @ApiResponse({ type: BaseResponse<void>, status: 200 })
   @Post('logout')
   async logout(@Req() req: Request): Promise<BaseResponse<void>> {
-    req['session'].destroy();
+    const accessToken = (req as any).accessToken;
+    await this.authService.logout(accessToken);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }

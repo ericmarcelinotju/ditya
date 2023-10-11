@@ -11,18 +11,18 @@ export class ProjectTaskEntity extends BaseEntity {
   description: string;
 
   @Column({ nullable: true })
-  date: Date;
+  date?: Date;
 
   @Column('text', { nullable: true, array: true })
   attendees: string[];
 
   @Column({ nullable: true })
-  picture: string;
+  picture?: string;
 
   @Column({ nullable: true })
-  attachment: string;
+  attachment?: string;
 
-  @Column()
+  @Column('bool', { default: false })
   isFinish: boolean;
 
   @ManyToOne(() => ProjectEntity)

@@ -33,6 +33,10 @@ export class ProjectService {
         'updates.user',
         'tasks',
       ],
+      order: {
+        tasks: { created_at: 'ASC' },
+        updates: { created_at: 'ASC' },
+      },
     });
     return new ProjectDto(entity);
   }
@@ -63,8 +67,11 @@ export class ProjectService {
     const list = await this.projectRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,
-      relations: ['client', 'user'],
-      order: { [orderField]: orderSort },
+      relations: ['client', 'user', 'tasks'],
+      order: {
+        [orderField]: orderSort,
+        tasks: { created_at: 'ASC' },
+      },
       skip: offset,
       take: limit,
     });

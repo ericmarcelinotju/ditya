@@ -7,7 +7,9 @@ import {
   Post,
   Put,
   Query,
+  UploadedFiles,
   UseGuards,
+  UseInterceptors,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
@@ -29,6 +31,8 @@ import {
 import { PagingResponse } from 'src/utils/dto';
 import { BaseResponse } from 'src/utils/response';
 import { ProjectTaskService } from './task.service';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
+import { unlinkSync } from 'fs';
 
 @ApiTags('project-task')
 @Controller('api/project-task')
@@ -58,13 +62,45 @@ export class ProjectTaskController {
   @ApiResponse({ type: BaseResponse<ProjectTaskDto>, status: 200 })
   @UsePipes(ValidationPipe)
   @Post()
+  @UseInterceptors(
+    FileFieldsInterceptor([
+      { name: 'picture', maxCount: 1 },
+      { name: 'attachment', maxCount: 1 },
+    ]),
+  )
   async post(
     @Body() body: PostProjectTaskDto,
+    @UploadedFiles()
+    files: {
+      picture?: Express.Multer.File[];
+      attachment?: Express.Multer.File[];
+    },
   ): Promise<BaseResponse<ProjectTaskDto>> {
-    const result = await this.projectTaskService.create(body);
+    try {
+      if (files.picture) {
+        body.picture = files.picture[0].path;
+      }
+      if (files.attachment) {
+        body.attachment = files.attachment[0].path;
+      }
+      const result = await this.projectTaskService.create(body);
 
-    return new BaseResponse<ProjectTaskDto>(200, text.RESPONSE_SUCCESS, result);
+      return new BaseResponse<ProjectTaskDto>(
+        200,
+        text.RESPONSE_SUCCESS,
+        result,
+      );
+    } catch (err) {
+      if (files.picture) {
+        unlinkSync(files.picture[0].path);
+      }
+      if (files.attachment) {
+        unlinkSync(files.attachment[0].path);
+      }
+      throw err;
+    }
   }
+
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update product cost data' })
@@ -88,13 +124,44 @@ export class ProjectTaskController {
   @ApiResponse({ type: BaseResponse<ProjectTaskDto>, status: 200 })
   @UsePipes(ValidationPipe)
   @Put('/:id')
+  @UseInterceptors(
+    FileFieldsInterceptor([
+      { name: 'picture', maxCount: 1 },
+      { name: 'attachment', maxCount: 1 },
+    ]),
+  )
   async put(
     @Param('id') id: string,
     @Body() body: PutProjectTaskDto,
+    @UploadedFiles()
+    files: {
+      picture?: Express.Multer.File[];
+      attachment?: Express.Multer.File[];
+    },
   ): Promise<BaseResponse<ProjectTaskDto>> {
-    const result = await this.projectTaskService.update(id, body);
+    try {
+      if (files.picture) {
+        body.picture = files.picture[0].path;
+      }
+      if (files.attachment) {
+        body.attachment = files.attachment[0].path;
+      }
+      const result = await this.projectTaskService.update(id, body);
 
-    return new BaseResponse<ProjectTaskDto>(200, text.RESPONSE_SUCCESS, result);
+      return new BaseResponse<ProjectTaskDto>(
+        200,
+        text.RESPONSE_SUCCESS,
+        result,
+      );
+    } catch (err) {
+      if (files.picture) {
+        unlinkSync(files.picture[0].path);
+      }
+      if (files.attachment) {
+        unlinkSync(files.attachment[0].path);
+      }
+      throw err;
+    }
   }
 
   @ApiOperation({ summary: 'Get list of product cost' })
@@ -122,5 +189,16 @@ export class ProjectTaskController {
     await this.projectTaskService.remove(id);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get project task detail by id' })
+  @ApiResponse({ type: BaseResponse<ProjectTaskDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Get('/:id')
+  async detail(@Param('id') id: string): Promise<BaseResponse<ProjectTaskDto>> {
+    const result = await this.projectTaskService.findOneById(id);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

@@ -12,6 +12,9 @@ import { ProjectUpdateService } from './update/update.service';
 import { ProjectTaskEntity } from 'src/model/project-task.entity';
 import { ProjectTaskController } from './task/task.controller';
 import { ProjectTaskService } from './task/task.service';
+import { MulterModule } from '@nestjs/platform-express';
+import { ConfigService } from '@nestjs/config';
+import { join } from 'path';
 
 @Module({
   imports: [
@@ -21,6 +24,12 @@ import { ProjectTaskService } from './task/task.service';
       ProjectUpdateEntity,
       ProjectTaskEntity,
     ]),
+    MulterModule.registerAsync({
+      useFactory: async (configService: ConfigService) => ({
+        dest: join(configService.get('MEDIA_PATH'), 'project'),
+      }),
+      inject: [ConfigService],
+    }),
   ],
   controllers: [
     ProjectController,
