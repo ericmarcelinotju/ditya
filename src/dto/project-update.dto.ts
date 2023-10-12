@@ -65,8 +65,8 @@ export class ProjectUpdateDto extends BaseDto {
     if (entity.user) {
       this.user = new UserDto(entity.user);
     }
-    this.created_at = dateUtils.toString(entity.created_at);
-    this.updated_at = dateUtils.toString(entity.updated_at);
+    this.createdAt = dateUtils.toString(entity.createdAt);
+    this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
@@ -76,8 +76,8 @@ export class ProjectUpdateDto extends BaseDto {
   @Expose() note: string;
   @Expose() project: ProjectDto;
   @Expose() user: UserDto;
-  @Expose() created_at: string;
-  @Expose() updated_at: string;
+  @Expose() createdAt: string;
+  @Expose() updatedAt: string;
 }
 
 export const dto2entity = async (

@@ -5,7 +5,7 @@ import { ContractEntity } from './contract.entity';
 import { ProductEntity } from './product.entity';
 import { currencyOptions } from './helper/currency.options';
 
-@Entity({ name: 'contract_product' })
+@Entity({ name: 'quotation_product' })
 export class ContractProductEntity extends BaseEntity {
   @Column()
   quantity: number;

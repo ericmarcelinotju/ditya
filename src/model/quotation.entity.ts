@@ -1,8 +1,8 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import Decimal from 'decimal.js';
 import { BaseEntity } from 'src/utils/entities';
-import { ProjectUpdateEntity } from './project-update.entity';
 import { currencyOptions } from './helper/currency.options';
+import { ProjectEntity } from './project.entity';
 
 @Entity({ name: 'quotation' })
 export class QuotationEntity extends BaseEntity {
@@ -13,9 +13,9 @@ export class QuotationEntity extends BaseEntity {
   date: Date;
 
   @Column('decimal', currencyOptions)
-  total_price: Decimal;
+  totalPrice: Decimal;
 
-  @ManyToOne(() => ProjectUpdateEntity)
+  @ManyToOne(() => ProjectEntity)
   @JoinColumn()
-  project_update: ProjectUpdateEntity;
+  project: ProjectEntity;
 }

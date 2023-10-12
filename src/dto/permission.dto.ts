@@ -32,6 +32,6 @@ export class PermissionDto extends BaseDto {
   @Expose() id: string;
   @Expose() module: string;
   @Expose() method: PermissionMethod;
-  @Expose() created_at: Date;
-  @Expose() updated_at: Date;
+  @Expose() createdAt: Date;
+  @Expose() updatedAt: Date;
 }

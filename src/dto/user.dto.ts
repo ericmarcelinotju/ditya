@@ -116,8 +116,8 @@ export class UserDto extends BaseDto {
     this.firstName = entity.firstName;
     this.lastName = entity.lastName;
     this.role = entity.role;
-    this.created_at = dateUtils.toString(entity.created_at);
-    this.updated_at = dateUtils.toString(entity.updated_at);
+    this.createdAt = dateUtils.toString(entity.createdAt);
+    this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
@@ -130,8 +130,8 @@ export class UserDto extends BaseDto {
   @Expose() firstName: string;
   @Expose() lastName: string;
   @Expose() role: RoleDto;
-  @Expose() created_at: string;
-  @Expose() updated_at: string;
+  @Expose() createdAt: string;
+  @Expose() updatedAt: string;
 }
 
 export const dto2entity = async (

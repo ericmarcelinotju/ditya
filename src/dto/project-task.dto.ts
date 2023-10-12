@@ -95,8 +95,8 @@ export class ProjectTaskDto extends BaseDto {
     if (entity.project) {
       this.project = new ProjectDto(entity.project);
     }
-    this.created_at = dateUtils.toString(entity.created_at);
-    this.updated_at = dateUtils.toString(entity.updated_at);
+    this.createdAt = dateUtils.toString(entity.createdAt);
+    this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
@@ -108,8 +108,8 @@ export class ProjectTaskDto extends BaseDto {
   @Expose() attachment?: string;
   @Expose() isFinish: boolean;
   @Expose() project: ProjectDto;
-  @Expose() created_at: string;
-  @Expose() updated_at: string;
+  @Expose() createdAt: string;
+  @Expose() updatedAt: string;
 }
 
 export const dto2entity = async (

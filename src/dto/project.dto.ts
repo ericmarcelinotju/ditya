@@ -123,8 +123,8 @@ export class ProjectDto extends BaseDto {
       }
     }
 
-    this.created_at = entity.created_at;
-    this.updated_at = entity.updated_at;
+    this.createdAt = entity.createdAt;
+    this.updatedAt = entity.updatedAt;
   }
 
   @Expose() id: string;
@@ -142,8 +142,8 @@ export class ProjectDto extends BaseDto {
   @Expose() updates: ProjectUpdateDto[];
   @Expose() tasks: ProjectTaskDto[];
 
-  @Expose() created_at: Date;
-  @Expose() updated_at: Date;
+  @Expose() createdAt: Date;
+  @Expose() updatedAt: Date;
 }
 
 export const dto2entity = (

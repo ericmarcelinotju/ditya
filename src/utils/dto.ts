@@ -54,7 +54,7 @@ export const getConditionsFromPagingRequest = (
   if (dto.limit) {
     limit = dto.limit;
   }
-  let orderField = 'created_at';
+  let orderField = 'createdAt';
   let orderSort: 'ASC' | 'DESC';
 
   if (dto.sort) {

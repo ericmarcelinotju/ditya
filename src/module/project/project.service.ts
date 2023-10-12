@@ -34,8 +34,8 @@ export class ProjectService {
         'tasks',
       ],
       order: {
-        tasks: { created_at: 'ASC' },
-        updates: { created_at: 'ASC' },
+        tasks: { createdAt: 'ASC' },
+        updates: { createdAt: 'ASC' },
       },
     });
     return new ProjectDto(entity);
@@ -70,7 +70,7 @@ export class ProjectService {
       relations: ['client', 'user', 'tasks'],
       order: {
         [orderField]: orderSort,
-        tasks: { created_at: 'ASC' },
+        tasks: { createdAt: 'ASC' },
       },
       skip: offset,
       take: limit,

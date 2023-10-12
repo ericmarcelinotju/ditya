@@ -62,8 +62,8 @@ export class ProductCategoryDto extends BaseDto {
   @Expose() code: string;
   @Expose() name: string;
   @Expose() description: string;
-  @Expose() created_at: Date;
-  @Expose() updated_at: Date;
+  @Expose() createdAt: Date;
+  @Expose() updatedAt: Date;
 }
 
 export const dto2entity = async (
