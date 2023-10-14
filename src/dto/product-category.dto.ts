@@ -5,6 +5,7 @@ import { Exclude, Expose } from 'class-transformer';
 import { PagingRequest } from 'src/utils/dto';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import Decimal from 'decimal.js';
+import { ProductVariantDto } from './variant.dto';
 
 export class PostProductCategoryDto extends BaseDto {
   @IsNotEmpty()
@@ -29,6 +30,10 @@ export class PostProductCategoryDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Product stock' })
   stock: number;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product Variants' })
+  variants: ProductVariantDto[][];
 }
 
 export class PutProductCategoryDto extends BaseDto {
@@ -43,6 +48,10 @@ export class PutProductCategoryDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Product category description' })
   description: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product Variants' })
+  variants: ProductVariantDto[][];
 }
 
 export class GetProductCategoryDto extends PagingRequest {}

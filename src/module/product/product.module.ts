@@ -7,6 +7,7 @@ import { ProductService } from './product.service';
 import { VariantEntity } from 'src/model/variant.entity';
 import { ProductCategoryController } from './category/category.controller';
 import { ProductCategoryService } from './category/category.service';
+import { ProductTierEntity } from 'src/model/product-tier.entity';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { ProductCategoryService } from './category/category.service';
       ProductEntity,
       ProductCategoryEntity,
       VariantEntity,
+      ProductTierEntity,
     ]),
   ],
   controllers: [ProductController, ProductCategoryController],
