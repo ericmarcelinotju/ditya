@@ -13,6 +13,10 @@ export class PostVariantDto extends BaseDto {
   name: string;
 
   @IsNotEmpty()
+  @ApiProperty({ description: 'Variant code' })
+  code: string;
+
+  @IsNotEmpty()
   @ApiProperty({ description: 'Variant category' })
   categoryId: string;
 }
@@ -23,11 +27,21 @@ export class PutVariantDto extends BaseDto {
   name?: string;
 
   @IsNotEmpty()
+  @ApiProperty({ description: 'Variant code' })
+  code: string;
+
+  @IsNotEmpty()
   @ApiProperty({ description: 'Variant category' })
   categoryId: string;
 }
 
 export class GetVariantDto extends PagingRequest {}
+
+export class ProductVariantDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Variant id' })
+  id: string;
+}
 
 @Exclude()
 export class VariantDto extends BaseDto {
@@ -54,6 +68,7 @@ export const dto2entity = async (
 ): Promise<VariantEntity> => {
   const entity = new VariantEntity();
   entity.name = dto.name;
+  entity.code = dto.code;
   if (dto.categoryId) {
     entity.category = new VariantCategoryEntity();
     entity.category.id = dto.categoryId;

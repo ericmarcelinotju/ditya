@@ -1,0 +1,62 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { Exclude, Expose } from 'class-transformer';
+import { IsNotEmpty } from 'class-validator';
+import { ProductTierEntity } from 'src/model/product-tier.entity';
+import { BaseDto } from 'src/utils/dto';
+
+export class PostProductTierDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  name: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  moq: number;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  discRate: number;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  price: number;
+}
+
+export class PutProductTierDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  name: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  moq: number;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  discRate: number;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product code' })
+  price: number;
+}
+
+@Exclude()
+export class ProductTierDto extends BaseDto {
+  constructor(entity: ProductTierEntity) {
+    super();
+
+    this.id = entity.id;
+    this.name = entity.name;
+    this.type = entity.type;
+    this.type = entity.type;
+    this.moq = entity.moq;
+    this.discRate = entity.moq;
+  }
+
+  @Expose() id: string;
+  @Expose() name: string;
+  @Expose() type: string;
+  @Expose() moq: number;
+  @Expose() discRate: number;
+  @Expose() price: number;
+}

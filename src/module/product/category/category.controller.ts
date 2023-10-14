@@ -48,8 +48,9 @@ export class ProductCategoryController {
     @Body() body: PostProductCategoryDto,
   ): Promise<BaseResponse<ProductDto>> {
     const result = await this.productService.create(body);
-
-    return new BaseResponse<ProductDto>(200, text.RESPONSE_SUCCESS, result);
+    if (result == true)
+      return new BaseResponse<ProductDto>(200, text.RESPONSE_SUCCESS, null);
+    else return new BaseResponse<ProductDto>(400, result.detail, null);
   }
 
   @UseGuards(SessionGuard)
