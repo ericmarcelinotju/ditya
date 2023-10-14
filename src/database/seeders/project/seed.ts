@@ -8,6 +8,7 @@ import { ClientEntity } from 'src/model/client.entity';
 import { ProjectCostEntity } from 'src/model/project-cost.entity';
 import { ProjectUpdateEntity } from 'src/model/project-update.entity';
 import { toDate } from 'src/utils/date';
+import { ProjectTaskEntity } from 'src/model/project-task.entity';
 
 /**
  * Service dealing with project based operations.
@@ -35,6 +36,8 @@ export class ProjectSeederService {
     private readonly userRepository: Repository<UserEntity>,
     @InjectRepository(ClientEntity)
     private readonly clientRepository: Repository<ClientEntity>,
+    @InjectRepository(ProjectTaskEntity)
+    private readonly projectTaskRepository: Repository<ProjectTaskEntity>,
   ) {}
   /**
    * Seed all projects.
@@ -69,7 +72,6 @@ export class ProjectSeederService {
             code: project.client_code,
           });
           entity.client = client;
-
           if (project.updates) {
             const promises = project.updates.map(async (update) => {
               const updateEntity = new ProjectUpdateEntity();
@@ -104,6 +106,23 @@ export class ProjectSeederService {
             await this.projectCostRepository.insert(entity.costs);
           }
 
+          if (project.tasks) {
+            entity.tasks = project.tasks.map((task) => {
+              const taskEntity = new ProjectTaskEntity();
+
+              taskEntity.name = task.name;
+              taskEntity.description = task.description;
+              taskEntity.date = toDate(task.date, 'DD MMMM YYYY');
+              taskEntity.attendees = task.attendees;
+              taskEntity.picture = task.picture;
+              taskEntity.attachment = task.attachment;
+              taskEntity.isFinish = task.isFinish;
+
+              return taskEntity;
+            });
+            await this.projectTaskRepository.insert(entity.tasks);
+          }
+
           return Promise.resolve(await this.projectRepository.save(entity));
         })
         .catch((error) => Promise.reject(error));
@@ -124,6 +143,7 @@ export class ProjectSeederService {
       ProjectUpdateEntity,
       UserEntity,
       ClientEntity,
+      ProjectTaskEntity,
     ]),
   ],
   providers: [ProjectSeederService],

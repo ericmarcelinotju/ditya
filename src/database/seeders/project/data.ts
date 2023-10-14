@@ -17,6 +17,17 @@ export const projects = [
         user_username: 'admin',
       },
     ],
+    tasks: [
+      {
+        name: 'asdasd',
+        description: 'description',
+        date: '07 September 2023',
+        attendees: ['asdasd', 'asdasd'],
+        picture: 'asdasd',
+        attachment: 'asdasd',
+        isFinish: true,
+      },
+    ],
   },
   {
     code: 'PRJ002',
@@ -52,6 +63,17 @@ export const projects = [
         user_username: 'super',
       },
     ],
+    tasks: [
+      {
+        name: 'asdasd',
+        description: 'description',
+        date: '07 September 2023',
+        attendees: ['asdasd', 'asdasd'],
+        picture: 'asdasd',
+        attachment: 'asdasd',
+        isFinish: true,
+      },
+    ],
   },
   {
     code: 'PRJ003',
@@ -80,6 +102,17 @@ export const projects = [
         name: 'pulsa',
         description: 'biaya telfon',
         date: '07 September 2023',
+      },
+    ],
+    tasks: [
+      {
+        name: 'asdasd',
+        description: 'description',
+        date: '07 September 2023',
+        attendees: ['asdasd', 'asdasd'],
+        picture: 'asdasd',
+        attachment: 'asdasd',
+        isFinish: true,
       },
     ],
   },
