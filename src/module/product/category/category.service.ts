@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import {
@@ -13,14 +13,18 @@ import {
 
 import { ProductEntity } from 'src/model/product.entity';
 import { ProductDto } from 'src/dto/product.dto';
+import { VariantEntity } from 'src/model/variant.entity';
 
 @Injectable()
 export class ProductCategoryService {
   constructor(
+    private dataSource: DataSource,
     @InjectRepository(ProductCategoryEntity)
     private productCategoryRepository: Repository<ProductCategoryEntity>,
     @InjectRepository(ProductEntity)
     private productRepository: Repository<ProductEntity>,
+    @InjectRepository(VariantEntity)
+    private variantRepository: Repository<VariantEntity>,
   ) {}
 
   async findOneById(id: string): Promise<ProductCategoryDto> {
@@ -32,21 +36,48 @@ export class ProductCategoryService {
     await this.productCategoryRepository.softDelete(id);
   }
 
-  async create(dto: PostProductCategoryDto): Promise<ProductDto> {
+  async create(dto: PostProductCategoryDto): Promise<any> {
+    const queryRunner = this.dataSource.createQueryRunner();
+
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
     const entity = await dto2entity(dto);
+    try {
+      await queryRunner.manager.save(entity);
+      const products = [];
+      for (let i = 0; i < dto.variants.length; i++) {
+        const productEntity = new ProductEntity();
+        let code = dto.code;
+        const variants = [];
+        for (let j = 0; j < dto.variants[i].length; j++) {
+          const variantEntity = await this.variantRepository.findOneOrFail({
+            where: { id: dto.variants[i][j].id },
+          });
+          code = code.concat(variantEntity.code);
+          variants.push(variantEntity);
+        }
+        productEntity.code = code;
+        productEntity.name = dto.name;
+        productEntity.cost = dto.cost;
+        productEntity.price = dto.price;
+        productEntity.stock = dto.stock;
+        productEntity.category = entity;
+        productEntity.variants = variants;
+        products.push(productEntity);
+      }
 
-    await this.productCategoryRepository.save(entity);
-
-    const productEntity = new ProductEntity();
-    productEntity.code = dto.code;
-    productEntity.name = dto.name;
-    productEntity.cost = dto.cost;
-    productEntity.price = dto.price;
-    productEntity.stock = dto.stock;
-    productEntity.category = entity;
-
-    await this.productRepository.save(productEntity);
-    return new ProductDto(productEntity);
+      await queryRunner.manager.save(products);
+      await queryRunner.commitTransaction();
+      return true;
+    } catch (err) {
+      // since we have errors lets rollback the changes we made
+      console.log(err);
+      await queryRunner.rollbackTransaction();
+      return err;
+    } finally {
+      // you need to release a queryRunner which was manually instantiated
+      await queryRunner.release();
+    }
   }
 
   async read(
