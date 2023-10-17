@@ -6,6 +6,7 @@ import { ClientEntity } from './client.entity';
 import { ProjectCostEntity } from './project-cost.entity';
 import { ProjectUpdateEntity } from './project-update.entity';
 import { ProjectTaskEntity } from './project-task.entity';
+import { QuotationEntity } from './quotation.entity';
 
 @Entity({ name: 'project' })
 export class ProjectEntity extends BaseEntity {
@@ -24,6 +25,9 @@ export class ProjectEntity extends BaseEntity {
   @Column()
   source: string;
 
+  @Column({ nullable: true })
+  date: Date;
+
   @ManyToOne(() => ClientEntity)
   @JoinColumn()
   client: ClientEntity;
@@ -40,4 +44,7 @@ export class ProjectEntity extends BaseEntity {
 
   @OneToMany(() => ProjectTaskEntity, (task) => task.project)
   tasks: ProjectTaskEntity[];
+
+  @OneToMany(() => QuotationEntity, (quotation) => quotation.project)
+  quotations: QuotationEntity[];
 }

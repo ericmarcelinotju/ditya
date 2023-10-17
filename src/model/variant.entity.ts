@@ -7,7 +7,7 @@ export class VariantEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ default: 'test' })
   code: string;
 
   @ManyToOne(() => VariantCategoryEntity)

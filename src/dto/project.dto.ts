@@ -11,6 +11,8 @@ import { ProjectStatus } from 'src/constant/enum';
 import { ProjectUpdateDto } from './project-update.dto';
 import { ProjectCostDto } from './project-cost.dto';
 import { ProjectTaskDto } from './project-task.dto';
+import { QuotationDto } from './quotation.dto';
+import * as dateUtils from 'src/utils/date';
 
 export class PostProjectDto extends BaseDto {
   @IsNotEmpty()
@@ -123,8 +125,15 @@ export class ProjectDto extends BaseDto {
       }
     }
 
-    this.createdAt = entity.createdAt;
-    this.updatedAt = entity.updatedAt;
+    if (entity.quotations) {
+      this.quotations = [];
+      for (let i = 0; i < entity.quotations.length; i++) {
+        this.quotations.push(new QuotationDto(entity.quotations[i]));
+      }
+    }
+
+    this.createdAt = dateUtils.toString(entity.createdAt);
+    this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
@@ -141,9 +150,10 @@ export class ProjectDto extends BaseDto {
   @Expose() costs: ProjectCostDto[];
   @Expose() updates: ProjectUpdateDto[];
   @Expose() tasks: ProjectTaskDto[];
+  @Expose() quotations: QuotationDto[];
 
-  @Expose() createdAt: Date;
-  @Expose() updatedAt: Date;
+  @Expose() createdAt: string;
+  @Expose() updatedAt: string;
 }
 
 export const dto2entity = (

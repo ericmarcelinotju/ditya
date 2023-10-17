@@ -235,7 +235,9 @@ export class ProductDto extends BaseDto {
     this.description = entity.description;
     this.stock = entity.stock;
     this.cost = formatCurrency(entity.cost);
+    this.costNumber = entity.cost.toNumber();
     this.price = formatCurrency(entity.price);
+    this.priceNumber = entity.price.toNumber();
 
     this.sku = entity.sku;
     this.unitCode = entity.unitCode;
@@ -280,7 +282,9 @@ export class ProductDto extends BaseDto {
   @Expose() description: string;
   @Expose() stock: number;
   @Expose() price: string;
+  @Expose() priceNumber: number;
   @Expose() cost: string;
+  @Expose() costNumber: number;
   @Expose() category: ProductCategoryDto;
   @Expose() variants: VariantDto[];
   @Expose() tiers: ProductTierDto[];
