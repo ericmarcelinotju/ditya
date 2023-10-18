@@ -10,6 +10,6 @@ export enum ProjectStatus {
   QUALIFICATION = 'qualification',
   LEAD = 'lead',
   QUOTATION = 'quotation',
-  LOSE = 'lose',
-  CLOSE = 'close',
+  LOST = 'lost',
+  WON = 'won',
 }

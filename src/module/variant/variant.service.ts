@@ -43,6 +43,7 @@ export class VariantService {
 
     const list = await this.variantRepository.find({
       where: where,
+      relations: ['category'],
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
       skip: offset,

@@ -10,6 +10,7 @@ import { ClientModule } from './client/client.module';
 import { ProjectModule } from './project/project.module';
 import { SaleModule } from './sale/sale.module';
 import { QuotationModule } from './quotation/quotation.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { QuotationModule } from './quotation/quotation.module';
     QuotationModule,
     StatisticModule,
     SaleModule,
+    DashboardModule,
   ],
 })
 export class IndexModule {}

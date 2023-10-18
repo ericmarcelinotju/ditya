@@ -79,7 +79,7 @@ export const projects = [
     code: 'PRJ003',
     name: 'Project 03',
     description: '',
-    status: ProjectStatus.LOSE,
+    status: ProjectStatus.LOST,
     source: 'advertisement',
     user_username: 'admin',
     client_code: 'C002',
@@ -91,7 +91,7 @@ export const projects = [
         user_username: 'admin',
       },
       {
-        status: ProjectStatus.LOSE,
+        status: ProjectStatus.LOST,
         date: '08 September 2023',
         note: 'Client menolak tawaran',
         user_username: 'super',
