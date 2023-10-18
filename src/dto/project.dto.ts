@@ -76,10 +76,10 @@ export class PutProjectDto extends BaseDto {
 
 export class GetProjectDto extends PagingRequest {
   @ApiProperty({ description: 'Project user' })
-  user_id?: string;
+  userId?: string;
 
   @ApiProperty({ description: 'Project client' })
-  client_id?: string;
+  clientId?: string;
 }
 
 @Exclude()

@@ -38,6 +38,10 @@ export class ProjectTaskService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
+    if (dto.userId) {
+      where.project = { user: { id: dto.userId } };
+    }
+
     const list = await this.projectTaskRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,

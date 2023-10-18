@@ -57,12 +57,12 @@ export class ProjectService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
-    if (dto.client_id) {
-      where.client = { id: dto.client_id };
+    if (dto.clientId) {
+      where.client = { id: dto.clientId };
     }
 
-    if (dto.user_id) {
-      where.user = { id: dto.user_id };
+    if (dto.userId) {
+      where.user = { id: dto.userId };
     }
 
     const list = await this.projectRepository.find({

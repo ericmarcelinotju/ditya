@@ -1,15 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { equal, notEqual } from 'assert';
-import { Equals, IsNotIn } from 'class-validator';
 import { ProjectStatus } from 'src/constant/enum';
 import { AuthDto } from 'src/dto/auth.dto';
 import { DashboardDto } from 'src/dto/dashboard.dto';
 import { ProjectEntity } from 'src/model/project.entity';
-import { UserEntity } from 'src/model/user.entity';
-import { CoreQbHelper } from 'src/utils/database';
-import { BaseResponse } from 'src/utils/response';
-import { In, Not, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class DashboardService {

@@ -75,7 +75,10 @@ export class PutProjectTaskDto extends BaseDto {
   projectId: string;
 }
 
-export class GetProjectTaskDto extends PagingRequest {}
+export class GetProjectTaskDto extends PagingRequest {
+  @ApiProperty({ description: 'Project task user' })
+  userId?: string;
+}
 
 @Exclude()
 export class ProjectTaskDto extends BaseDto {
