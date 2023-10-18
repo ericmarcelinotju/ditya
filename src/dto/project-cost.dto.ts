@@ -7,6 +7,7 @@ import { ProjectCostEntity } from 'src/model/project-cost.entity';
 import Decimal from 'decimal.js';
 import { ProjectDto } from './project.dto';
 import { ProjectEntity } from 'src/model/project.entity';
+import { formatCurrency } from 'src/utils/string';
 
 export class PostProjectCostDto extends BaseDto {
   @IsNotEmpty()
@@ -74,17 +75,20 @@ export class ProjectCostDto extends BaseDto {
     this.name = entity.name;
     this.description = entity.description;
     this.date = dateUtils.toString(entity.date);
+    this.price = formatCurrency(entity.price);
+    this.picture = entity.picture;
     this.project = new ProjectDto(entity.project);
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
-  @Expose() project: ProjectDto;
   @Expose() name: string;
   @Expose() description: string;
   @Expose() date: string;
-  @Expose() price: Decimal;
+  @Expose() price: string;
+  @Expose() picture: string;
+  @Expose() project: ProjectDto;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }

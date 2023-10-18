@@ -54,6 +54,7 @@ export class VariantDto extends BaseDto {
       this.category = new VariantCategoryDto(entity.category);
     this.createdAt = entity.createdAt;
     this.updatedAt = entity.updatedAt;
+    this.disable = false;
   }
 
   @Expose() id: string;
@@ -61,6 +62,7 @@ export class VariantDto extends BaseDto {
   @Expose() category: VariantCategoryDto;
   @Expose() createdAt: Date;
   @Expose() updatedAt: Date;
+  @Expose() disable: boolean;
 }
 
 export const dto2entity = async (
