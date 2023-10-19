@@ -25,6 +25,7 @@ import { text } from 'src/constant/text';
 import {
   GetProjectTaskDto,
   PostProjectTaskDto,
+  ProjectAttendeeDto,
   ProjectTaskDto,
   PutProjectTaskDto,
 } from 'src/dto/project-task.dto';
@@ -189,6 +190,17 @@ export class ProjectTaskController {
     await this.projectTaskService.remove(id);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get project task detail by id' })
+  @ApiResponse({ type: BaseResponse<ProjectTaskDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Get('/attendees')
+  async getAttendees(): Promise<BaseResponse<ProjectAttendeeDto>> {
+    const result = await this.projectTaskService.getAttendees();
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @UseGuards(SessionGuard)
