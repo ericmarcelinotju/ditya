@@ -7,7 +7,6 @@ import { AuthDto } from 'src/dto/auth.dto';
 import { DashboardDto } from 'src/dto/dashboard.dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { UserEntity } from 'src/model/user.entity';
-import { CoreQbHelper } from 'src/utils/database';
 import { BaseResponse } from 'src/utils/response';
 import { In, Not, Repository } from 'typeorm';
 
