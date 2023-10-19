@@ -28,6 +28,9 @@ export class ProjectEntity extends BaseEntity {
   @Column({ nullable: true })
   date: Date;
 
+  @Column({ nullable: true })
+  reason: string;
+
   @ManyToOne(() => ClientEntity)
   @JoinColumn()
   client: ClientEntity;

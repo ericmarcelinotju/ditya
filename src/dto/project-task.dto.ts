@@ -133,3 +133,8 @@ export const dto2entity = async (
 
   return entity;
 };
+
+@Exclude()
+export class ProjectAttendeeDto extends BaseDto {
+  @Expose() attendees: string[];
+}
