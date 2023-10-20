@@ -94,6 +94,7 @@ export const dto2entity = async (
     entity.project = new ProjectEntity();
     entity.project.id = dto.projectId;
   }
+  entity.price = dto.price;
   entity.description = dto.description;
   entity.date = new Date(dto.date);
 
