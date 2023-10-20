@@ -38,8 +38,13 @@ export class ProjectCostService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
+    if (dto.projectId) {
+      where.project = { id: dto.projectId };
+    }
+
     const list = await this.projectCostRepository.find({
       where: where,
+      relations: ['project'],
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
       skip: offset,
