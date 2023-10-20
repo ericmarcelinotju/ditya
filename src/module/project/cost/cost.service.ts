@@ -19,7 +19,10 @@ export class ProjectCostService {
   ) {}
 
   async findOneById(id: string): Promise<ProjectCostDto> {
-    const entity = await this.projectCostRepository.findOneBy({ id });
+    const entity = await this.projectCostRepository.findOne({
+      where: { id: id },
+      relations: ['project'],
+    });
     return new ProjectCostDto(entity);
   }
 
