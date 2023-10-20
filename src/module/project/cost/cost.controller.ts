@@ -102,4 +102,15 @@ export class ProjectCostController {
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get project detail by id' })
+  @ApiResponse({ type: BaseResponse<ProjectCostDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Get('/:id')
+  async detail(@Param('id') id: string): Promise<BaseResponse<ProjectCostDto>> {
+    const result = await this.productCostService.findOneById(id);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
 }
