@@ -92,7 +92,7 @@ export class GetProjectDto extends PagingRequest {
 export class ProjectDto extends BaseDto {
   constructor(entity: ProjectEntity) {
     super();
-
+    console.log(entity);
     this.id = entity.id;
     this.name = entity.name;
     this.code = entity.code;
