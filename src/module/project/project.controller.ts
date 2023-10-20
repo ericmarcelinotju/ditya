@@ -25,6 +25,7 @@ import { BaseResponse } from 'src/utils/response';
 import { text } from 'src/constant/text';
 import { PagingResponse } from 'src/utils/dto';
 import {
+  CloseProjectDto,
   GetProjectDto,
   PostProjectDto,
   ProjectDto,
@@ -136,6 +137,20 @@ export class ProjectController {
   @Get('/:id')
   async detail(@Param('id') id: string): Promise<BaseResponse<ProjectDto>> {
     const result = await this.projectService.findOneById(id);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get project detail by id' })
+  @ApiResponse({ type: BaseResponse<ProjectDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Put('/close/:id')
+  async closeProject(
+    @Param('id') id: string,
+    @Body() body: CloseProjectDto,
+  ): Promise<BaseResponse<ProjectDto>> {
+    const result = await this.projectService.closeProject(id, body);
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

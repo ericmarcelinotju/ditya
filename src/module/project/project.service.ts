@@ -5,6 +5,7 @@ import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { ProjectUpdateEntity } from 'src/model/project-update.entity';
 import {
+  CloseProjectDto,
   dto2entity,
   GetProjectDto,
   PostProjectDto,
@@ -113,6 +114,14 @@ export class ProjectService {
         user: { id: user.id },
       });
     }
+
+    await this.projectRepository.update(id, entity);
+    return await this.findOneById(id);
+  }
+
+  async closeProject(id: string, dto: CloseProjectDto): Promise<ProjectDto> {
+    const entity = await this.projectRepository.findOneBy({ id: id });
+    entity.status = dto.status;
 
     await this.projectRepository.update(id, entity);
     return await this.findOneById(id);
