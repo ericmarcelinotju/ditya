@@ -74,6 +74,12 @@ export class PutProjectDto extends BaseDto {
   client_id: string;
 }
 
+export class CloseProjectDto extends BaseDto {
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project status' })
+  status: ProjectStatus;
+}
+
 export class GetProjectDto extends PagingRequest {
   @ApiProperty({ description: 'Project user' })
   user_id?: string;
