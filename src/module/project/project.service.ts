@@ -24,6 +24,7 @@ export class ProjectService {
   ) {}
 
   async findOneById(id: string): Promise<ProjectDto> {
+    console.log(id);
     const entity = await this.projectRepository.findOneOrFail({
       where: { id },
       relations: [
@@ -34,6 +35,7 @@ export class ProjectService {
         'updates.user',
         'tasks',
         'quotations',
+        'costs',
       ],
       order: {
         tasks: { createdAt: 'ASC' },

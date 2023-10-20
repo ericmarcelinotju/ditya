@@ -69,7 +69,7 @@ export class ProjectCostDto extends BaseDto {
     this.date = dateUtils.toString(entity.date);
     this.price = formatCurrency(entity.price);
     this.picture = entity.picture;
-    this.project = new ProjectDto(entity.project);
+    if (entity.project) this.project = new ProjectDto(entity.project);
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
