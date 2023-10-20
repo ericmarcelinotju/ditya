@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty } from 'class-validator';
+import { IsNotEmpty, IsOptional } from 'class-validator';
 import { Exclude, Expose } from 'class-transformer';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import * as dateUtils from 'src/utils/date';
@@ -18,21 +18,17 @@ export class PostProjectCostDto extends BaseDto {
   @ApiProperty({ description: 'Project name' })
   name: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project description' })
   description: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project date' })
   date: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project price' })
   price: Decimal;
-
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Project Handler' })
-  userId: string;
 }
 
 export class PutProjectCostDto extends BaseDto {
@@ -44,21 +40,17 @@ export class PutProjectCostDto extends BaseDto {
   @ApiProperty({ description: 'Project name' })
   name: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project description' })
   description: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project date' })
   date: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project price' })
   price: Decimal;
-
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Project Handler' })
-  userId: string;
 }
 
 export class GetProjectCostDto extends PagingRequest {
