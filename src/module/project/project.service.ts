@@ -1,6 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import {
+  Equal,
+  In,
+  LessThanOrEqual,
+  MoreThan,
+  MoreThanOrEqual,
+  Not,
+  Repository,
+} from 'typeorm';
 import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { ProjectUpdateEntity } from 'src/model/project-update.entity';
@@ -13,6 +21,7 @@ import {
   PutProjectDto,
 } from 'src/dto/project.dto';
 import { AuthDto } from 'src/dto/auth.dto';
+import { ProjectStatus } from 'src/constant/enum';
 
 @Injectable()
 export class ProjectService {
@@ -64,6 +73,34 @@ export class ProjectService {
 
     if (dto.user_id) {
       where.user = { id: dto.user_id };
+    }
+    if (dto.isExpired != null) {
+      const now = new Date();
+      const dateString =
+        now.getUTCFullYear() +
+        '-' +
+        ('0' + (now.getUTCMonth() + 1)).slice(-2) +
+        '-' +
+        ('0' + now.getUTCDate()).slice(-2) +
+        ' ' +
+        ('0' + now.getUTCHours()).slice(-2) +
+        ':' +
+        ('0' + now.getUTCMinutes()).slice(-2) +
+        ':' +
+        ('0' + now.getUTCSeconds()).slice(-2);
+
+      if (dto.isExpired) {
+        where.expiredAt = LessThanOrEqual(dateString);
+      } else {
+        where.expiredAt = MoreThanOrEqual(dateString);
+      }
+    }
+    if (dto.isClosed != null) {
+      if (dto.isClosed) {
+        where.status = In([ProjectStatus.WON, ProjectStatus.LOST]);
+      } else {
+        where.status = Not(In([ProjectStatus.WON, ProjectStatus.LOST]));
+      }
     }
 
     const list = await this.projectRepository.find({
@@ -125,5 +162,15 @@ export class ProjectService {
 
     await this.projectRepository.update(id, entity);
     return await this.findOneById(id);
+  }
+
+  async bulkUpdate(ids: string[], dto): Promise<string[]> {
+    const entity = await this.projectRepository.update(
+      {
+        id: In(ids),
+      },
+      dto,
+    );
+    return ids;
   }
 }
