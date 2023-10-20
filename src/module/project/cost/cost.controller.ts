@@ -86,8 +86,8 @@ export class ProjectCostController {
   async get(
     @Query() body: GetProjectCostDto,
   ): Promise<BaseResponse<PagingResponse<ProjectCostDto>>> {
+    console.log(body);
     const result = await this.productCostService.read(body);
-
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
