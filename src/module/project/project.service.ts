@@ -59,6 +59,11 @@ export class ProjectService {
   async create(dto: PostProjectDto): Promise<ProjectDto> {
     const entity = dto2entity(dto);
 
+    const today = new Date();
+    const expiredAt = new Date();
+    expiredAt.setDate(today.getDate() + 14);
+    entity.expiredAt = expiredAt;
+
     await this.projectRepository.save(entity);
     return new ProjectDto(entity);
   }
@@ -172,5 +177,15 @@ export class ProjectService {
       dto,
     );
     return ids;
+  }
+  async extendDeadline(id: string, days: number) {
+    const today = new Date();
+    const expiredAt = new Date();
+    expiredAt.setDate(today.getDate() + days);
+
+    const entity = await this.projectRepository.update(id, {
+      expiredAt: expiredAt,
+    });
+    return entity;
   }
 }
