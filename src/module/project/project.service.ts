@@ -124,6 +124,7 @@ export class ProjectService {
   async closeProject(id: string, dto: CloseProjectDto): Promise<ProjectDto> {
     const entity = await this.projectRepository.findOneBy({ id: id });
     entity.status = dto.status;
+    entity.reason = dto.reason;
 
     await this.projectRepository.update(id, entity);
     return await this.findOneById(id);
