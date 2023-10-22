@@ -90,6 +90,12 @@ export class GetProjectDto extends PagingRequest {
 
   @ApiProperty({ description: 'Project client' })
   client_id?: string;
+
+  @ApiProperty({ description: 'Project expired' })
+  isExpired?: boolean;
+
+  @ApiProperty({ description: 'Project expired' })
+  isClosed?: boolean;
 }
 
 @Exclude()

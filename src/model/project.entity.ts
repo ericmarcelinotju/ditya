@@ -31,6 +31,9 @@ export class ProjectEntity extends BaseEntity {
   @Column({ nullable: true })
   reason: string;
 
+  @Column({ nullable: true })
+  expiredAt: Date;
+
   @ManyToOne(() => ClientEntity)
   @JoinColumn()
   client: ClientEntity;
