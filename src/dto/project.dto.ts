@@ -78,6 +78,10 @@ export class CloseProjectDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Project status' })
   status: ProjectStatus;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project Close Reason' })
+  reason: string;
 }
 
 export class GetProjectDto extends PagingRequest {
