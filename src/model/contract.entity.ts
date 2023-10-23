@@ -11,13 +11,10 @@ export class ContractEntity extends BaseEntity {
   code: string;
 
   @Column()
-  date_from: Date;
+  dateFrom: Date;
 
   @Column()
-  date_to: Date;
-
-  @Column('decimal', currencyOptions)
-  total_price: Decimal;
+  dateTo: Date;
 
   @Column()
   content: string;

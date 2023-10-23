@@ -6,6 +6,8 @@ import * as dateUtils from 'src/utils/date';
 import { ContractEntity } from 'src/model/contract.entity';
 import { ClientEntity } from 'src/model/client.entity';
 import { ProjectEntity } from 'src/model/project.entity';
+import { ClientDto } from './client.dto';
+import { ProjectDto } from './project.dto';
 
 export class PostContractDto extends BaseDto {
   @IsNotEmpty()
@@ -14,11 +16,15 @@ export class PostContractDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
-  date_from: string;
+  dateFrom: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
-  date_to: string;
+  dateTo: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Division name' })
+  content: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
@@ -40,11 +46,15 @@ export class PutContractDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
-  date_from: string;
+  dateFrom: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
-  date_to: string;
+  dateTo: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Division name' })
+  content: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
@@ -68,22 +78,30 @@ export class ContractDto extends BaseDto {
 
     this.id = entity.id;
     this.code = entity.code;
-    this.date_from = dateUtils.toString(entity.date_from);
-    this.date_to = dateUtils.toString(entity.date_to);
-    this.client = entity.client;
-    this.project = entity.project;
-    this.contract = entity.contract;
+    this.dateFrom = dateUtils.toString(entity.dateFrom);
+    this.dateTo = dateUtils.toString(entity.dateTo);
+    this.content = entity.content;
+    if (entity.client) {
+      this.client = new ClientDto(entity.client);
+    }
+    if (entity.project) {
+      this.project = new ProjectDto(entity.project);
+    }
+    if (entity.contract) {
+      this.contract = new ContractDto(entity.contract);
+    }
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
   @Expose() code: string;
-  @Expose() date_from: string;
-  @Expose() date_to: string;
-  @Expose() client: ClientEntity;
-  @Expose() project: ProjectEntity;
-  @Expose() contract: ContractEntity;
+  @Expose() dateFrom: string;
+  @Expose() dateTo: string;
+  @Expose() content: string;
+  @Expose() client: ClientDto;
+  @Expose() project: ProjectDto;
+  @Expose() contract: ContractDto;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
@@ -93,8 +111,9 @@ export const dto2entity = async (
 ): Promise<ContractEntity> => {
   const entity = new ContractEntity();
   entity.code = dto.code;
-  entity.date_from = dateUtils.toDate(dto.date_from);
-  entity.date_to = dateUtils.toDate(dto.date_to);
+  entity.dateFrom = dateUtils.toDate(dto.dateFrom);
+  entity.dateTo = dateUtils.toDate(dto.dateTo);
+  entity.content = dto.content;
   if (dto.projectId) {
     entity.project = new ProjectEntity();
     entity.project.id = dto.projectId;
