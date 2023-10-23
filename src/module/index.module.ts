@@ -12,6 +12,7 @@ import { SaleModule } from './sale/sale.module';
 import { QuotationModule } from './quotation/quotation.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { CronjobModule } from './cronjob/cronjob.module';
+import { ContractModule } from './contract/contract.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { CronjobModule } from './cronjob/cronjob.module';
     SaleModule,
     DashboardModule,
     CronjobModule,
+    ContractModule,
   ],
 })
 export class IndexModule {}
