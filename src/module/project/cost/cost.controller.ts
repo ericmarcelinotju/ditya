@@ -86,8 +86,8 @@ export class ProjectCostController {
   async get(
     @Query() body: GetProjectCostDto,
   ): Promise<BaseResponse<PagingResponse<ProjectCostDto>>> {
+    console.log(body);
     const result = await this.productCostService.read(body);
-
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
@@ -101,5 +101,16 @@ export class ProjectCostController {
     await this.productCostService.remove(id);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get project detail by id' })
+  @ApiResponse({ type: BaseResponse<ProjectCostDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Get('/:id')
+  async detail(@Param('id') id: string): Promise<BaseResponse<ProjectCostDto>> {
+    const result = await this.productCostService.findOneById(id);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 }

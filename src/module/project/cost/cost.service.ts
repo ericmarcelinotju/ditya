@@ -19,7 +19,10 @@ export class ProjectCostService {
   ) {}
 
   async findOneById(id: string): Promise<ProjectCostDto> {
-    const entity = await this.projectCostRepository.findOneBy({ id });
+    const entity = await this.projectCostRepository.findOne({
+      where: { id: id },
+      relations: ['project'],
+    });
     return new ProjectCostDto(entity);
   }
 
@@ -38,8 +41,13 @@ export class ProjectCostService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
+    if (dto.projectId) {
+      where.project = { id: dto.projectId };
+    }
+
     const list = await this.projectCostRepository.find({
       where: where,
+      relations: ['project'],
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
       skip: offset,

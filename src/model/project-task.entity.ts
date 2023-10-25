@@ -1,6 +1,7 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from 'src/utils/entities';
 import { ProjectEntity } from './project.entity';
+import { ProjectTaskType } from 'src/constant/enum';
 
 @Entity({ name: 'project_task' })
 export class ProjectTaskEntity extends BaseEntity {
@@ -24,6 +25,9 @@ export class ProjectTaskEntity extends BaseEntity {
 
   @Column('bool', { default: false })
   isFinish: boolean;
+
+  @Column({ default: ProjectTaskType.MEETING })
+  type: string;
 
   @ManyToOne(() => ProjectEntity)
   @JoinColumn()

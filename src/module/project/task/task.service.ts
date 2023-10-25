@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
   GetProjectTaskDto,
   PostProjectTaskDto,
+  ProjectAttendeeDto,
   ProjectTaskDto,
   PutProjectTaskDto,
   dto2entity,
@@ -73,5 +74,28 @@ export class ProjectTaskService {
 
     await this.projectTaskRepository.update(id, entity);
     return await this.findOneById(id);
+  }
+
+  async getAttendees(): Promise<ProjectAttendeeDto> {
+    const queryBuilder = await this.projectTaskRepository
+      .createQueryBuilder('project_task')
+      .select('project_task.attendees')
+      .distinctOn(['project_task.attendees']);
+
+    const list = await queryBuilder.getMany();
+    const listAttendees = [];
+    for (let i = 0; i < list.length; i++) {
+      const attendees = list[i].attendees;
+      for (let j = 0; j < attendees.length; j++) {
+        if (!listAttendees.includes(attendees[j])) {
+          listAttendees.push(attendees[j]);
+        }
+      }
+    }
+
+    const projectAttendeeDto = new ProjectAttendeeDto();
+    projectAttendeeDto.attendees = listAttendees;
+
+    return projectAttendeeDto;
   }
 }

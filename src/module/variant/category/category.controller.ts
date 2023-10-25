@@ -32,7 +32,7 @@ import {
 import { VariantCategoryService } from './category.service';
 
 @ApiTags('variant-category')
-@Controller('api/variant/category')
+@Controller('api/variant-category')
 export class VariantCategoryController {
   constructor(
     private readonly variantCategoryService: VariantCategoryService,

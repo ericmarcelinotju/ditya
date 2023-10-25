@@ -13,3 +13,8 @@ export enum ProjectStatus {
   LOST = 'lost',
   WON = 'won',
 }
+
+export enum ProjectTaskType {
+  MEETING = 'meeting',
+  COLD_CALL = 'cold call',
+}

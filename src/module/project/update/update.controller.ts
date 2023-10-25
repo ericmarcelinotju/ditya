@@ -30,11 +30,15 @@ import {
 } from 'src/dto/project-update.dto';
 import { ProjectUpdateService } from './update.service';
 import { ProjectStatus } from 'src/constant/enum';
+import { ProjectService } from '../project.service';
 
 @ApiTags('project-update')
 @Controller('api/project-update')
 export class ProjectUpdateController {
-  constructor(private readonly productUpdateService: ProjectUpdateService) {}
+  constructor(
+    private readonly productUpdateService: ProjectUpdateService,
+    private readonly productService: ProjectService,
+  ) {}
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
@@ -60,6 +64,7 @@ export class ProjectUpdateController {
     @Body() body: PostProjectUpdateDto,
   ): Promise<BaseResponse<ProjectUpdateDto>> {
     const result = await this.productUpdateService.create(body);
+    await this.productService.extendDeadline(body.projectId, 14);
 
     return new BaseResponse<ProjectUpdateDto>(
       200,
@@ -93,6 +98,7 @@ export class ProjectUpdateController {
     @Body() body: PutProjectUpdateDto,
   ): Promise<BaseResponse<ProjectUpdateDto>> {
     const result = await this.productUpdateService.update(id, body);
+    await this.productService.extendDeadline(id, 14);
 
     return new BaseResponse<ProjectUpdateDto>(
       200,

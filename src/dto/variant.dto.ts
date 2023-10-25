@@ -55,11 +55,13 @@ export class VariantDto extends BaseDto {
     this.createdAt = entity.createdAt;
     this.updatedAt = entity.updatedAt;
     this.disable = false;
+    this.code = entity.code;
   }
 
   @Expose() id: string;
   @Expose() name: string;
   @Expose() category: VariantCategoryDto;
+  @Expose() code: string;
   @Expose() createdAt: Date;
   @Expose() updatedAt: Date;
   @Expose() disable: boolean;

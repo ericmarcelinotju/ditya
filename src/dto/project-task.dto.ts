@@ -6,6 +6,7 @@ import * as dateUtils from 'src/utils/date';
 import { ProjectTaskEntity } from 'src/model/project-task.entity';
 import { ProjectDto } from './project.dto';
 import { ProjectEntity } from 'src/model/project.entity';
+import { ProjectTaskType } from 'src/constant/enum';
 
 export class PostProjectTaskDto extends BaseDto {
   @IsNotEmpty()
@@ -39,6 +40,10 @@ export class PostProjectTaskDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Project Task date' })
   projectId: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project Task type' })
+  type: ProjectTaskType;
 }
 
 export class PutProjectTaskDto extends BaseDto {
@@ -73,6 +78,10 @@ export class PutProjectTaskDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Project Task date' })
   projectId: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Project Task type' })
+  type: ProjectTaskType;
 }
 
 export class GetProjectTaskDto extends PagingRequest {
@@ -98,6 +107,7 @@ export class ProjectTaskDto extends BaseDto {
     if (entity.project) {
       this.project = new ProjectDto(entity.project);
     }
+    this.type = entity.type;
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
@@ -111,6 +121,7 @@ export class ProjectTaskDto extends BaseDto {
   @Expose() attachment?: string;
   @Expose() isFinish: boolean;
   @Expose() project: ProjectDto;
+  @Expose() type: string;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
@@ -128,6 +139,7 @@ export const dto2entity = async (
   entity.picture = dto.picture;
   entity.attachment = dto.attachment;
   entity.isFinish = dto.isFinish;
+  entity.type = dto.type;
 
   if (dto.projectId) {
     entity.project = new ProjectEntity();
@@ -136,3 +148,8 @@ export const dto2entity = async (
 
   return entity;
 };
+
+@Exclude()
+export class ProjectAttendeeDto extends BaseDto {
+  @Expose() attendees: string[];
+}

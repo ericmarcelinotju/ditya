@@ -35,6 +35,7 @@ export class AuthService {
   }
 
   async accessUser(accessToken: string): Promise<UserDto> {
+    console.log(`${config.authName}-${accessToken}`);
     return await this.cacheManager.get<UserDto>(
       `${config.authName}-${accessToken}`,
     );

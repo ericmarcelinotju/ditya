@@ -109,4 +109,15 @@ export class ProductCategoryController {
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
   }
+
+  @ApiOperation({ summary: 'Get product category detail by id' })
+  @ApiResponse({ type: BaseResponse<ProductCategoryDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Get('/:id')
+  async detailProductCategory(
+    @Param('id') id: string,
+  ): Promise<BaseResponse<ProductCategoryDto>> {
+    const result = await this.productService.findOneById(id);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
 }

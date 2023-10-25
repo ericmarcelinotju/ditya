@@ -10,6 +10,8 @@ import Decimal from 'decimal.js';
 import { ContractProductEntity } from 'src/model/contract-product.entity';
 import { ProductEntity } from 'src/model/product.entity';
 import { formatCurrency } from 'src/utils/string';
+import { ContractDto } from './contract.dto';
+import { ProductDto } from './product.dto';
 
 export class PostContractProductDto extends BaseDto {
   @IsNotEmpty()
@@ -26,10 +28,6 @@ export class PostContractProductDto extends BaseDto {
 }
 
 export class PutContractProductDto extends BaseDto {
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Contract Id' })
-  id: string;
-
   @IsNotEmpty()
   @ApiProperty({ description: 'Contract Price' })
   price: Decimal;
@@ -52,16 +50,21 @@ export class ContractProductDto extends BaseDto {
 
     this.id = entity.id;
     this.price = formatCurrency(entity.price);
-    this.product = entity.product;
-    this.contract = entity.contract;
+    if (entity.product) {
+      this.product = new ProductDto(entity.product);
+    }
+
+    if (entity.contract) {
+      this.contract = new ContractDto(entity.contract);
+    }
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
   @Expose() price: string;
-  @Expose() product: ProductEntity;
-  @Expose() contract: ContractEntity;
+  @Expose() product: ProductDto;
+  @Expose() contract: ContractDto;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
