@@ -21,8 +21,12 @@ export class PostQuotationDto extends BaseDto {
   code: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Quotation date' })
-  date: string;
+  @ApiProperty({ description: 'Quotation start date' })
+  startDate: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Quotation end date' })
+  endDate: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Quotation project' })
@@ -39,8 +43,12 @@ export class PutQuotationDto extends BaseDto {
   code: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Quotation name' })
-  date: string;
+  @ApiProperty({ description: 'Quotation start date' })
+  startDate: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Quotation end date' })
+  endDate: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Quotation project' })
@@ -66,7 +74,8 @@ export class QuotationDto extends BaseDto {
 
     this.id = entity.id;
     this.code = entity.code;
-    this.date = dateUtils.toString(entity.date);
+    this.startDate = dateUtils.toString(entity.startDate);
+    this.endDate = dateUtils.toString(entity.endDate);
 
     if (entity.project) {
       this.projectId = entity.project.id;
@@ -88,7 +97,8 @@ export class QuotationDto extends BaseDto {
 
   @Expose() id: string;
   @Expose() code: string;
-  @Expose() date: string;
+  @Expose() startDate: string;
+  @Expose() endDate: string;
   @Expose() projectId: string;
   @Expose() project: ProjectDto;
 
@@ -103,7 +113,8 @@ export const dto2entity = (
 ): QuotationEntity => {
   const entity = new QuotationEntity();
   entity.code = dto.code;
-  entity.date = dateUtils.toDate(dto.date);
+  entity.startDate = dateUtils.toDate(dto.startDate);
+  entity.endDate = dateUtils.toDate(dto.endDate);
 
   entity.project = new ProjectEntity();
   entity.project.id = dto.projectId;

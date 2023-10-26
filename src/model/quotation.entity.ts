@@ -12,7 +12,10 @@ export class QuotationEntity extends BaseEntity {
   code: string;
 
   @Column()
-  date: Date;
+  startDate: Date;
+
+  @Column()
+  endDate: Date;
 
   @Column('decimal', currencyOptions)
   totalPrice: Decimal;
