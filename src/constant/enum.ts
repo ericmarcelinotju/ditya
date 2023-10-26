@@ -10,8 +10,8 @@ export enum ProjectStatus {
   QUALIFICATION = 'qualification',
   LEAD = 'lead',
   QUOTATION = 'quotation',
-  LOST = 'lost',
-  WON = 'won',
+  LOSE = 'lose',
+  WIN = 'win',
 }
 
 export enum ProjectTaskType {

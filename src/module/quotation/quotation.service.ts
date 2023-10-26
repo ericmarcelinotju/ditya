@@ -10,6 +10,7 @@ import {
   QuotationDto,
   PutQuotationDto,
 } from 'src/dto/quotation.dto';
+import { AuthDto } from 'src/dto/auth.dto';
 
 @Injectable()
 export class QuotationService {
@@ -89,5 +90,21 @@ export class QuotationService {
 
     await this.quotationRepository.update(id, entity);
     return await this.findOneById(id);
+  }
+
+  async approveManager(id: string, user: AuthDto): Promise<void> {
+    await this.quotationRepository.update(id, {
+      approveManager: true,
+      approvedBy: user,
+    });
+    return;
+  }
+
+  async approveClient(id: string, file: string): Promise<void> {
+    await this.quotationRepository.update(id, {
+      approveClient: true,
+      approvalAttachment: file,
+    });
+    return;
   }
 }

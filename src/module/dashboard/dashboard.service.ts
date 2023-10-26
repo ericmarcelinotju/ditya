@@ -27,8 +27,8 @@ export class DashboardService {
     });
 
     for (let i = 0; i < projects.length; i++) {
-      if (projects[i].status == ProjectStatus.WON) wonProject++;
-      else if (projects[i].status == ProjectStatus.LOST) lostProject++;
+      if (projects[i].status == ProjectStatus.WIN) wonProject++;
+      else if (projects[i].status == ProjectStatus.LOSE) lostProject++;
       else {
         activeProject.push(projects[i]);
         if (projects[i].status == ProjectStatus.INITIATE) initiateProject++;

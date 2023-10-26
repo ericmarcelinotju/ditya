@@ -1,3 +1,4 @@
+import { unlinkSync } from 'fs';
 import {
   Controller,
   Get,
@@ -7,9 +8,12 @@ import {
   UseGuards,
   UsePipes,
   ValidationPipe,
+  UploadedFile,
+  UseInterceptors,
   Body,
   Param,
   Query,
+  Req,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -31,6 +35,7 @@ import {
 } from 'src/dto/quotation.dto';
 import { getUser } from 'src/utils/request';
 import { Request } from 'express';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @ApiTags('quotation')
 @Controller('api/quotation')
@@ -132,5 +137,47 @@ export class QuotationController {
   async detail(@Param('id') id: string): Promise<BaseResponse<QuotationDto>> {
     const result = await this.quotationService.findOneById(id);
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Approve quotation by manager' })
+  @ApiResponse({ type: BaseResponse<null>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Post('/:id/approve-manager')
+  async approveManager(
+    @Req() req: Request,
+    @Param('id') id: string,
+  ): Promise<BaseResponse<null>> {
+    // TODO : Validate must be manager
+    const user = getUser(req);
+    await this.quotationService.approveManager(id, user);
+
+    return new BaseResponse<null>(200, text.RESPONSE_SUCCESS, null);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Approve quotation by client' })
+  @ApiResponse({ type: BaseResponse<null>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @UseInterceptors(FileInterceptor('attachment'))
+  @Post('/:id/approve-client')
+  async approveClient(
+    @Param('id') id: string,
+    @UploadedFile() attachment?: Express.Multer.File,
+  ): Promise<BaseResponse<null>> {
+    // TODO : Validate must be approved by manager first
+    try {
+      if (attachment) {
+        await this.quotationService.approveClient(id, attachment.path);
+      }
+      return new BaseResponse<null>(200, text.RESPONSE_SUCCESS, null);
+    } catch (err) {
+      if (attachment) {
+        unlinkSync(attachment.path);
+      }
+      throw err;
+    }
   }
 }

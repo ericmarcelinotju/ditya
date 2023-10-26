@@ -9,8 +9,9 @@ export class ProjectCronjob {
 
   constructor(private readonly projectService: ProjectService) {}
 
-  @Cron(CronExpression.EVERY_MINUTE)
+  @Cron(CronExpression.EVERY_HOUR)
   async updateProjectCron() {
+    // Get all expired projects
     const result = await this.projectService.read({
       isExpired: false,
       isClosed: false,
@@ -19,8 +20,10 @@ export class ProjectCronjob {
     result.data.forEach((element) => {
       projectIds.push(element.id);
     });
+
+    // Close all expired projects
     await this.projectService.bulkUpdate(projectIds, {
-      status: ProjectStatus.LOST,
+      status: ProjectStatus.LOSE,
     });
   }
 }

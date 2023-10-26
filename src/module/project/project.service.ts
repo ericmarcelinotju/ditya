@@ -104,9 +104,9 @@ export class ProjectService {
     }
     if (dto.isClosed != null) {
       if (dto.isClosed) {
-        where.status = In([ProjectStatus.WON, ProjectStatus.LOST]);
+        where.status = In([ProjectStatus.WIN, ProjectStatus.LOSE]);
       } else {
-        where.status = Not(In([ProjectStatus.WON, ProjectStatus.LOST]));
+        where.status = Not(In([ProjectStatus.WIN, ProjectStatus.LOSE]));
       }
     }
 

@@ -4,6 +4,7 @@ import { BaseEntity } from 'src/utils/entities';
 import { currencyOptions } from './helper/currency.options';
 import { ProjectEntity } from './project.entity';
 import { QuotationProductEntity } from './quotation-product.entity';
+import { UserEntity } from './user.entity';
 
 @Entity({ name: 'quotation' })
 export class QuotationEntity extends BaseEntity {
@@ -26,4 +27,17 @@ export class QuotationEntity extends BaseEntity {
     { cascade: true },
   )
   quotationProducts: QuotationProductEntity[];
+
+  @Column('bool', { default: false })
+  approveManager: boolean;
+
+  @ManyToOne(() => UserEntity, { nullable: true })
+  @JoinColumn()
+  approvedBy?: UserEntity;
+
+  @Column('bool', { default: false })
+  approveClient: boolean;
+
+  @Column({ nullable: true })
+  approvalAttachment?: string;
 }
