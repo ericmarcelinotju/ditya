@@ -41,7 +41,7 @@ export class PostProjectTaskDto extends BaseDto {
   @ApiProperty({ description: 'Project Task date' })
   projectId: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project Task type' })
   type: ProjectTaskType;
 }
@@ -79,7 +79,7 @@ export class PutProjectTaskDto extends BaseDto {
   @ApiProperty({ description: 'Project Task date' })
   projectId: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Project Task type' })
   type: ProjectTaskType;
 }

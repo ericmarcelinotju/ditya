@@ -8,6 +8,7 @@ import Decimal from 'decimal.js';
 import { ProjectDto } from './project.dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { formatCurrency } from 'src/utils/string';
+import e from 'express';
 
 export class PostProjectCostDto extends BaseDto {
   @IsNotEmpty()
@@ -96,7 +97,8 @@ export const dto2entity = async (
   }
   entity.price = dto.price;
   entity.description = dto.description;
-  entity.date = new Date(dto.date);
+  if (dto.date) entity.date = new Date(dto.date);
+  else entity.date = new Date();
 
   return entity;
 };
