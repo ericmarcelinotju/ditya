@@ -26,7 +26,7 @@ export class ProjectTaskEntity extends BaseEntity {
   @Column('bool', { default: false })
   isFinish: boolean;
 
-  @Column({ default: ProjectTaskType.MEETING })
+  @Column({ nullable: true })
   type: string;
 
   @ManyToOne(() => ProjectEntity)
