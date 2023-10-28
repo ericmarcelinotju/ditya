@@ -5,8 +5,8 @@ import { ProjectService } from 'src/module/project/project.service';
 import { ProjectUpdateService } from 'src/module/project/update/update.service';
 
 @Injectable()
-export class ProjectCronjob {
-  private readonly logger = new Logger(ProjectCronjob.name);
+export class ProjectJob {
+  private readonly logger = new Logger(ProjectJob.name);
 
   constructor(
     private readonly projectService: ProjectService,
