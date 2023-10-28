@@ -14,6 +14,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './auth/auth.module';
 import { IndexModule } from './module/index.module';
+import { SchedulerModule } from './scheduler/index.module';
 
 @Module({
   imports: [
@@ -48,6 +49,7 @@ import { IndexModule } from './module/index.module';
     HealthModule,
     AuthModule,
     IndexModule,
+    SchedulerModule,
   ],
 })
 export class AppModule {}
