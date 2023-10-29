@@ -12,6 +12,7 @@ import { SaleModule } from './sale/sale.module';
 import { QuotationModule } from './quotation/quotation.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { ContractModule } from './contract/contract.module';
+import { PurchaseModule } from './purchase/purchase.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { ContractModule } from './contract/contract.module';
     SaleModule,
     DashboardModule,
     ContractModule,
+    PurchaseModule,
   ],
 })
 export class IndexModule {}
