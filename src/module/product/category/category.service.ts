@@ -12,7 +12,6 @@ import {
 } from 'src/dto/product-category.dto';
 
 import { ProductEntity } from 'src/model/product.entity';
-import { ProductDto } from 'src/dto/product.dto';
 import { VariantEntity } from 'src/model/variant.entity';
 
 @Injectable()
@@ -63,6 +62,20 @@ export class ProductCategoryService {
         productEntity.stock = dto.stock;
         productEntity.category = entity;
         productEntity.variants = variants;
+        if (dto.hsCode) productEntity.hsCode = dto.hsCode;
+        if (dto.tariffBM) productEntity.tariffBM = dto.tariffBM;
+        if (dto.rateCOGS) productEntity.rateCOGS = dto.rateCOGS;
+        if (dto.insurance) productEntity.insurance = dto.insurance;
+        if (dto.freight) productEntity.freight = dto.freight;
+        if (dto.BMDuty) productEntity.BMDuty = dto.BMDuty;
+        if (dto.ppn) productEntity.ppn = dto.ppn;
+        if (dto.pph22) productEntity.pph22 = dto.pph22;
+        if (dto.repack) productEntity.repack = dto.repack;
+        if (dto.others) productEntity.others = dto.others;
+        if (dto.subtotal) productEntity.subtotal = dto.subtotal;
+        if (dto.cogs) productEntity.cogs = dto.cogs;
+        if (dto.sellPrice) productEntity.sellPrice = dto.sellPrice;
+        if (dto.publishPrice) productEntity.publishPrice = dto.publishPrice;
         products.push(productEntity);
       }
 

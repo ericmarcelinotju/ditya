@@ -46,55 +46,59 @@ export class PostProductDto extends BaseDto {
   @ApiProperty({ description: 'Product unit' })
   unit: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product hsCode' })
   hsCode: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product tariffBM' })
   tariffBM: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product rateCOGS' })
   rateCOGS: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product insurance' })
   insurance: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product freight' })
   freight: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product BMDuty' })
   BMDuty: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product ppn' })
   ppn: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product pph22' })
   pph22: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product repack' })
   repack: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product others' })
   others: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product subtotal' })
   subtotal: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product cogs' })
   cogs: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
+  @ApiProperty({ description: 'Product cogs' })
+  sellPrice: Decimal;
+
+  @IsOptional()
   @ApiProperty({ description: 'Product publishPrice' })
   publishPrice: Decimal;
 
@@ -144,64 +148,71 @@ export class PutProductDto extends BaseDto {
   @ApiProperty({ description: 'Product unit' })
   unit: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product hsCode' })
   hsCode: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product tariffBM' })
   tariffBM: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product rateCOGS' })
   rateCOGS: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product insurance' })
   insurance: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product freight' })
   freight: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product BMDuty' })
   BMDuty: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product ppn' })
   ppn: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product pph22' })
   pph22: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product repack' })
   repack: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product others' })
   others: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product subtotal' })
   subtotal: Decimal;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product cogs' })
   cogs: Decimal;
 
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Product publishPrice' })
-  publishPrice: number;
+  @IsOptional()
+  @ApiProperty({ description: 'Product cogs' })
+  sellPrice: Decimal;
 
+  @IsOptional()
+  @ApiProperty({ description: 'Product publishPrice' })
+  publishPrice: Decimal;
+
+  @IsOptional()
   @ApiProperty({ description: 'Product description' })
   stock: number;
 
+  @IsOptional()
   @ApiProperty({ description: 'Product purchase price' })
   cost: Decimal;
 
+  @IsOptional()
   @ApiProperty({ description: 'Product price list' })
   price: Decimal;
 
@@ -247,14 +258,27 @@ export class ProductDto extends BaseDto {
     this.tariffBM = entity.tariffBM;
     this.rateCOGS = entity.rateCOGS;
     this.insurance = formatCurrency(entity.insurance);
+    this.insuranceNumber = entity.insurance.toNumber();
     this.freight = formatCurrency(entity.freight);
+    this.freightNumber = entity.freight.toNumber();
     this.BMDuty = formatCurrency(entity.BMDuty);
+    this.BMDutyNumber = entity.BMDuty.toNumber();
     this.ppn = formatCurrency(entity.ppn);
+    this.ppnNumber = entity.ppn.toNumber();
     this.pph22 = formatCurrency(entity.pph22);
+    this.pph22Number = entity.pph22.toNumber();
     this.repack = formatCurrency(entity.repack);
+    this.repackNumber = entity.repack.toNumber();
     this.others = formatCurrency(entity.others);
+    this.othersNumber = entity.others.toNumber();
     this.subtotal = formatCurrency(entity.subtotal);
+    this.subtotalNumber = entity.subtotal.toNumber();
     this.cogs = formatCurrency(entity.cogs);
+    this.cogsNumber = entity.cogs.toNumber();
+    this.sellPrice = formatCurrency(entity.sellPrice);
+    this.sellPriceNumber = entity.sellPrice.toNumber();
+    this.publishPrice = formatCurrency(entity.publishPrice);
+    this.publishPriceNumber = entity.publishPrice.toNumber();
     if (entity.category) {
       this.category = entity.category;
     }
@@ -298,14 +322,27 @@ export class ProductDto extends BaseDto {
   @Expose() tariffBM: number;
   @Expose() rateCOGS: number;
   @Expose() insurance: string;
+  @Expose() insuranceNumber: number;
   @Expose() freight: string;
+  @Expose() freightNumber: number;
   @Expose() BMDuty: string;
+  @Expose() BMDutyNumber: number;
   @Expose() ppn: string;
+  @Expose() ppnNumber: number;
   @Expose() pph22: string;
+  @Expose() pph22Number: number;
   @Expose() repack: string;
+  @Expose() repackNumber: number;
   @Expose() others: string;
+  @Expose() othersNumber: number;
   @Expose() subtotal: string;
+  @Expose() subtotalNumber: number;
   @Expose() cogs: string;
+  @Expose() cogsNumber: number;
+  @Expose() sellPrice: string;
+  @Expose() sellPriceNumber: number;
+  @Expose() publishPrice: string;
+  @Expose() publishPriceNumber: number;
 }
 
 export const dto2entity = (
@@ -322,18 +359,20 @@ export const dto2entity = (
   entity.unitCode = dto.unitCode;
   entity.contain = dto.contain;
   entity.unit = dto.unit;
-  entity.hsCode = dto.hsCode;
-  entity.tariffBM = dto.tariffBM;
-  entity.rateCOGS = dto.rateCOGS;
-  entity.insurance = dto.insurance;
-  entity.freight = dto.freight;
-  entity.BMDuty = dto.BMDuty;
-  entity.ppn = dto.ppn;
-  entity.pph22 = dto.pph22;
-  entity.repack = dto.repack;
-  entity.others = dto.others;
-  entity.subtotal = dto.subtotal;
-  entity.cogs = dto.cogs;
+  if (dto.hsCode) entity.hsCode = dto.hsCode;
+  if (dto.tariffBM) entity.tariffBM = dto.tariffBM;
+  if (dto.rateCOGS) entity.rateCOGS = dto.rateCOGS;
+  if (dto.insurance) entity.insurance = dto.insurance;
+  if (dto.freight) entity.freight = dto.freight;
+  if (dto.BMDuty) entity.BMDuty = dto.BMDuty;
+  if (dto.ppn) entity.ppn = dto.ppn;
+  if (dto.pph22) entity.pph22 = dto.pph22;
+  if (dto.repack) entity.repack = dto.repack;
+  if (dto.others) entity.others = dto.others;
+  if (dto.subtotal) entity.subtotal = dto.subtotal;
+  if (dto.cogs) entity.cogs = dto.cogs;
+  if (dto.sellPrice) entity.sellPrice = dto.sellPrice;
+  if (dto.publishPrice) entity.publishPrice = dto.publishPrice;
   if (dto.categoryId) {
     entity.category = new ProductCategoryEntity();
     entity.category.id = dto.categoryId;
