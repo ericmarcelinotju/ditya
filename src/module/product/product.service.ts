@@ -25,7 +25,7 @@ export class ProductService {
   async findOneById(id: string): Promise<ProductDto> {
     const entity = await this.productRepository.findOneOrFail({
       where: { id },
-      relations: ['category', 'variants'],
+      relations: ['category', 'variants', 'tiers'],
     });
 
     return new ProductDto(entity);
@@ -50,6 +50,7 @@ export class ProductService {
       .createQueryBuilder('product')
       .leftJoinAndSelect('product.category', 'category')
       .leftJoinAndSelect('product.variants', 'variant')
+      .leftJoinAndSelect('product.tiers', 'tiers')
       .where(where)
       .orderBy(`product.${orderField}`, orderSort)
       .offset(offset)

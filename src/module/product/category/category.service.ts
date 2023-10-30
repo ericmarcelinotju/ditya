@@ -13,6 +13,8 @@ import {
 
 import { ProductEntity } from 'src/model/product.entity';
 import { VariantEntity } from 'src/model/variant.entity';
+import { ProductTierDto } from 'src/dto/product-tier.dto';
+import { ProductTierEntity } from 'src/model/product-tier.entity';
 
 @Injectable()
 export class ProductCategoryService {
@@ -76,6 +78,20 @@ export class ProductCategoryService {
         if (dto.cogs) productEntity.cogs = dto.cogs;
         if (dto.sellPrice) productEntity.sellPrice = dto.sellPrice;
         if (dto.publishPrice) productEntity.publishPrice = dto.publishPrice;
+        if (dto.tiers) {
+          const tiers = [];
+          dto.tiers.forEach((tier) => {
+            const productTier = new ProductTierEntity();
+            productTier.discRate = tier.discRate;
+            productTier.moq = tier.moq;
+            productTier.name = tier.name;
+            productTier.price = tier.price;
+            productTier.type = tier.type;
+            tiers.push(productTier);
+          });
+          productEntity.tiers = tiers;
+          await queryRunner.manager.save(tiers);
+        }
         products.push(productEntity);
       }
 

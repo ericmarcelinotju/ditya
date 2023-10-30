@@ -6,6 +6,7 @@ import { PagingRequest } from 'src/utils/dto';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import Decimal from 'decimal.js';
 import { ProductVariantDto } from './variant.dto';
+import { PostProductTierDto, ProductTierDto } from './product-tier.dto';
 
 export class PostProductCategoryDto extends BaseDto {
   @IsNotEmpty()
@@ -90,6 +91,10 @@ export class PostProductCategoryDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Product Publish Price' })
   publishPrice: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Publish Price' })
+  tiers: PostProductTierDto[];
 }
 
 export class PutProductCategoryDto extends BaseDto {
@@ -164,6 +169,10 @@ export class PutProductCategoryDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Product Publish Price' })
   publishPrice: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Publish Price' })
+  tiers: PostProductTierDto[];
 }
 
 export class GetProductCategoryDto extends PagingRequest {}
