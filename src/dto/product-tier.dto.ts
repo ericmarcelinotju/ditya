@@ -56,9 +56,9 @@ export class ProductTierDto extends BaseDto {
     this.id = entity.id;
     this.name = entity.name;
     this.type = entity.type;
-    this.type = entity.type;
     this.moq = entity.moq;
-    this.discRate = entity.moq;
+    this.discRate = entity.discRate;
+    this.price = entity.price;
   }
 
   @Expose() id: string;

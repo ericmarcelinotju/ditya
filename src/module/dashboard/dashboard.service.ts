@@ -22,8 +22,9 @@ export class DashboardService {
     let leadProject = 0;
     let quotationProject = 0;
 
-    const projects = await this.projectRepository.findBy({
-      user: { id: user.id },
+    const projects = await this.projectRepository.find({
+      where: { user: { id: user.id } },
+      relations: ['user', 'client'],
     });
 
     for (let i = 0; i < projects.length; i++) {
