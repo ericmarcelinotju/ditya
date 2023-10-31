@@ -14,6 +14,7 @@ import { RoleEntity } from 'src/model/role.entity';
 import * as dateUtils from 'src/utils/date';
 import { IsSameAs } from 'src/decorator/match.decorator';
 import { config } from 'src/config';
+import { DivisionDto } from './division.dto';
 
 export class PostUserDto extends BaseDto {
   @IsNotEmpty()
@@ -97,7 +98,11 @@ export class PutUserDto extends BaseDto {
   roleId?: string;
 }
 
-export class GetUserDto extends PagingRequest {}
+export class GetUserDto extends PagingRequest {
+  @IsOptional()
+  @ApiProperty({ description: 'User role' })
+  divisionId?: string;
+}
 
 @Exclude()
 export class UserDto extends BaseDto {
@@ -111,6 +116,9 @@ export class UserDto extends BaseDto {
     if (entity.avatar && entity.avatar.length > 0) {
       this.avatar = `${config.baseUrl}/${entity.avatar}`;
       this.avatarPath = entity.avatar;
+    }
+    if (entity.division) {
+      this.division = new DivisionDto(entity.division);
     }
     this.password = entity.password;
     this.firstName = entity.firstName;
@@ -130,6 +138,7 @@ export class UserDto extends BaseDto {
   @Expose() firstName: string;
   @Expose() lastName: string;
   @Expose() role: RoleDto;
+  @Expose() division: DivisionDto;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
