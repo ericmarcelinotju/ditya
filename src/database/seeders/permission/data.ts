@@ -5,6 +5,7 @@ export const crudPermissions = [
   { module: 'role' },
   { module: 'permission' },
   { module: 'product' },
+  { module: 'purchase' },
   {
     module: 'report',
     method: [PermissionMethod.GET],

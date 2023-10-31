@@ -35,8 +35,8 @@ import {
 export class PurchaseController {
   constructor(private readonly purchaseService: PurchaseService) {}
 
-  // @UseGuards(SessionGuard)
-  // @ApiBearerAuth()
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Creates new purchase' })
   @ApiBody({
     type: PostPurchaseDto,
@@ -53,7 +53,7 @@ export class PurchaseController {
     },
   })
   @ApiResponse({ type: BaseResponse<PurchaseDto>, status: 200 })
-  // @UsePipes(ValidationPipe)
+  @UsePipes(ValidationPipe)
   @Post()
   async post(
     @Body() body: PostPurchaseDto,
@@ -111,7 +111,7 @@ export class PurchaseController {
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Get divisions by id' })
+  @ApiOperation({ summary: 'Delete purchase by id' })
   @ApiResponse({ type: BaseResponse<null>, status: 200 })
   @UsePipes(ValidationPipe)
   @Delete('/:id')

@@ -26,6 +26,7 @@ export class PurchaseService {
   async findOneById(id: string): Promise<PurchaseDto> {
     const entity = await this.purchaseRepository.findOneOrFail({
       where: { id },
+      relations: ['purchaseProducts'],
     });
     return new PurchaseDto(entity);
   }

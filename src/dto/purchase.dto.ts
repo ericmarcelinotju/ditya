@@ -72,6 +72,7 @@ export class PurchaseDto extends BaseDto {
     this.id = entity.id;
     this.note = entity.note;
     this.code = entity.code;
+    this.vendor = entity.vendor;
     this.date = dateUtils.toString(entity.date);
 
     if (entity.purchaseProducts) {
@@ -118,7 +119,7 @@ export const dto2entity = (
     }
   }
   entity.purchaseProducts = purchaseProducts;
-  entity.date = new Date(dto.date);
+  entity.date = new Date(dto.date * 1000);
 
   return entity;
 };
