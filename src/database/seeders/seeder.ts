@@ -5,6 +5,11 @@ import { UserSeederService } from './user/seed';
 import { DivisionSeederService } from './division/seed';
 import { ClientSeederService } from './client/seed';
 import { ProjectSeederService } from './project/seed';
+import { QuotationSeederService } from './quotation/seed';
+import { PurchaseSeederService } from './purchase/seed';
+import { ContractSeederService } from './contract/seed';
+import { VariantSeederService } from './variant/seed';
+import { VariantCategorySeederService } from './variant/category/seed';
 
 interface SeederService {
   create();
@@ -19,6 +24,11 @@ export class Seeder {
     private readonly permissionSeederService: PermissionSeederService,
     private readonly roleSeederService: RoleSeederService,
     private readonly userSeederService: UserSeederService,
+    private readonly variantSeederService: VariantSeederService,
+    private readonly variantCategorySeederService: VariantCategorySeederService,
+    private readonly contractSeederService: ContractSeederService,
+    private readonly quotationSeederService: QuotationSeederService,
+    private readonly purchaseSeederService: PurchaseSeederService,
   ) {}
   async seed() {
     try {
@@ -57,10 +67,45 @@ export class Seeder {
     }
 
     try {
+      await this.doSeed('variant category', this.variantCategorySeederService);
+      console.debug('Successfuly completed seeding variant categories...');
+    } catch (err) {
+      console.error('Failed seeding variant categories...', err);
+    }
+
+    try {
+      await this.doSeed('variant', this.variantSeederService);
+      console.debug('Successfuly completed seeding variants...');
+    } catch (err) {
+      console.error('Failed seeding variants...', err);
+    }
+
+    try {
+      await this.doSeed('contract', this.contractSeederService);
+      console.debug('Successfuly completed seeding contracts...');
+    } catch (err) {
+      console.error('Failed seeding contracts...', err);
+    }
+
+    try {
       await this.doSeed('project', this.projectSeederService);
       console.debug('Successfuly completed seeding projects...');
     } catch (err) {
       console.error('Failed seeding projects...', err);
+    }
+
+    try {
+      await this.doSeed('quotation', this.quotationSeederService);
+      console.debug('Successfuly completed seeding quotations...');
+    } catch (err) {
+      console.error('Failed seeding quotations...', err);
+    }
+
+    try {
+      await this.doSeed('purchase', this.purchaseSeederService);
+      console.debug('Successfuly completed seeding purchases...');
+    } catch (err) {
+      console.error('Failed seeding purchases...', err);
     }
 
     return;
