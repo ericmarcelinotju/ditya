@@ -48,6 +48,7 @@ export class ProductEntity extends BaseEntity {
   no: number;
 
   @Column({
+    name: 'unit_code',
     nullable: true,
   })
   unitCode: string;
@@ -63,16 +64,19 @@ export class ProductEntity extends BaseEntity {
   unit: string;
 
   @Column({
+    name: 'hs_code',
     nullable: true,
   })
   hsCode: string;
 
   @Column({
+    name: 'tariff_bm',
     nullable: true,
   })
   tariffBM: number;
 
   @Column({
+    name: 'rate_cogs',
     nullable: true,
   })
   rateCOGS: number;
@@ -83,7 +87,7 @@ export class ProductEntity extends BaseEntity {
   @Column('decimal', { ...currencyOptions, nullable: true })
   freight: Decimal;
 
-  @Column('decimal', { ...currencyOptions, nullable: true })
+  @Column('decimal', { ...currencyOptions, name: 'bm_duty', nullable: true })
   BMDuty: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
@@ -104,10 +108,14 @@ export class ProductEntity extends BaseEntity {
   @Column('decimal', { ...currencyOptions, nullable: true })
   cogs: Decimal;
 
-  @Column('decimal', { ...currencyOptions, nullable: true })
+  @Column('decimal', { ...currencyOptions, name: 'sell_price', nullable: true })
   sellPrice: Decimal;
 
-  @Column('decimal', { ...currencyOptions, nullable: true })
+  @Column('decimal', {
+    ...currencyOptions,
+    name: 'publish_price',
+    nullable: true,
+  })
   publishPrice: Decimal;
 
   @ManyToOne(() => ProductCategoryEntity)
