@@ -21,6 +21,7 @@ export class DashboardService {
     let qualificationProject = 0;
     let leadProject = 0;
     let quotationProject = 0;
+    let almostDueProject = 0;
 
     const projects = await this.projectRepository.find({
       where: { user: { id: user.id } },
@@ -37,6 +38,9 @@ export class DashboardService {
           qualificationProject++;
         if (projects[i].status == ProjectStatus.LEAD) leadProject++;
         if (projects[i].status == ProjectStatus.QUOTATION) quotationProject++;
+        // 2 minggu (60 detik x 60 menit x 24 jam x 14 hari x 1000)
+        if (new Date().getTime() - projects[i].expiredAt.getTime() > 1209600000)
+          almostDueProject++;
       }
     }
 
@@ -48,6 +52,7 @@ export class DashboardService {
     dashboardDto.qualificationProject = qualificationProject;
     dashboardDto.leadProject = leadProject;
     dashboardDto.quotationProject = quotationProject;
+    dashboardDto.almostDueProject = almostDueProject;
     dashboardDto.projects = activeProject;
 
     return dashboardDto;

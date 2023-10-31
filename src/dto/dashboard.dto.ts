@@ -14,5 +14,6 @@ export class DashboardDto extends BaseDto {
   @Expose() qualificationProject: number;
   @Expose() leadProject: number;
   @Expose() quotationProject: number;
+  @Expose() almostDueProject: number;
   @Expose() projects: ProjectDto[];
 }
