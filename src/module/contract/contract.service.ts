@@ -46,7 +46,7 @@ export class ContractService {
       order: { [orderField]: orderSort },
       skip: offset,
       take: limit,
-      relations: ['project', 'contract', 'client'],
+      relations: ['project', 'contract', 'client', 'contract'],
     });
 
     const entities: ContractDto[] = [];

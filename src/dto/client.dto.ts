@@ -114,6 +114,7 @@ export class ClientDto extends BaseDto {
         ? entity.contacts.map((contact) => new ClientContactDto(contact))
         : [];
     }
+    if (entity.contracts) this.haveContract = entity.contracts.length > 0;
 
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
@@ -128,6 +129,7 @@ export class ClientDto extends BaseDto {
   @Expose() phone_number: string;
   @Expose() email: string;
   @Expose() website: string;
+  @Expose() haveContract: boolean;
   @Expose() addresses: ClientAddressDto[];
   @Expose() contacts: ClientContactDto[];
   @Expose() createdAt: string;
