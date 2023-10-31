@@ -13,6 +13,9 @@ export class RoleEntity extends BaseEntity {
   @Column({ length: 2048, nullable: true })
   description: string;
 
+  @Column({ name: 'is_manager', default: false })
+  isManager: boolean;
+
   @ManyToMany(() => PermissionEntity, { cascade: true })
   @JoinTable()
   permissions: PermissionEntity[];
