@@ -16,6 +16,9 @@ import { ProductTierEntity } from './product-tier.entity';
 
 @Entity({ name: 'product' })
 export class ProductEntity extends BaseEntity {
+  @Column({ default: 'LOCAL' })
+  source: string;
+
   @Column({ unique: true })
   code: string;
 
