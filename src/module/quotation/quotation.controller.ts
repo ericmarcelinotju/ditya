@@ -52,7 +52,8 @@ export class QuotationController {
         summary: 'Success create new quotation',
         value: {
           code: 'QT003',
-          date: 'YYYY-MM-DDThh:mm:ss',
+          dateFrom: 'YYYY-MM-DDThh:mm:ss',
+          dateTo: 'YYYY-MM-DDThh:mm:ss',
           projectId: 'Project ID',
           quotationProducts: [],
         } as PostQuotationDto,
@@ -80,7 +81,8 @@ export class QuotationController {
         summary: 'Success update quotation',
         value: {
           code: 'QT003',
-          date: 'YYYY-MM-DDThh:mm:ss',
+          dateFrom: 'YYYY-MM-DDThh:mm:ss',
+          dateTo: 'YYYY-MM-DDThh:mm:ss',
           projectId: 'Project ID',
           quotationProducts: [],
         } as PutQuotationDto,

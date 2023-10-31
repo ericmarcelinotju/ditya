@@ -4,11 +4,11 @@ import { VariantCategoryEntity } from './variant-category.entity';
 
 @Entity({ name: 'variant' })
 export class VariantEntity extends BaseEntity {
-  @Column()
-  name: string;
-
   @Column({ unique: true })
   code: string;
+
+  @Column()
+  name: string;
 
   @ManyToOne(() => VariantCategoryEntity)
   @JoinColumn()

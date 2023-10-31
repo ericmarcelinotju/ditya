@@ -48,8 +48,8 @@ export class PostProductDto extends BaseDto {
   hsCode: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Product tariffBM' })
-  tariffBM: number;
+  @ApiProperty({ description: 'Product tariff BM' })
+  bmTariff: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product rateCOGS' })
@@ -57,52 +57,52 @@ export class PostProductDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product insurance' })
-  insurance: Decimal;
+  insurance: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product freight' })
-  freight: Decimal;
+  freight: number;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Product BMDuty' })
-  BMDuty: Decimal;
+  @ApiProperty({ description: 'Product BM Duty' })
+  bmDuty: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product ppn' })
-  ppn: Decimal;
+  ppn: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product pph22' })
-  pph22: Decimal;
+  pph22: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product repack' })
-  repack: Decimal;
+  repack: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product others' })
-  others: Decimal;
+  others: number;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Product subtotal' })
-  subtotal: Decimal;
+  @ApiProperty({ description: 'Product sub total' })
+  subTotal: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product cogs' })
-  cogs: Decimal;
+  cogs: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product publishPrice' })
-  publishPrice: Decimal;
+  publishPrice: number;
 
   @ApiProperty({ description: 'Product stock' })
   stock: number;
 
   @ApiProperty({ description: 'Product purchase price' })
-  cost: Decimal;
+  cost: number;
 
   @ApiProperty({ description: 'Product price list' })
-  price: Decimal;
+  price: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product category' })
@@ -146,8 +146,8 @@ export class PutProductDto extends BaseDto {
   hsCode: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Product tariffBM' })
-  tariffBM: number;
+  @ApiProperty({ description: 'Product tariff BM' })
+  bmTariff: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product rateCOGS' })
@@ -155,39 +155,39 @@ export class PutProductDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product insurance' })
-  insurance: Decimal;
+  insurance: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product freight' })
-  freight: Decimal;
+  freight: number;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Product BMDuty' })
-  BMDuty: Decimal;
+  @ApiProperty({ description: 'Product BM Duty' })
+  bmDuty: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product ppn' })
-  ppn: Decimal;
+  ppn: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product pph22' })
-  pph22: Decimal;
+  pph22: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product repack' })
-  repack: Decimal;
+  repack: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product others' })
-  others: Decimal;
+  others: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product subtotal' })
-  subtotal: Decimal;
+  subTotal: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product cogs' })
-  cogs: Decimal;
+  cogs: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product publishPrice' })
@@ -197,10 +197,10 @@ export class PutProductDto extends BaseDto {
   stock: number;
 
   @ApiProperty({ description: 'Product purchase price' })
-  cost: Decimal;
+  cost: number;
 
   @ApiProperty({ description: 'Product price list' })
-  price: Decimal;
+  price: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product category' })
@@ -246,16 +246,16 @@ export class ProductDto extends BaseDto {
     this.contain = entity.contain;
     this.unit = entity.unit;
     this.hsCode = entity.hsCode;
-    this.tariffBM = entity.tariffBM;
+    this.bmTariff = entity.bmTariff;
     this.rateCOGS = entity.rateCOGS;
     this.insurance = formatCurrency(entity.insurance);
     this.freight = formatCurrency(entity.freight);
-    this.BMDuty = formatCurrency(entity.BMDuty);
+    this.bmDuty = formatCurrency(entity.bmDuty);
     this.ppn = formatCurrency(entity.ppn);
     this.pph22 = formatCurrency(entity.pph22);
     this.repack = formatCurrency(entity.repack);
     this.others = formatCurrency(entity.others);
-    this.subtotal = formatCurrency(entity.subtotal);
+    this.subTotal = formatCurrency(entity.subTotal);
     this.cogs = formatCurrency(entity.cogs);
     if (entity.category) {
       this.category = entity.category;
@@ -266,7 +266,6 @@ export class ProductDto extends BaseDto {
         variants.push(new VariantDto(entity.variants[i]));
       }
     }
-    console.log(entity.tiers);
     const tiers = [];
     if (entity.tiers) {
       for (let i = 0; i < entity.tiers.length; i++) {
@@ -299,16 +298,16 @@ export class ProductDto extends BaseDto {
   @Expose() contain: string;
   @Expose() unit: string;
   @Expose() hsCode: string;
-  @Expose() tariffBM: number;
+  @Expose() bmTariff: number;
   @Expose() rateCOGS: number;
   @Expose() insurance: string;
   @Expose() freight: string;
-  @Expose() BMDuty: string;
+  @Expose() bmDuty: string;
   @Expose() ppn: string;
   @Expose() pph22: string;
   @Expose() repack: string;
   @Expose() others: string;
-  @Expose() subtotal: string;
+  @Expose() subTotal: string;
   @Expose() cogs: string;
 }
 
@@ -319,24 +318,24 @@ export const dto2entity = (
   entity.no = dto.no;
   entity.name = dto.name;
   entity.stock = dto.stock;
-  entity.price = dto.price;
-  entity.cost = dto.cost;
+  entity.price = new Decimal(dto.price);
+  entity.cost = new Decimal(dto.cost);
   entity.sku = dto.sku;
   entity.unitCode = dto.unitCode;
   entity.contain = dto.contain;
   entity.unit = dto.unit;
   entity.hsCode = dto.hsCode;
-  entity.tariffBM = dto.tariffBM;
+  entity.bmTariff = dto.bmTariff;
   entity.rateCOGS = dto.rateCOGS;
-  entity.insurance = dto.insurance;
-  entity.freight = dto.freight;
-  entity.BMDuty = dto.BMDuty;
-  entity.ppn = dto.ppn;
-  entity.pph22 = dto.pph22;
-  entity.repack = dto.repack;
-  entity.others = dto.others;
-  entity.subtotal = dto.subtotal;
-  entity.cogs = dto.cogs;
+  entity.insurance = new Decimal(dto.insurance);
+  entity.freight = new Decimal(dto.freight);
+  entity.bmDuty = new Decimal(dto.bmDuty);
+  entity.ppn = new Decimal(dto.ppn);
+  entity.pph22 = new Decimal(dto.pph22);
+  entity.repack = new Decimal(dto.repack);
+  entity.others = new Decimal(dto.others);
+  entity.subTotal = new Decimal(dto.subTotal);
+  entity.cogs = new Decimal(dto.cogs);
   entity.category = new ProductCategoryEntity();
   entity.category.id = dto.categoryId;
 
@@ -348,7 +347,7 @@ export const dto2entity = (
       tier.name = dto.tiers[i].name;
       tier.moq = dto.tiers[i].moq;
       tier.discRate = dto.tiers[i].discRate;
-      tier.price = dto.tiers[i].price;
+      tier.price = new Decimal(dto.tiers[i].price);
       tier.type = dto.tiers[i].type;
       productTiers.push(tier);
     }

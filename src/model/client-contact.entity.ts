@@ -10,8 +10,8 @@ export class ClientContactEntity extends BaseEntity {
   @Column()
   division: string;
 
-  @Column()
-  phone_number: string;
+  @Column({ name: 'phone_number' })
+  phoneNumber: string;
 
   @Column()
   email: string;

@@ -11,8 +11,8 @@ export class PostQuotationProductDto extends BaseDto {
   productId: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Quotation product price' })
-  price: number;
+  @ApiProperty({ description: 'Quotation tier' })
+  tierId: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Quotation product quantity' })
@@ -25,8 +25,8 @@ export class PutQuotationProductDto extends BaseDto {
   productId: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Quotation product price' })
-  price: number;
+  @ApiProperty({ description: 'Quotation tier' })
+  tierId: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Quotation product quantity' })
@@ -39,13 +39,19 @@ export class QuotationProductDto extends BaseDto {
     super();
 
     this.id = entity.id;
-    this.price = formatCurrency(entity.price);
-    this.priceNumber = entity.price.toNumber();
     this.quantity = entity.quantity;
 
     if (entity.product) {
       this.productId = entity.product.id;
       this.productName = entity.product.name;
+    }
+
+    if (entity.tier) {
+      this.tierId = entity.tier.id;
+      this.tierName = entity.tier.name;
+
+      this.price = formatCurrency(entity.tier.price);
+      this.priceNumber = entity.tier.price.toNumber();
     }
   }
 
@@ -55,4 +61,6 @@ export class QuotationProductDto extends BaseDto {
   @Expose() quantity: number;
   @Expose() productId: string;
   @Expose() productName: string;
+  @Expose() tierId: string;
+  @Expose() tierName: string;
 }

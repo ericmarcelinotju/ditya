@@ -24,11 +24,11 @@ export class PostClientDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Company Type' })
-  company_type: string;
+  companyType: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Purchase Type' })
-  purchase_type: string;
+  purchaseType: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Company credit' })
@@ -37,7 +37,7 @@ export class PostClientDto extends BaseDto {
   @IsOptional()
   @IsPhoneNumber('ID')
   @ApiProperty({ description: 'Company phone number' })
-  phone_number: string;
+  phoneNumber: string;
 
   @IsOptional()
   @IsEmail()
@@ -61,11 +61,11 @@ export class PutClientDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Company Type' })
-  company_type: string;
+  companyType: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Purchase Type' })
-  purchase_type: string;
+  purchaseType: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Company credit' })
@@ -74,7 +74,7 @@ export class PutClientDto extends BaseDto {
   @IsOptional()
   @IsPhoneNumber('ID')
   @ApiProperty({ description: 'Company phone number' })
-  phone_number: string;
+  phoneNumber: string;
 
   @IsOptional()
   @IsEmail()
@@ -97,10 +97,10 @@ export class ClientDto extends BaseDto {
     this.id = entity.id;
     this.code = entity.code;
     this.name = entity.name;
-    this.company_type = entity.company_type;
-    this.purchase_type = entity.purchase_type;
+    this.companyType = entity.companyType;
+    this.purchaseType = entity.purchaseType;
     this.credit = entity.credit;
-    this.phone_number = entity.phone_number;
+    this.phoneNumber = entity.phoneNumber;
     this.email = entity.email;
     this.website = entity.website;
     if (entity.addresses) {
@@ -123,10 +123,10 @@ export class ClientDto extends BaseDto {
   @Expose() id: string;
   @Expose() code: string;
   @Expose() name: string;
-  @Expose() company_type: string;
-  @Expose() purchase_type: string;
+  @Expose() companyType: string;
+  @Expose() purchaseType: string;
   @Expose() credit: number;
-  @Expose() phone_number: string;
+  @Expose() phoneNumber: string;
   @Expose() email: string;
   @Expose() website: string;
   @Expose() haveContract: boolean;
@@ -142,10 +142,10 @@ export const dto2entity = async (
   const entity = new ClientEntity();
   entity.code = dto.code;
   entity.name = dto.name;
-  entity.company_type = dto.company_type;
-  entity.purchase_type = dto.purchase_type;
+  entity.companyType = dto.companyType;
+  entity.purchaseType = dto.purchaseType;
   entity.credit = dto.credit;
-  entity.phone_number = dto.phone_number;
+  entity.phoneNumber = dto.phoneNumber;
   entity.email = dto.email;
   entity.website = dto.website;
 

@@ -1,7 +1,6 @@
 import { Injectable, Module } from '@nestjs/common';
 import { InjectRepository, TypeOrmModule } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { RoleEntity } from 'src/model/role.entity';
 import { clients } from './data';
 import { ClientEntity } from 'src/model/client.entity';
 import { ClientAddressEntity } from 'src/model/client-address.entity';
@@ -50,10 +49,10 @@ export class ClientSeederService {
 
           entity.name = client.name;
           entity.code = client.code;
-          entity.company_type = client.company_type;
-          entity.purchase_type = client.purchase_type;
+          entity.companyType = client.companyType;
+          entity.purchaseType = client.purchaseType;
           entity.credit = client.credit;
-          entity.phone_number = client.phone_number;
+          entity.phoneNumber = client.phoneNumber;
           entity.email = client.email;
           entity.website = client.website;
 
@@ -66,10 +65,10 @@ export class ClientSeederService {
               addressEntity.province = address.province;
               addressEntity.city = address.city;
               addressEntity.district = address.district;
-              addressEntity.sub_district = address.sub_district;
-              addressEntity.postal_code = address.postal_code;
+              addressEntity.subDistrict = address.subDistrict;
+              addressEntity.postalCode = address.postalCode;
               addressEntity.coordinates = address.coordinates;
-              addressEntity.is_default = address.is_default === true;
+              addressEntity.isDefault = address.isDefault === true;
 
               return addressEntity;
             });
@@ -83,7 +82,7 @@ export class ClientSeederService {
 
               contactEntity.name = contact.name;
               contactEntity.division = contact.division;
-              contactEntity.phone_number = contact.phone_number;
+              contactEntity.phoneNumber = contact.phoneNumber;
               contactEntity.email = contact.email;
 
               return contactEntity;

@@ -9,6 +9,14 @@ import { ProjectCostEntity } from 'src/model/project-cost.entity';
 import { ProjectUpdateEntity } from 'src/model/project-update.entity';
 import { toDate } from 'src/utils/date';
 import { ProjectTaskEntity } from 'src/model/project-task.entity';
+import { QuotationEntity } from 'src/model/quotation.entity';
+import { QuotationProductEntity } from 'src/model/quotation-product.entity';
+import { ProductTierEntity } from 'src/model/product-tier.entity';
+import { ProductEntity } from 'src/model/product.entity';
+import { ProductCategoryEntity } from 'src/model/product-category.entity';
+import { VariantEntity } from 'src/model/variant.entity';
+import { VariantCategoryEntity } from 'src/model/variant-category.entity';
+import { ContractEntity } from 'src/model/contract.entity';
 
 /**
  * Service dealing with project based operations.
@@ -143,7 +151,15 @@ export class ProjectSeederService {
       ProjectUpdateEntity,
       UserEntity,
       ClientEntity,
+      ContractEntity,
       ProjectTaskEntity,
+      QuotationEntity,
+      QuotationProductEntity,
+      ProductTierEntity,
+      ProductEntity,
+      ProductCategoryEntity,
+      VariantEntity,
+      VariantCategoryEntity,
     ]),
   ],
   providers: [ProjectSeederService],

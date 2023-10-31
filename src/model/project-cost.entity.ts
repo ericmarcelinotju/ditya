@@ -10,7 +10,7 @@ export class ProjectCostEntity extends BaseEntity {
   name: string;
 
   @Column({ length: 2048, nullable: true })
-  description: string;
+  description?: string;
 
   @Column()
   date: Date;

@@ -28,11 +28,11 @@ export class PostClientAddressDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Company default address sub district' })
-  sub_district: string;
+  subDistrict: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Company default address postal code' })
-  postal_code: string;
+  postalCode: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Company default address coordinates' })
@@ -66,11 +66,11 @@ export class PutClientAddressDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Company default address sub district' })
-  sub_district: string;
+  subDistrict: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Company default address postal code' })
-  postal_code: string;
+  postalCode: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Company default address coordinates' })
@@ -93,10 +93,10 @@ export class ClientAddressDto extends BaseDto {
     this.province = entity.province;
     this.city = entity.city;
     this.district = entity.district;
-    this.sub_district = entity.sub_district;
-    this.postal_code = entity.postal_code;
+    this.subDistrict = entity.subDistrict;
+    this.postalCode = entity.postalCode;
     this.coordinates = entity.coordinates;
-    this.is_default = entity.is_default;
+    this.isDefault = entity.isDefault;
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
@@ -107,10 +107,10 @@ export class ClientAddressDto extends BaseDto {
   @Expose() province: string;
   @Expose() city: string;
   @Expose() district: string;
-  @Expose() sub_district: string;
-  @Expose() postal_code: string;
+  @Expose() subDistrict: string;
+  @Expose() postalCode: string;
   @Expose() coordinates: number[];
-  @Expose() is_default: boolean;
+  @Expose() isDefault: boolean;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }

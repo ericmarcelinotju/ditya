@@ -17,7 +17,7 @@ export class ProjectEntity extends BaseEntity {
   name: string;
 
   @Column({ length: 2048, nullable: true })
-  description: string;
+  description?: string;
 
   @Column()
   status: ProjectStatus;
@@ -26,13 +26,13 @@ export class ProjectEntity extends BaseEntity {
   source: string;
 
   @Column({ nullable: true })
-  date: Date;
+  date?: Date;
 
   @Column({ nullable: true })
-  reason: string;
+  reason?: string;
 
   @Column({ nullable: true })
-  expiredAt: Date;
+  expiredAt?: Date;
 
   @ManyToOne(() => ClientEntity)
   @JoinColumn()

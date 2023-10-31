@@ -14,6 +14,7 @@ import {
 import { VariantEntity } from 'src/model/variant.entity';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
+import Decimal from 'decimal.js';
 
 @Injectable()
 export class ProductService {
@@ -131,7 +132,7 @@ export class ProductService {
       productTier.discRate = tier.discRate;
       productTier.moq = tier.moq;
       productTier.name = tier.name;
-      productTier.price = tier.price;
+      productTier.price = new Decimal(tier.price);
       productTier.type = tier.type;
       tiers.push(productTier);
     });

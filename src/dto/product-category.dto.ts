@@ -41,8 +41,8 @@ export class PostProductCategoryDto extends BaseDto {
   hsCode: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Product tariffBM' })
-  tariffBM: number;
+  @ApiProperty({ description: 'Product tariff BM' })
+  bmTariff: number;
 
   @IsOptional()
   @ApiProperty({ description: 'Product rateCOGS' })
@@ -57,8 +57,8 @@ export class PostProductCategoryDto extends BaseDto {
   freight: Decimal;
 
   @IsOptional()
-  @ApiProperty({ description: 'Product BMDuty' })
-  BMDuty: Decimal;
+  @ApiProperty({ description: 'Product BM Duty' })
+  bmDuty: Decimal;
 
   @IsOptional()
   @ApiProperty({ description: 'Product ppn' })
@@ -119,8 +119,8 @@ export class PutProductCategoryDto extends BaseDto {
   hsCode: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Product tariffBM' })
-  tariffBM: number;
+  @ApiProperty({ description: 'Product tariff BM' })
+  bmTariff: number;
 
   @IsOptional()
   @ApiProperty({ description: 'Product rateCOGS' })
@@ -135,8 +135,8 @@ export class PutProductCategoryDto extends BaseDto {
   freight: Decimal;
 
   @IsOptional()
-  @ApiProperty({ description: 'Product BMDuty' })
-  BMDuty: Decimal;
+  @ApiProperty({ description: 'Product BM Duty' })
+  bmDuty: Decimal;
 
   @IsOptional()
   @ApiProperty({ description: 'Product ppn' })

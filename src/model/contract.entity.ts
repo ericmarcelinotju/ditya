@@ -10,10 +10,10 @@ export class ContractEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;
 
-  @Column()
+  @Column({ name: 'date_from' })
   dateFrom: Date;
 
-  @Column()
+  @Column({ name: 'date_to' })
   dateTo: Date;
 
   @Column()
@@ -21,11 +21,11 @@ export class ContractEntity extends BaseEntity {
 
   @ManyToOne(() => ContractEntity, { nullable: true })
   @JoinColumn()
-  contract: ContractEntity;
+  contract?: ContractEntity;
 
   @ManyToOne(() => ProjectEntity, { nullable: true })
   @JoinColumn()
-  project: ProjectEntity;
+  project?: ProjectEntity;
 
   @ManyToOne(() => ClientEntity)
   @JoinColumn()

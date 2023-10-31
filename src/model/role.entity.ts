@@ -11,7 +11,7 @@ export class RoleEntity extends BaseEntity {
   name: string;
 
   @Column({ length: 2048, nullable: true })
-  description: string;
+  description?: string;
 
   @ManyToMany(() => PermissionEntity, { cascade: true })
   @JoinTable()

@@ -12,23 +12,23 @@ export class ClientEntity extends BaseEntity {
   @Column()
   name: string;
 
-  @Column()
-  company_type: string;
+  @Column({ name: 'company_type' })
+  companyType: string;
 
-  @Column()
-  purchase_type: string;
+  @Column({ name: 'purchase_type' })
+  purchaseType: string;
 
   @Column()
   credit: number;
 
-  @Column({ nullable: true })
-  phone_number: string;
+  @Column({ nullable: true, name: 'phone_number' })
+  phoneNumber?: string;
 
   @Column({ nullable: true })
-  email: string;
+  email?: string;
 
   @Column({ nullable: true })
-  website: string;
+  website?: string;
 
   @OneToMany(() => ClientAddressEntity, (address) => address.client)
   addresses: ClientAddressEntity[];

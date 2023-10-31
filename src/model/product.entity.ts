@@ -37,86 +37,78 @@ export class ProductEntity extends BaseEntity {
   @Column('decimal', currencyOptions)
   price: Decimal;
 
-  @Column({
-    nullable: true,
-  })
-  sku: string;
+  @Column({ nullable: true })
+  sku?: string;
 
-  @Column({
-    nullable: true,
-  })
-  no: number;
+  @Column({ nullable: true })
+  no?: number;
 
   @Column({
     name: 'unit_code',
     nullable: true,
   })
-  unitCode: string;
+  unitCode?: string;
 
-  @Column({
-    nullable: true,
-  })
-  contain: string;
+  @Column({ nullable: true })
+  contain?: string;
 
-  @Column({
-    nullable: true,
-  })
-  unit: string;
+  @Column({ nullable: true })
+  unit?: string;
 
   @Column({
     name: 'hs_code',
     nullable: true,
   })
-  hsCode: string;
+  hsCode?: string;
 
   @Column({
     name: 'tariff_bm',
     nullable: true,
   })
-  tariffBM: number;
+  bmTariff?: number;
 
   @Column({
     name: 'rate_cogs',
     nullable: true,
   })
-  rateCOGS: number;
+  rateCOGS?: number;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
-  insurance: Decimal;
+  insurance?: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
-  freight: Decimal;
+  freight?: Decimal;
 
   @Column('decimal', { ...currencyOptions, name: 'bm_duty', nullable: true })
-  BMDuty: Decimal;
+  bmDuty: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
-  ppn: Decimal;
+  ppn?: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
-  pph22: Decimal;
+  pph22?: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
-  repack: Decimal;
+  repack?: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
-  others: Decimal;
+  others?: Decimal;
+
+  @Column('decimal', { ...currencyOptions, name: 'sub_total', nullable: true })
+  subTotal?: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
-  subtotal: Decimal;
-
-  @Column('decimal', { ...currencyOptions, nullable: true })
-  cogs: Decimal;
+  cogs?: Decimal;
 
   @Column('decimal', { ...currencyOptions, name: 'sell_price', nullable: true })
-  sellPrice: Decimal;
+  sellPrice?: Decimal;
 
   @Column('decimal', {
     ...currencyOptions,
     name: 'publish_price',
     nullable: true,
   })
-  publishPrice: Decimal;
+  publishPrice?: Decimal;
 
   @ManyToOne(() => ProductCategoryEntity)
   @JoinColumn()

@@ -27,11 +27,11 @@ export class ProjectJob {
         date: currentDate.getSeconds(),
         note: 'Expired',
         projectId: element.id,
-        status: ProjectStatus.LOST,
+        status: ProjectStatus.LOSE,
       });
     });
     await this.projectService.bulkUpdate(projectIds, {
-      status: ProjectStatus.LOST,
+      status: ProjectStatus.LOSE,
     });
   }
 }

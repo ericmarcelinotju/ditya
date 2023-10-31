@@ -3,6 +3,8 @@ import { ProjectEntity } from './project.entity';
 import { extend } from 'dayjs';
 import { BaseEntity } from 'src/utils/entities';
 import { ProductEntity } from './product.entity';
+import { currencyOptions } from './helper/currency.options';
+import Decimal from 'decimal.js';
 
 @Entity({ name: 'product_tier' })
 export class ProductTierEntity extends BaseEntity {
@@ -18,8 +20,8 @@ export class ProductTierEntity extends BaseEntity {
   @Column({ name: 'disc_rate' })
   discRate: number;
 
-  @Column()
-  price: number;
+  @Column('decimal', currencyOptions)
+  price: Decimal;
 
   @ManyToOne(() => ProductEntity)
   @JoinColumn()

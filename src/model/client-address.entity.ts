@@ -19,17 +19,17 @@ export class ClientAddressEntity extends BaseEntity {
   @Column()
   district: string;
 
-  @Column()
-  sub_district: string;
+  @Column({ name: 'sub_district' })
+  subDistrict: string;
 
-  @Column()
-  postal_code: string;
+  @Column({ name: 'postal_code' })
+  postalCode: string;
 
   @Column('int', { array: true, nullable: true })
-  coordinates: number[];
+  coordinates?: number[];
 
-  @Column()
-  is_default: boolean;
+  @Column({ name: 'is_default' })
+  isDefault: boolean;
 
   @ManyToOne(() => ClientEntity)
   client: ClientEntity;

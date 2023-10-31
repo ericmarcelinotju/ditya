@@ -8,7 +8,7 @@ export class PurchaseEntity extends BaseEntity {
   code: string;
 
   @Column({ length: 2048, nullable: true })
-  note: string;
+  note?: string;
 
   @Column()
   vendor: string;

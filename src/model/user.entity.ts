@@ -14,17 +14,17 @@ export class UserEntity extends BaseEntity {
   @Column({ unique: true })
   email: string;
 
-  @Column({ nullable: true })
-  firstName: string;
+  @Column({ name: 'first_name', nullable: true })
+  firstName?: string;
 
-  @Column({ nullable: true })
-  lastName: string;
+  @Column({ name: 'last_name', nullable: true })
+  lastName?: string;
 
   @Column()
   password: string;
 
   @Column({ nullable: true })
-  avatar: string;
+  avatar?: string;
 
   @ManyToOne(() => RoleEntity)
   @JoinColumn()

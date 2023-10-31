@@ -9,7 +9,7 @@ export class ProjectTaskEntity extends BaseEntity {
   name: string;
 
   @Column({ nullable: true })
-  description: string;
+  description?: string;
 
   @Column({ nullable: true })
   date?: Date;
@@ -27,7 +27,7 @@ export class ProjectTaskEntity extends BaseEntity {
   isFinish: boolean;
 
   @Column({ nullable: true })
-  type: string;
+  type?: string;
 
   @ManyToOne(() => ProjectEntity)
   @JoinColumn()

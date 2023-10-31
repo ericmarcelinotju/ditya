@@ -12,8 +12,8 @@ import {
 import * as dateUtils from 'src/utils/date';
 import { ProjectEntity } from 'src/model/project.entity';
 import { QuotationProductEntity } from 'src/model/quotation-product.entity';
-import Decimal from 'decimal.js';
 import { ProductEntity } from 'src/model/product.entity';
+import { ProductTierEntity } from 'src/model/product-tier.entity';
 
 export class PostQuotationDto extends BaseDto {
   @IsNotEmpty()
@@ -21,12 +21,12 @@ export class PostQuotationDto extends BaseDto {
   code: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Quotation start date' })
-  startDate: string;
+  @ApiProperty({ description: 'Quotation active date range from' })
+  dateFrom: string;
 
   @IsNotEmpty()
-  @ApiProperty({ description: 'Quotation end date' })
-  endDate: string;
+  @ApiProperty({ description: 'Quotation active date range to' })
+  dateTo: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Quotation project' })
@@ -43,12 +43,12 @@ export class PutQuotationDto extends BaseDto {
   code: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Quotation start date' })
-  startDate: string;
+  @ApiProperty({ description: 'Quotation active date range from' })
+  dateFrom: string;
 
   @IsOptional()
-  @ApiProperty({ description: 'Quotation end date' })
-  endDate: string;
+  @ApiProperty({ description: 'Quotation active date range to' })
+  dateTo: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Quotation project' })
@@ -74,8 +74,8 @@ export class QuotationDto extends BaseDto {
 
     this.id = entity.id;
     this.code = entity.code;
-    this.startDate = dateUtils.toString(entity.startDate);
-    this.endDate = dateUtils.toString(entity.endDate);
+    this.dateFrom = dateUtils.toString(entity.dateFrom);
+    this.dateTo = dateUtils.toString(entity.dateTo);
 
     if (entity.project) {
       this.projectId = entity.project.id;
@@ -97,8 +97,8 @@ export class QuotationDto extends BaseDto {
 
   @Expose() id: string;
   @Expose() code: string;
-  @Expose() startDate: string;
-  @Expose() endDate: string;
+  @Expose() dateFrom: string;
+  @Expose() dateTo: string;
   @Expose() projectId: string;
   @Expose() project: ProjectDto;
 
@@ -113,8 +113,8 @@ export const dto2entity = (
 ): QuotationEntity => {
   const entity = new QuotationEntity();
   entity.code = dto.code;
-  entity.startDate = dateUtils.toDate(dto.startDate);
-  entity.endDate = dateUtils.toDate(dto.endDate);
+  entity.dateFrom = dateUtils.toDate(dto.dateFrom);
+  entity.dateTo = dateUtils.toDate(dto.dateTo);
 
   entity.project = new ProjectEntity();
   entity.project.id = dto.projectId;
@@ -125,8 +125,11 @@ export const dto2entity = (
       const quotationProduct = new QuotationProductEntity();
       quotationProduct.product = new ProductEntity();
       quotationProduct.product.id = dto.quotationProducts[i].productId;
+
+      quotationProduct.tier = new ProductTierEntity();
+      quotationProduct.tier.id = dto.quotationProducts[i].tierId;
+
       quotationProduct.quantity = dto.quotationProducts[i].quantity;
-      quotationProduct.price = new Decimal(dto.quotationProducts[i].price);
       quotationProducts.push(quotationProduct);
     }
   }

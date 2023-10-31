@@ -1,17 +1,17 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
-import Decimal from 'decimal.js';
 import { BaseEntity } from 'src/utils/entities';
 import { QuotationEntity } from './quotation.entity';
 import { ProductEntity } from './product.entity';
-import { currencyOptions } from './helper/currency.options';
+import { ProductTierEntity } from './product-tier.entity';
 
 @Entity({ name: 'quotation_product' })
 export class QuotationProductEntity extends BaseEntity {
   @Column()
   quantity: number;
 
-  @Column('decimal', currencyOptions)
-  price: Decimal;
+  @ManyToOne(() => ProductTierEntity)
+  @JoinColumn()
+  tier: ProductTierEntity;
 
   @ManyToOne(() => ProductEntity)
   @JoinColumn()

@@ -18,3 +18,8 @@ export enum ProjectTaskType {
   MEETING = 'meeting',
   COLD_CALL = 'cold call',
 }
+
+export enum ProductSource {
+  SOURCE = 'source',
+  LOCAL = 'local',
+}

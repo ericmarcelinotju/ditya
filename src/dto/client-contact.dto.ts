@@ -65,7 +65,7 @@ export class ClientContactDto extends BaseDto {
     this.id = entity.id;
     this.name = entity.name;
     this.division = entity.division;
-    this.phone_number = entity.phone_number;
+    this.phoneNumber = entity.phoneNumber;
     this.email = entity.email;
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
@@ -74,7 +74,7 @@ export class ClientContactDto extends BaseDto {
   @Expose() id: string;
   @Expose() name: string;
   @Expose() division: string;
-  @Expose() phone_number: string;
+  @Expose() phoneNumber: string;
   @Expose() email: string;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
