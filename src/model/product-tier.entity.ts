@@ -15,7 +15,7 @@ export class ProductTierEntity extends BaseEntity {
   @Column()
   moq: number;
 
-  @Column()
+  @Column({ name: 'disc_rate' })
   discRate: number;
 
   @Column()
