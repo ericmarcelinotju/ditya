@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ProjectStatus } from 'src/constant/enum';
-import { DashboardDto } from 'src/dto/dashboard.dto';
+import {
+  DashboardDto,
+  ProjectBySourceDto,
+  ProjectByStatusDto,
+} from 'src/dto/dashboard.dto';
 import { ProjectDto } from 'src/dto/project.dto';
 import { UserDto } from 'src/dto/user.dto';
 import { ProjectEntity } from 'src/model/project.entity';
@@ -21,6 +25,9 @@ export class DashboardService {
       'SELECT count(status),status FROM project GROUP BY status',
     );
 
+    const projectBySources = await this.projectRepository.query(
+      'SELECT q.source, JSON_AGG(q.*) as status FROM (SELECT p.source, p.status, COUNT(p.status) FROM project p GROUP BY p.source, p.status) q GROUP BY q.source',
+    );
     const activeProjects = await this.projectRepository.find({
       where: {
         status: In([
@@ -40,6 +47,7 @@ export class DashboardService {
     dashboardDto.activeProject = activeProjects.length;
     dashboardDto.projectByStatus = projects;
     dashboardDto.almostDueProject = almostDueProject;
+    dashboardDto.projectBySource = projectBySources;
     dashboardDto.projects = activeProjectDtos;
 
     return dashboardDto;
