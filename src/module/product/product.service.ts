@@ -12,6 +12,8 @@ import {
   AddVariantDto,
 } from 'src/dto/product.dto';
 import { VariantEntity } from 'src/model/variant.entity';
+import { ProductCategoryEntity } from 'src/model/product-category.entity';
+import { ProductTierEntity } from 'src/model/product-tier.entity';
 
 @Injectable()
 export class ProductService {
@@ -20,12 +22,16 @@ export class ProductService {
     private productRepository: Repository<ProductEntity>,
     @InjectRepository(VariantEntity)
     private variantRepository: Repository<VariantEntity>,
+    @InjectRepository(ProductCategoryEntity)
+    private productCategoryRepository: Repository<ProductCategoryEntity>,
+    @InjectRepository(ProductTierEntity)
+    private productTierRepository: Repository<ProductTierEntity>,
   ) {}
 
   async findOneById(id: string): Promise<ProductDto> {
     const entity = await this.productRepository.findOneOrFail({
       where: { id },
-      relations: ['category', 'variants'],
+      relations: ['category', 'variants', 'tiers'],
     });
 
     return new ProductDto(entity);
@@ -38,6 +44,25 @@ export class ProductService {
   async create(dto: PostProductDto): Promise<ProductDto> {
     const entity = dto2entity(dto);
 
+    const category = await this.productCategoryRepository.findOneByOrFail({
+      id: dto.categoryId,
+    });
+
+    let code = category.code;
+    const variants = [];
+    for (let i = 0; i < dto.variants.length; i++) {
+      const variantList = dto.variants[i];
+      for (let j = 0; j < variantList.length; j++) {
+        const variantEntity = await this.variantRepository.findOneByOrFail({
+          id: variantList[j].id,
+        });
+        code = code.concat(variantEntity.code);
+        variants.push(variantEntity);
+      }
+    }
+    entity.variants = variants;
+    entity.code = code;
+    await this.productTierRepository.save(entity.tiers);
     await this.productRepository.save(entity);
     return await this.findOneById(entity.id);
   }
@@ -50,6 +75,7 @@ export class ProductService {
       .createQueryBuilder('product')
       .leftJoinAndSelect('product.category', 'category')
       .leftJoinAndSelect('product.variants', 'variant')
+      .leftJoinAndSelect('product.tiers', 'tiers')
       .where(where)
       .orderBy(`product.${orderField}`, orderSort)
       .offset(offset)
@@ -83,7 +109,36 @@ export class ProductService {
 
   async update(id: string, dto: PutProductDto): Promise<ProductDto> {
     const entity = dto2entity(dto);
+    const category = await this.productCategoryRepository.findOneByOrFail({
+      id: dto.categoryId,
+    });
+    let code = category.code;
+    const variants = [];
+    for (let i = 0; i < dto.variants.length; i++) {
+      const variantList = dto.variants[i];
+      for (let j = 0; j < variantList.length; j++) {
+        const variantEntity = await this.variantRepository.findOneByOrFail({
+          id: variantList[j].id,
+        });
+        code = code.concat(variantEntity.code);
+        variants.push(variantEntity);
+      }
+    }
 
+    const tiers = [];
+    dto.tiers.forEach((tier) => {
+      const productTier = new ProductTierEntity();
+      productTier.discRate = tier.discRate;
+      productTier.moq = tier.moq;
+      productTier.name = tier.name;
+      productTier.price = tier.price;
+      productTier.type = tier.type;
+      tiers.push(productTier);
+    });
+    const tier = await this.productTierRepository.save(tiers);
+    console.log(tier);
+    entity.tiers = tiers;
+    entity.code = code;
     entity.id = id;
 
     await this.productRepository.save(entity);

@@ -16,6 +16,9 @@ import { ProductTierEntity } from './product-tier.entity';
 
 @Entity({ name: 'product' })
 export class ProductEntity extends BaseEntity {
+  @Column({ default: 'LOCAL' })
+  source: string;
+
   @Column({ unique: true })
   code: string;
 
@@ -74,34 +77,37 @@ export class ProductEntity extends BaseEntity {
   })
   rateCOGS: number;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   insurance: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   freight: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   BMDuty: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   ppn: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   pph22: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   repack: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   others: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   subtotal: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
   cogs: Decimal;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, nullable: true })
+  sellPrice: Decimal;
+
+  @Column('decimal', { ...currencyOptions, nullable: true })
   publishPrice: Decimal;
 
   @ManyToOne(() => ProductCategoryEntity)

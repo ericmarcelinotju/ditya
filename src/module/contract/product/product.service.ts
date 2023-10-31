@@ -23,7 +23,6 @@ export class ContractProductService {
       where: { id: id },
       relations: ['product', 'contract'],
     });
-    console.log(entity);
     return new ContractProductDto(entity);
   }
 

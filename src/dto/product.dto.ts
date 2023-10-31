@@ -9,22 +9,19 @@ import { ProductEntity } from 'src/model/product.entity';
 import { ProductCategoryDto } from './product-category.dto';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { config } from 'src/config';
-import { VariantDto } from './variant.dto';
+import { ProductVariantDto, VariantDto } from './variant.dto';
 import {
   PostProductTierDto,
   ProductTierDto,
   PutProductTierDto,
 } from './product-tier.dto';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
+import { VariantEntity } from 'src/model/variant.entity';
 
 export class PostProductDto extends BaseDto {
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product no' })
   no: number;
-
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Product code' })
-  code: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product name' })
@@ -34,15 +31,15 @@ export class PostProductDto extends BaseDto {
   @ApiProperty({ description: 'Product sku' })
   sku: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product UnitCode' })
   unitCode: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product contain' })
   contain: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product unit' })
   unit: string;
 
@@ -113,16 +110,16 @@ export class PostProductDto extends BaseDto {
 
   @ApiProperty({ description: 'Product Tier' })
   tiers: PostProductTierDto[];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  variants: ProductVariantDto[][];
 }
 
 export class PutProductDto extends BaseDto {
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product no' })
   no: number;
-
-  @IsNotEmpty()
-  @ApiProperty({ description: 'Product code' })
-  code: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product name' })
@@ -132,15 +129,15 @@ export class PutProductDto extends BaseDto {
   @ApiProperty({ description: 'Product sku' })
   sku: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product UnitCode' })
   unitCode: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product contain' })
   contain: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({ description: 'Product unit' })
   unit: string;
 
@@ -211,6 +208,10 @@ export class PutProductDto extends BaseDto {
 
   @ApiProperty({ description: 'Product Tier' })
   tiers: PutProductTierDto[];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  variants: ProductVariantDto[][];
 }
 
 export class GetProductDto extends PagingRequest {
@@ -239,6 +240,7 @@ export class ProductDto extends BaseDto {
     this.price = formatCurrency(entity.price);
     this.priceNumber = entity.price.toNumber();
 
+    this.source = entity.source;
     this.sku = entity.sku;
     this.unitCode = entity.unitCode;
     this.contain = entity.contain;
@@ -264,9 +266,10 @@ export class ProductDto extends BaseDto {
         variants.push(new VariantDto(entity.variants[i]));
       }
     }
+    console.log(entity.tiers);
     const tiers = [];
     if (entity.tiers) {
-      for (let i = 0; i < entity.variants.length; i++) {
+      for (let i = 0; i < entity.tiers.length; i++) {
         tiers.push(new ProductTierDto(entity.tiers[i]));
       }
     }
@@ -278,6 +281,7 @@ export class ProductDto extends BaseDto {
 
   @Expose() id: string;
   @Expose() code: string;
+  @Expose() source: string;
   @Expose() name: string;
   @Expose() description: string;
   @Expose() stock: number;
@@ -313,7 +317,6 @@ export const dto2entity = (
 ): ProductEntity => {
   const entity = new ProductEntity();
   entity.no = dto.no;
-  entity.code = dto.code;
   entity.name = dto.name;
   entity.stock = dto.stock;
   entity.price = dto.price;
@@ -334,10 +337,8 @@ export const dto2entity = (
   entity.others = dto.others;
   entity.subtotal = dto.subtotal;
   entity.cogs = dto.cogs;
-  if (dto.categoryId) {
-    entity.category = new ProductCategoryEntity();
-    entity.category.id = dto.categoryId;
-  }
+  entity.category = new ProductCategoryEntity();
+  entity.category.id = dto.categoryId;
 
   const productTiers = [];
 
@@ -348,6 +349,7 @@ export const dto2entity = (
       tier.moq = dto.tiers[i].moq;
       tier.discRate = dto.tiers[i].discRate;
       tier.price = dto.tiers[i].price;
+      tier.type = dto.tiers[i].type;
       productTiers.push(tier);
     }
   }

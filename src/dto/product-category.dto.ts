@@ -6,6 +6,7 @@ import { PagingRequest } from 'src/utils/dto';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import Decimal from 'decimal.js';
 import { ProductVariantDto } from './variant.dto';
+import { PostProductTierDto, ProductTierDto } from './product-tier.dto';
 
 export class PostProductCategoryDto extends BaseDto {
   @IsNotEmpty()
@@ -34,6 +35,66 @@ export class PostProductCategoryDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Product Variants' })
   variants: ProductVariantDto[][];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product hsCode' })
+  hsCode: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product tariffBM' })
+  tariffBM: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product rateCOGS' })
+  rateCOGS: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product insurance' })
+  insurance: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product freight' })
+  freight: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product BMDuty' })
+  BMDuty: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product ppn' })
+  ppn: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product pph22' })
+  pph22: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product repack' })
+  repack: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product others' })
+  others: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product subtotal' })
+  subtotal: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product cogs' })
+  cogs: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Sell Price' })
+  sellPrice: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Publish Price' })
+  publishPrice: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Publish Price' })
+  tiers: PostProductTierDto[];
 }
 
 export class PutProductCategoryDto extends BaseDto {
@@ -52,6 +113,66 @@ export class PutProductCategoryDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Product Variants' })
   variants: ProductVariantDto[][];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product hsCode' })
+  hsCode: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product tariffBM' })
+  tariffBM: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product rateCOGS' })
+  rateCOGS: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product insurance' })
+  insurance: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product freight' })
+  freight: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product BMDuty' })
+  BMDuty: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product ppn' })
+  ppn: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product pph22' })
+  pph22: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product repack' })
+  repack: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product others' })
+  others: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product subtotal' })
+  subtotal: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product cogs' })
+  cogs: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Sell Price' })
+  sellPrice: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Publish Price' })
+  publishPrice: Decimal;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Publish Price' })
+  tiers: PostProductTierDto[];
 }
 
 export class GetProductCategoryDto extends PagingRequest {}

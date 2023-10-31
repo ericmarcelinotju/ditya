@@ -10,6 +10,10 @@ export class PostProductTierDto extends BaseDto {
   name: string;
 
   @IsNotEmpty()
+  @ApiProperty({ description: 'Product type' })
+  type: string;
+
+  @IsNotEmpty()
   @ApiProperty({ description: 'Product code' })
   moq: number;
 
@@ -26,6 +30,10 @@ export class PutProductTierDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Product code' })
   name: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Product type' })
+  type: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Product code' })

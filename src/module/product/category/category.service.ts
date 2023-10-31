@@ -12,8 +12,8 @@ import {
 } from 'src/dto/product-category.dto';
 
 import { ProductEntity } from 'src/model/product.entity';
-import { ProductDto } from 'src/dto/product.dto';
 import { VariantEntity } from 'src/model/variant.entity';
+import { ProductTierEntity } from 'src/model/product-tier.entity';
 
 @Injectable()
 export class ProductCategoryService {
@@ -28,7 +28,7 @@ export class ProductCategoryService {
   ) {}
 
   async findOneById(id: string): Promise<ProductCategoryDto> {
-    const entity = await this.productCategoryRepository.findOneBy({ id });
+    const entity = await this.productCategoryRepository.findOneByOrFail({ id });
     return new ProductCategoryDto(entity);
   }
 
@@ -63,6 +63,34 @@ export class ProductCategoryService {
         productEntity.stock = dto.stock;
         productEntity.category = entity;
         productEntity.variants = variants;
+        if (dto.hsCode) productEntity.hsCode = dto.hsCode;
+        if (dto.tariffBM) productEntity.tariffBM = dto.tariffBM;
+        if (dto.rateCOGS) productEntity.rateCOGS = dto.rateCOGS;
+        if (dto.insurance) productEntity.insurance = dto.insurance;
+        if (dto.freight) productEntity.freight = dto.freight;
+        if (dto.BMDuty) productEntity.BMDuty = dto.BMDuty;
+        if (dto.ppn) productEntity.ppn = dto.ppn;
+        if (dto.pph22) productEntity.pph22 = dto.pph22;
+        if (dto.repack) productEntity.repack = dto.repack;
+        if (dto.others) productEntity.others = dto.others;
+        if (dto.subtotal) productEntity.subtotal = dto.subtotal;
+        if (dto.cogs) productEntity.cogs = dto.cogs;
+        if (dto.sellPrice) productEntity.sellPrice = dto.sellPrice;
+        if (dto.publishPrice) productEntity.publishPrice = dto.publishPrice;
+        if (dto.tiers) {
+          const tiers = [];
+          dto.tiers.forEach((tier) => {
+            const productTier = new ProductTierEntity();
+            productTier.discRate = tier.discRate;
+            productTier.moq = tier.moq;
+            productTier.name = tier.name;
+            productTier.price = tier.price;
+            productTier.type = tier.type;
+            tiers.push(productTier);
+          });
+          productEntity.tiers = tiers;
+          await queryRunner.manager.save(tiers);
+        }
         products.push(productEntity);
       }
 
