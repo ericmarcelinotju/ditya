@@ -1,10 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ProjectStatus } from 'src/constant/enum';
-import { DashboardDto } from 'src/dto/dashboard.dto';
+import {
+  DashboardDto,
+  ProjectBySourceDto,
+  ProjectByStatusDto,
+} from 'src/dto/dashboard.dto';
+import { ProjectDto } from 'src/dto/project.dto';
 import { UserDto } from 'src/dto/user.dto';
 import { ProjectEntity } from 'src/model/project.entity';
-import { Repository } from 'typeorm';
+import { In, Not, Repository } from 'typeorm';
 
 @Injectable()
 export class DashboardService {
@@ -14,40 +19,36 @@ export class DashboardService {
   ) {}
 
   async read(user: UserDto): Promise<DashboardDto> {
-    const activeProject = [];
-    let wonProject = 0;
-    let lostProject = 0;
-    let initiateProject = 0;
-    let qualificationProject = 0;
-    let leadProject = 0;
-    let quotationProject = 0;
+    const almostDueProject = 0;
 
-    const projects = await this.projectRepository.findBy({
-      user: { id: user.id },
+    const projects = await this.projectRepository.query(
+      'SELECT count(status),status FROM project GROUP BY status',
+    );
+
+    const projectBySources = await this.projectRepository.query(
+      'SELECT q.source, JSON_AGG(q.*) as status FROM (SELECT p.source, p.status, COUNT(p.status) FROM project p GROUP BY p.source, p.status) q GROUP BY q.source',
+    );
+    const activeProjects = await this.projectRepository.find({
+      where: {
+        status: In([
+          ProjectStatus.INITIATE,
+          ProjectStatus.QUALIFICATION,
+          ProjectStatus.LEAD,
+          ProjectStatus.QUOTATION,
+        ]),
+      },
+    });
+    const activeProjectDtos = [];
+    activeProjects.forEach((project) => {
+      activeProjectDtos.push(new ProjectDto(project));
     });
 
-    for (let i = 0; i < projects.length; i++) {
-      if (projects[i].status == ProjectStatus.WIN) wonProject++;
-      else if (projects[i].status == ProjectStatus.LOSE) lostProject++;
-      else {
-        activeProject.push(projects[i]);
-        if (projects[i].status == ProjectStatus.INITIATE) initiateProject++;
-        if (projects[i].status == ProjectStatus.QUALIFICATION)
-          qualificationProject++;
-        if (projects[i].status == ProjectStatus.LEAD) leadProject++;
-        if (projects[i].status == ProjectStatus.QUOTATION) quotationProject++;
-      }
-    }
-
     const dashboardDto = new DashboardDto();
-    dashboardDto.activeProject = activeProject.length;
-    dashboardDto.wonProject = wonProject;
-    dashboardDto.lostProject = lostProject;
-    dashboardDto.initiateProject = initiateProject;
-    dashboardDto.qualificationProject = qualificationProject;
-    dashboardDto.leadProject = leadProject;
-    dashboardDto.quotationProject = quotationProject;
-    dashboardDto.projects = activeProject;
+    dashboardDto.activeProject = activeProjects.length;
+    dashboardDto.projectByStatus = projects;
+    dashboardDto.almostDueProject = almostDueProject;
+    dashboardDto.projectBySource = projectBySources;
+    dashboardDto.projects = activeProjectDtos;
 
     return dashboardDto;
   }
