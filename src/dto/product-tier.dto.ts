@@ -67,6 +67,11 @@ export class ProductTierDto extends BaseDto {
     this.discRate = entity.discRate;
     this.priceDisplay = formatCurrency(entity.price);
     this.price = entity.price.toNumber();
+
+    if (entity.product) {
+      this.productId = entity.product.id;
+      this.productName = entity.product.name;
+    }
   }
 
   @Expose() id: string;
@@ -77,4 +82,6 @@ export class ProductTierDto extends BaseDto {
   @Expose() discRate: number;
   @Expose() priceDisplay: string;
   @Expose() price: number;
+  @Expose() productId: string;
+  @Expose() productName: string;
 }

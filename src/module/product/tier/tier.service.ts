@@ -13,7 +13,10 @@ export class ProductTierService {
   ) {}
 
   async findOneById(id: string): Promise<ProductTierDto> {
-    const entity = await this.productTierRepository.findOneByOrFail({ id });
+    const entity = await this.productTierRepository.findOneOrFail({
+      relations: ['product'],
+      where: { id },
+    });
     return new ProductTierDto(entity);
   }
 
@@ -26,6 +29,7 @@ export class ProductTierService {
     }
 
     const list = await this.productTierRepository.find({
+      relations: ['product'],
       where: where,
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },

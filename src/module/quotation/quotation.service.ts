@@ -22,7 +22,13 @@ export class QuotationService {
   async findOneById(id: string): Promise<QuotationDto> {
     const entity = await this.quotationRepository.findOneOrFail({
       where: { id },
-      relations: ['project', 'quotationProducts', 'quotationProducts.product'],
+      relations: [
+        'project',
+        'approvedBy',
+        'quotationProducts',
+        'quotationProducts.product',
+        'quotationProducts.tier',
+      ],
       order: {
         quotationProducts: { createdAt: 'ASC' },
       },
@@ -56,7 +62,13 @@ export class QuotationService {
     const list = await this.quotationRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,
-      relations: ['project', 'quotationProducts', 'quotationProducts.product'],
+      relations: [
+        'project',
+        'approvedBy',
+        'quotationProducts',
+        'quotationProducts.product',
+        'quotationProducts.tier',
+      ],
       order: {
         [orderField]: orderSort,
         quotationProducts: { createdAt: 'ASC' },
@@ -91,9 +103,10 @@ export class QuotationService {
   }
 
   async approveManager(id: string, user: UserDto): Promise<void> {
+    console.log(id, user.id);
     await this.quotationRepository.update(id, {
       approveManager: true,
-      approvedBy: user,
+      approvedBy: { id: user.id },
     });
     return;
   }
