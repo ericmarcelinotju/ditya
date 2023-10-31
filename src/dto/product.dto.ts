@@ -266,7 +266,7 @@ export class ProductDto extends BaseDto {
     }
     const tiers = [];
     if (entity.tiers) {
-      for (let i = 0; i < entity.variants.length; i++) {
+      for (let i = 0; i < entity.tiers.length; i++) {
         tiers.push(new ProductTierDto(entity.tiers[i]));
       }
     }
