@@ -3,6 +3,13 @@ import { Exclude, Expose } from 'class-transformer';
 import { ProjectEntity } from 'src/model/project.entity';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import { ProjectDto } from './project.dto';
+import { IsOptional } from 'class-validator';
+
+export class GetDashboardDto extends PagingRequest {
+  @IsOptional()
+  @ApiProperty({ description: 'User role' })
+  userId?: string;
+}
 
 @Exclude()
 export class DashboardDto extends BaseDto {

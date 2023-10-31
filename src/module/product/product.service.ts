@@ -75,7 +75,6 @@ export class ProductService {
     if (dto.categoryCode) {
       where.category = { code: dto.categoryCode };
     }
-    console.log(offset);
     const [list, totalItem] = await this.productRepository.findAndCount({
       where: where,
       order: {

@@ -21,7 +21,7 @@ export class UserService {
   async findOneById(id: string): Promise<UserDto> {
     const entity = await this.userRepository.findOneOrFail({
       where: { id },
-      relations: ['role', 'role.permissions'],
+      relations: ['role', 'role.permissions', 'division'],
     });
     return new UserDto(entity);
   }
@@ -29,7 +29,7 @@ export class UserService {
   async findOneByUsername(username: string): Promise<UserDto> {
     const entity = await this.userRepository.findOneOrFail({
       where: { username },
-      relations: ['role', 'role.permissions'],
+      relations: ['role', 'role.permissions', 'division'],
     });
     return new UserDto(entity);
   }
