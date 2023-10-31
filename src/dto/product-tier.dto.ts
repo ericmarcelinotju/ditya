@@ -3,6 +3,7 @@ import { Exclude, Expose } from 'class-transformer';
 import { IsNotEmpty } from 'class-validator';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import { BaseDto } from 'src/utils/dto';
+import { formatCurrency } from 'src/utils/string';
 
 export class PostProductTierDto extends BaseDto {
   @IsNotEmpty()
@@ -58,7 +59,7 @@ export class ProductTierDto extends BaseDto {
     this.type = entity.type;
     this.moq = entity.moq;
     this.discRate = entity.discRate;
-    this.price = entity.price;
+    this.price = formatCurrency(entity.price);
   }
 
   @Expose() id: string;
@@ -66,5 +67,5 @@ export class ProductTierDto extends BaseDto {
   @Expose() type: string;
   @Expose() moq: number;
   @Expose() discRate: number;
-  @Expose() price: number;
+  @Expose() price: string;
 }
