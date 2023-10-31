@@ -44,8 +44,6 @@ export class QuotationService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
-    console.log(where);
-
     if (dto.project_id) {
       where.project = { id: dto.project_id };
     }

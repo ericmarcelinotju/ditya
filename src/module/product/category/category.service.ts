@@ -13,7 +13,6 @@ import {
 
 import { ProductEntity } from 'src/model/product.entity';
 import { VariantEntity } from 'src/model/variant.entity';
-import { ProductTierDto } from 'src/dto/product-tier.dto';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 
 @Injectable()
@@ -29,7 +28,7 @@ export class ProductCategoryService {
   ) {}
 
   async findOneById(id: string): Promise<ProductCategoryDto> {
-    const entity = await this.productCategoryRepository.findOneBy({ id });
+    const entity = await this.productCategoryRepository.findOneByOrFail({ id });
     return new ProductCategoryDto(entity);
   }
 
