@@ -8,6 +8,11 @@ import { PermissionSeederModule } from './permission/seed';
 import { DivisionSeederModule } from './division/seed';
 import { ClientSeederModule } from './client/seed';
 import { ProjectSeederModule } from './project/seed';
+import { QuotationSeederModule } from './quotation/seed';
+import { PurchaseSeederModule } from './purchase/seed';
+import { ContractModule } from 'src/module/contract/contract.module';
+import { VariantSeederModule } from './variant/seed';
+import { VariantcategorySeederModule } from './variant/category/seed';
 
 /**
  * Import and provide seeder classes.
@@ -36,8 +41,13 @@ import { ProjectSeederModule } from './project/seed';
     DivisionSeederModule,
     PermissionSeederModule,
     RoleSeederModule,
+    VariantSeederModule,
+    VariantcategorySeederModule,
     UserSeederModule,
     ProjectSeederModule,
+    QuotationSeederModule,
+    PurchaseSeederModule,
+    ContractModule,
   ],
   providers: [Seeder],
 })

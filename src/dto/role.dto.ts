@@ -24,7 +24,7 @@ export class PostRoleDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Role permissions' })
-  permissionIds: string[];
+  permissions: PermissionDto[];
 }
 
 export class PutRoleDto extends BaseDto {
@@ -46,7 +46,7 @@ export class PutRoleDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Role permissions' })
-  permissionIds: string[];
+  permissions: PermissionDto[];
 }
 
 export class GetRoleDto extends PagingRequest {}

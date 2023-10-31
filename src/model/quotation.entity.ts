@@ -11,13 +11,13 @@ export class QuotationEntity extends BaseEntity {
   @Column({ unique: true })
   code: string;
 
-  @Column()
+  @Column({ name: 'date_from' })
   dateFrom: Date;
 
-  @Column()
+  @Column({ name: 'date_to' })
   dateTo: Date;
 
-  @Column('decimal', currencyOptions)
+  @Column('decimal', { ...currencyOptions, name: 'total_price' })
   totalPrice: Decimal;
 
   @ManyToOne(() => ProjectEntity)
