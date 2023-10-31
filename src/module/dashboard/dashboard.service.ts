@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ProjectStatus } from 'src/constant/enum';
-import { AuthDto } from 'src/dto/auth.dto';
 import { DashboardDto } from 'src/dto/dashboard.dto';
+import { UserDto } from 'src/dto/user.dto';
 import { ProjectEntity } from 'src/model/project.entity';
 import { Repository } from 'typeorm';
 
@@ -13,7 +13,7 @@ export class DashboardService {
     private projectRepository: Repository<ProjectEntity>,
   ) {}
 
-  async read(user: AuthDto): Promise<DashboardDto> {
+  async read(user: UserDto): Promise<DashboardDto> {
     const activeProject = [];
     let wonProject = 0;
     let lostProject = 0;

@@ -20,8 +20,8 @@ import {
   ProjectDto,
   PutProjectDto,
 } from 'src/dto/project.dto';
-import { AuthDto } from 'src/dto/auth.dto';
 import { ProjectStatus } from 'src/constant/enum';
+import { UserDto } from 'src/dto/user.dto';
 
 @Injectable()
 export class ProjectService {
@@ -142,7 +142,7 @@ export class ProjectService {
   async update(
     id: string,
     dto: PutProjectDto,
-    user: AuthDto,
+    user: UserDto,
   ): Promise<ProjectDto> {
     const entity = dto2entity(dto);
 

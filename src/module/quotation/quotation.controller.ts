@@ -14,6 +14,8 @@ import {
   Param,
   Query,
   Req,
+  ForbiddenException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -151,8 +153,11 @@ export class QuotationController {
     @Req() req: Request,
     @Param('id') id: string,
   ): Promise<BaseResponse<null>> {
-    // TODO : Validate must be manager
+    // TODO : Validate must be manager use pipe
     const user = getUser(req);
+    if (!user.role.isManager) {
+      throw new ForbiddenException('user must be manager');
+    }
     await this.quotationService.approveManager(id, user);
 
     return new BaseResponse<null>(200, text.RESPONSE_SUCCESS, null);
@@ -169,8 +174,14 @@ export class QuotationController {
     @Param('id') id: string,
     @UploadedFile() attachment?: Express.Multer.File,
   ): Promise<BaseResponse<null>> {
-    // TODO : Validate must be approved by manager first
     try {
+      const quotation = await this.quotationService.findOneById(id);
+
+      if (!quotation.approveManager) {
+        throw new UnprocessableEntityException(
+          'must approved by manager first',
+        );
+      }
       if (attachment) {
         await this.quotationService.approveClient(id, attachment.path);
       }

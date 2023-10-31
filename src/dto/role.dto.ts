@@ -18,6 +18,10 @@ export class PostRoleDto extends BaseDto {
   @ApiProperty({ description: 'Role description' })
   description: string;
 
+  @IsOptional()
+  @ApiProperty({ description: 'Role is manager' })
+  isManager: boolean;
+
   @IsNotEmpty()
   @ApiProperty({ description: 'Role permissions' })
   permissionIds: string[];
@@ -37,6 +41,10 @@ export class PutRoleDto extends BaseDto {
   description?: string;
 
   @IsOptional()
+  @ApiProperty({ description: 'Role is manager' })
+  isManager?: boolean;
+
+  @IsOptional()
   @ApiProperty({ description: 'Role permissions' })
   permissionIds: string[];
 }
@@ -49,6 +57,7 @@ export class RoleDto extends BaseDto {
   @Expose() code: string;
   @Expose() name: string;
   @Expose() description?: string;
+  @Expose() isManager: boolean;
   @Expose() permissions: PermissionDto[];
   @Expose() createdAt: Date;
   @Expose() updatedAt: Date;
