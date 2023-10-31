@@ -17,7 +17,7 @@ export class ProductTierEntity extends BaseEntity {
   @Column()
   moq: number;
 
-  @Column({ name: 'disc_rate' })
+  @Column({ name: 'disc_rate', default: 0 })
   discRate: number;
 
   @Column('decimal', currencyOptions)

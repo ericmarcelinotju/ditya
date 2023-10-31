@@ -70,7 +70,8 @@ export class PurchaseService {
       // since we have errors lets rollback the changes we made
       console.log(err);
       await queryRunner.rollbackTransaction();
-      return err;
+      await queryRunner.release();
+      throw err;
     } finally {
       // you need to release a queryRunner which was manually instantiated
       await queryRunner.release();
