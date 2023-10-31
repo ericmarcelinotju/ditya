@@ -10,10 +10,13 @@ export class DashboardDto extends BaseDto {
   @Expose() dueProject: number;
   @Expose() wonProject: number;
   @Expose() lostProject: number;
-  @Expose() initiateProject: number;
-  @Expose() qualificationProject: number;
-  @Expose() leadProject: number;
-  @Expose() quotationProject: number;
+  @Expose() projectByStatus: ProjectByStatusDtoDto[];
   @Expose() almostDueProject: number;
   @Expose() projects: ProjectDto[];
+}
+
+@Exclude()
+export class ProjectByStatusDtoDto extends BaseDto {
+  @Expose() count: number;
+  @Expose() status: string;
 }
