@@ -49,8 +49,12 @@ export class UserService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
+    if (dto.divisionId) {
+      where.division = { id: dto.divisionId };
+    }
+
     const list = await this.userRepository.find({
-      relations: ['role'],
+      relations: ['role', 'division'],
       where: where,
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
