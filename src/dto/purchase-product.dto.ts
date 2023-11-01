@@ -11,7 +11,7 @@ import Decimal from 'decimal.js';
 export class PostPurchaseProductDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Purchase Price' })
-  price: Decimal;
+  price: number;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Purchase Quantity' })
@@ -19,13 +19,13 @@ export class PostPurchaseProductDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Purchase Product' })
-  product_id: string;
+  productId: string;
 }
 
 export class PutPurchaseProductDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Purchase Price' })
-  price: Decimal;
+  price: number;
 
   @IsOptional()
   @ApiProperty({ description: 'Purchase Quantity' })
@@ -33,21 +33,7 @@ export class PutPurchaseProductDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Purchase Product' })
-  product_id: string;
-}
-
-export class GetPurchaseProductDto extends PagingRequest {
-  @ApiProperty({ description: 'Purchase user' })
-  user_id?: string;
-
-  @ApiProperty({ description: 'Purchase client' })
-  client_id?: string;
-
-  @ApiProperty({ description: 'Purchase expired' })
-  isExpired?: boolean;
-
-  @ApiProperty({ description: 'Purchase expired' })
-  isClosed?: boolean;
+  productId: string;
 }
 
 @Exclude()
@@ -55,11 +41,12 @@ export class PurchaseProductDto extends BaseDto {
   constructor(entity: PurchaseProductEntity) {
     super();
     this.id = entity.id;
-    this.price = entity.price;
+    this.price = entity.price.toNumber();
     this.quantity = entity.quantity;
 
     if (entity.product) {
-      this.product_id = entity.product.id;
+      this.productId = entity.product.id;
+      this.product = new ProductDto(entity.product);
     }
 
     this.createdAt = dateUtils.toString(entity.createdAt);
@@ -67,9 +54,9 @@ export class PurchaseProductDto extends BaseDto {
   }
 
   @Expose() id: string;
-  @Expose() price: Decimal;
+  @Expose() price: number;
   @Expose() quantity: number;
-  @Expose() product_id: string;
+  @Expose() productId: string;
   @Expose() product: ProductDto;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
@@ -79,11 +66,11 @@ export const dto2entity = (
   dto: PostPurchaseProductDto | PutPurchaseProductDto,
 ): PurchaseProductEntity => {
   const entity = new PurchaseProductEntity();
-  entity.price = dto.price;
+  entity.price = new Decimal(dto.price);
   entity.quantity = dto.quantity;
 
   entity.product = new ProductEntity();
-  entity.product.id = dto.product_id;
+  entity.product.id = dto.productId;
 
   return entity;
 };

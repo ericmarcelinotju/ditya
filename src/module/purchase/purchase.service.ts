@@ -12,6 +12,7 @@ import {
 } from 'src/dto/purchase.dto';
 import { PurchaseProductEntity } from 'src/model/purchase-product.entity';
 import { ProductEntity } from 'src/model/product.entity';
+import Decimal from 'decimal.js';
 
 @Injectable()
 export class PurchaseService {
@@ -26,7 +27,7 @@ export class PurchaseService {
   async findOneById(id: string): Promise<PurchaseDto> {
     const entity = await this.purchaseRepository.findOneOrFail({
       where: { id },
-      relations: ['purchaseProducts'],
+      relations: ['purchaseProducts', 'purchaseProducts.product'],
     });
     return new PurchaseDto(entity);
   }
@@ -48,9 +49,11 @@ export class PurchaseService {
       for (let i = 0; i < dto.purchaseProducts.length; i++) {
         const purchaseProductEntity = new PurchaseProductEntity();
         const productEntity = await this.productRepository.findOneOrFail({
-          where: { id: dto.purchaseProducts[i].product_id },
+          where: { id: dto.purchaseProducts[i].productId },
         });
-        purchaseProductEntity.price = dto.purchaseProducts[i].price;
+        purchaseProductEntity.price = new Decimal(
+          dto.purchaseProducts[i].price,
+        );
         purchaseProductEntity.quantity = dto.purchaseProducts[i].quantity;
         purchaseProductEntity.product = productEntity;
         purchaseProductEntity.purchase = entity;

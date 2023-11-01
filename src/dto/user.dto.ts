@@ -15,6 +15,7 @@ import * as dateUtils from 'src/utils/date';
 import { IsSameAs } from 'src/decorator/match.decorator';
 import { config } from 'src/config';
 import { DivisionDto } from './division.dto';
+import { DivisionEntity } from 'src/model/division.entity';
 
 export class PostUserDto extends BaseDto {
   @IsNotEmpty()
@@ -55,6 +56,10 @@ export class PostUserDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'User role' })
   roleId: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'User division' })
+  divisionId?: string;
 }
 
 export class PutUserDto extends BaseDto {
@@ -96,11 +101,15 @@ export class PutUserDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'User role' })
   roleId?: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'User division' })
+  divisionId?: string;
 }
 
 export class GetUserDto extends PagingRequest {
   @IsOptional()
-  @ApiProperty({ description: 'User role' })
+  @ApiProperty({ description: 'User division' })
   divisionId?: string;
 }
 
@@ -117,13 +126,17 @@ export class UserDto extends BaseDto {
       this.avatar = `${config.baseUrl}/${entity.avatar}`;
       this.avatarPath = entity.avatar;
     }
+    if (entity.role) {
+      this.roleId = entity.role.id;
+      this.role = entity.role;
+    }
     if (entity.division) {
+      this.divisionId = entity.division.id;
       this.division = new DivisionDto(entity.division);
     }
     this.password = entity.password;
     this.firstName = entity.firstName;
     this.lastName = entity.lastName;
-    this.role = entity.role;
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
@@ -137,7 +150,9 @@ export class UserDto extends BaseDto {
   @Exclude() password: string;
   @Expose() firstName: string;
   @Expose() lastName: string;
+  @Expose() roleId: string;
   @Expose() role: RoleDto;
+  @Expose() divisionId: string;
   @Expose() division: DivisionDto;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
@@ -162,6 +177,11 @@ export const dto2entity = async (
   if (dto.roleId) {
     entity.role = new RoleEntity();
     entity.role.id = dto.roleId;
+  }
+
+  if (dto.divisionId) {
+    entity.division = new DivisionEntity();
+    entity.division.id = dto.divisionId;
   }
 
   return entity;

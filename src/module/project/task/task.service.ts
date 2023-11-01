@@ -43,6 +43,10 @@ export class ProjectTaskService {
       where.project = { user: { id: dto.userId } };
     }
 
+    if (dto.divisionId) {
+      where.project = { user: { division: { id: dto.divisionId } } };
+    }
+
     const list = await this.projectTaskRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,
