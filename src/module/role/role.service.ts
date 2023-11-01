@@ -33,9 +33,9 @@ export class RoleService {
 
   async create(dto: PostRoleDto): Promise<RoleDto> {
     const permissions: PermissionEntity[] = [];
-    for (const permissionId of dto.permissionIds) {
+    for (const perm of dto.permissions) {
       const permission = new PermissionEntity();
-      permission.id = permissionId;
+      permission.id = perm.id;
       permissions.push(permission);
     }
 
@@ -51,6 +51,7 @@ export class RoleService {
       getConditionsFromPagingRequest(dto);
 
     const list = await this.roleRepository.find({
+      relations: ['permissions'],
       where: where,
       withDeleted: dto.isShowDeleted,
       order: { [orderField]: orderSort },
@@ -78,9 +79,9 @@ export class RoleService {
     });
 
     const permissions: PermissionEntity[] = [];
-    for (const permissionId of dto.permissionIds) {
+    for (const perm of dto.permissions) {
       const permission = new PermissionEntity();
-      permission.id = permissionId;
+      permission.id = perm.id;
       permissions.push(permission);
     }
 

@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { ProjectStatus } from 'src/constant/enum';
 import {
   DashboardDto,
+  GetDashboardDto,
   ProjectBySourceDto,
   ProjectByStatusDto,
 } from 'src/dto/dashboard.dto';
@@ -18,15 +19,47 @@ export class DashboardService {
     private projectRepository: Repository<ProjectEntity>,
   ) {}
 
-  async read(user: UserDto): Promise<DashboardDto> {
+  async read(user: UserDto, dto: GetDashboardDto): Promise<DashboardDto> {
     const almostDueProject = 0;
 
+    let queryProjects = 'SELECT count(status),status FROM project p';
+
+    let queryProjectBySource =
+      'SELECT q.source, JSON_AGG(q.*) as status FROM (SELECT p.source, p.status, COUNT(p.status) FROM project p ';
+    if (user.role.isManager) {
+      if (dto.userId) {
+        queryProjects = queryProjects.concat(` WHERE userId = '${dto.userId}'`);
+        queryProjectBySource = queryProjectBySource.concat(
+          ` WHERE userId = '${dto.userId}'`,
+        );
+      } else {
+        queryProjects = queryProjects.concat(
+          ` join "user" u on u.id = p."userId" WHERE u."divisionId" = '${user.division.id}'`,
+        );
+        queryProjectBySource = queryProjectBySource.concat(
+          ` join "user" u on u.id = p."userId" WHERE u."divisionId" = '${user.division.id}'`,
+        );
+      }
+    }
+
     const projects = await this.projectRepository.query(
-      'SELECT count(status),status FROM project GROUP BY status',
+      queryProjects.concat(' GROUP BY status'),
     );
 
+    if (user.role.isManager) {
+      if (dto.userId) {
+        queryProjects = queryProjects.concat(` WHERE userId = '${dto.userId}'`);
+      } else {
+        queryProjects = queryProjects.concat(
+          ` join "user" u on u.id = p."userId" WHERE u."divisionId" = '${user.division.id}'`,
+        );
+      }
+    }
+
     const projectBySources = await this.projectRepository.query(
-      'SELECT q.source, JSON_AGG(q.*) as status FROM (SELECT p.source, p.status, COUNT(p.status) FROM project p GROUP BY p.source, p.status) q GROUP BY q.source',
+      queryProjectBySource.concat(
+        'GROUP BY p.source, p.status) q GROUP BY q.source',
+      ),
     );
     const activeProjects = await this.projectRepository.find({
       where: {

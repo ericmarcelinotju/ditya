@@ -8,6 +8,8 @@ import { VariantEntity } from 'src/model/variant.entity';
 import { ProductCategoryController } from './category/category.controller';
 import { ProductCategoryService } from './category/category.service';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
+import { ProductTierController } from './tier/tier.controller';
+import { ProductTierService } from './tier/tier.service';
 
 @Module({
   imports: [
@@ -18,8 +20,12 @@ import { ProductTierEntity } from 'src/model/product-tier.entity';
       ProductTierEntity,
     ]),
   ],
-  controllers: [ProductController, ProductCategoryController],
-  providers: [ProductService, ProductCategoryService],
-  exports: [ProductService, ProductCategoryService],
+  controllers: [
+    ProductController,
+    ProductCategoryController,
+    ProductTierController,
+  ],
+  providers: [ProductService, ProductCategoryService, ProductTierService],
+  exports: [ProductService, ProductCategoryService, ProductTierService],
 })
 export class ProductModule {}

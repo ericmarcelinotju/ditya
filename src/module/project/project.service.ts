@@ -37,6 +37,7 @@ export class ProjectService {
       where: { id },
       relations: [
         'client',
+        'client.contracts',
         'user',
         'costs',
         'updates',
@@ -112,7 +113,7 @@ export class ProjectService {
     const list = await this.projectRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,
-      relations: ['client', 'user', 'tasks', 'quotations'],
+      relations: ['client', 'client.contracts', 'user', 'tasks', 'quotations'],
       order: {
         [orderField]: orderSort,
         tasks: { createdAt: 'ASC' },

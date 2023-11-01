@@ -72,31 +72,25 @@ export class ProductService {
     const { where, orderField, orderSort, offset, limit, page } =
       getConditionsFromPagingRequest(dto);
 
-    const queryBuilder = this.productRepository
-      .createQueryBuilder('product')
-      .leftJoinAndSelect('product.category', 'category')
-      .leftJoinAndSelect('product.variants', 'variant')
-      .leftJoinAndSelect('product.tiers', 'tiers')
-      .where(where)
-      .orderBy(`product.${orderField}`, orderSort)
-      .offset(offset)
-      .limit(limit);
-
-    if (dto.isShowDeleted) {
-      queryBuilder.withDeleted();
-    }
     if (dto.categoryCode) {
-      queryBuilder.andWhere(`category.code = '${dto.categoryCode}'`);
+      where.category = { code: dto.categoryCode };
     }
-
-    const [list, totalItem] = await queryBuilder.getManyAndCount();
+    const [list, totalItem] = await this.productRepository.findAndCount({
+      where: where,
+      order: {
+        [orderField]: orderSort,
+      },
+      withDeleted: true,
+      relations: ['category', 'variants', 'tiers'],
+      skip: offset,
+      take: limit,
+    });
 
     const entities: ProductDto[] = [];
     for (let i = 0; i < list.length; i++) {
       const entity = list[i];
       entities.push(new ProductDto(entity));
     }
-
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: entities,
@@ -137,7 +131,6 @@ export class ProductService {
       tiers.push(productTier);
     });
     const tier = await this.productTierRepository.save(tiers);
-    console.log(tier);
     entity.tiers = tiers;
     entity.code = code;
     entity.id = id;
