@@ -104,6 +104,9 @@ export class GetProjectDto extends PagingRequest {
 
   @ApiProperty({ description: 'Project expired' })
   isClosed?: boolean;
+
+  @ApiProperty({ description: 'Project expired' })
+  expiredInDays?: number;
 }
 
 @Exclude()

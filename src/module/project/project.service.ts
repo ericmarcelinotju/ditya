@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
+  Between,
   Equal,
   In,
   LessThanOrEqual,
@@ -22,6 +23,7 @@ import {
 } from 'src/dto/project.dto';
 import { ProjectStatus } from 'src/constant/enum';
 import { UserDto } from 'src/dto/user.dto';
+import { toString } from 'src/utils/date';
 
 @Injectable()
 export class ProjectService {
@@ -102,6 +104,18 @@ export class ProjectService {
         where.expiredAt = MoreThanOrEqual(dateString);
       }
     }
+
+    if (dto.expiredInDays != null) {
+      const now = new Date();
+      const daysLater = new Date();
+      daysLater.setDate(daysLater.getDate() + 3);
+
+      const dateString = toString(now, 'YYYY-MM-DDThh:mm:ss');
+      const dateLaterString = toString(daysLater, 'YYYY-MM-DDThh:mm:ss');
+
+      where.expiredAt = Between(dateString, dateLaterString);
+    }
+
     if (dto.isClosed != null) {
       if (dto.isClosed) {
         where.status = In([ProjectStatus.WIN, ProjectStatus.LOSE]);
