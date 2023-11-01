@@ -13,6 +13,7 @@ import { QuotationModule } from './quotation/quotation.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { ContractModule } from './contract/contract.module';
 import { PurchaseModule } from './purchase/purchase.module';
+import { NotificationModule } from './notification/notification.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { PurchaseModule } from './purchase/purchase.module';
     DashboardModule,
     ContractModule,
     PurchaseModule,
+    NotificationModule,
   ],
 })
 export class IndexModule {}
