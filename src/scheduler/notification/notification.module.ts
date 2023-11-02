@@ -6,12 +6,7 @@ import { NotificationModule } from 'src/module/notification/notification.module'
 import { UserModule } from 'src/module/user/user.module';
 
 @Module({
-  imports: [
-    ProjectModule,
-    NotificationModule,
-    UserModule,
-    ScheduleModule.forRoot(),
-  ],
+  imports: [ProjectModule, NotificationModule, ScheduleModule.forRoot()],
   providers: [NotificationJob],
 })
 export class NotificationSchedulerModule {}

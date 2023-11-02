@@ -88,6 +88,9 @@ export class GetProjectTaskDto extends PagingRequest {
   @ApiProperty({ description: 'Project task user' })
   userId?: string;
 
+  @ApiProperty({ description: 'Project task expire' })
+  happendInDays?: number;
+
   @ApiProperty({ description: 'Project task by division' })
   divisionId?: string;
 }

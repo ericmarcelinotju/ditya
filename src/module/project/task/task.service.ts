@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
   GetProjectTaskDto,
@@ -9,8 +9,9 @@ import {
   dto2entity,
 } from 'src/dto/project-task.dto';
 import { ProjectTaskEntity } from 'src/model/project-task.entity';
+import { toString } from 'src/utils/date';
 import { PagingResponse, getConditionsFromPagingRequest } from 'src/utils/dto';
-import { Repository } from 'typeorm';
+import { Between, Repository } from 'typeorm';
 
 @Injectable()
 export class ProjectTaskService {
@@ -43,6 +44,17 @@ export class ProjectTaskService {
       where.project = { user: { id: dto.userId } };
     }
 
+    if (dto.happendInDays != null) {
+      const now = new Date();
+      const daysLater = new Date();
+      daysLater.setDate(daysLater.getDate() + dto.happendInDays);
+
+      const dateString = toString(now, 'YYYY-MM-DDThh:mm:ss');
+      const dateLaterString = toString(daysLater, 'YYYY-MM-DDThh:mm:ss');
+
+      where.date = Between(dateString, dateLaterString);
+    }
+
     if (dto.divisionId) {
       where.project = { user: { division: { id: dto.divisionId } } };
     }
@@ -53,6 +65,7 @@ export class ProjectTaskService {
       order: { [orderField]: orderSort },
       skip: offset,
       take: limit,
+      relations: ['project'],
     });
 
     const entities: ProjectTaskDto[] = [];
