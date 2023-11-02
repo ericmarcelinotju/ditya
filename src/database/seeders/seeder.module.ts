@@ -10,9 +10,9 @@ import { ClientSeederModule } from './client/seed';
 import { ProjectSeederModule } from './project/seed';
 import { QuotationSeederModule } from './quotation/seed';
 import { PurchaseSeederModule } from './purchase/seed';
-import { ContractModule } from 'src/module/contract/contract.module';
 import { VariantSeederModule } from './variant/seed';
 import { VariantcategorySeederModule } from './variant/category/seed';
+import { ContractSeederModule } from './contract/seed';
 
 /**
  * Import and provide seeder classes.
@@ -47,7 +47,7 @@ import { VariantcategorySeederModule } from './variant/category/seed';
     ProjectSeederModule,
     QuotationSeederModule,
     PurchaseSeederModule,
-    ContractModule,
+    ContractSeederModule,
   ],
   providers: [Seeder],
 })

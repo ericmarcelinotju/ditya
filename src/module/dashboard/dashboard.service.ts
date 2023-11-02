@@ -26,11 +26,13 @@ export class DashboardService {
 
     let queryProjectBySource =
       'SELECT q.source, JSON_AGG(q.*) as status FROM (SELECT p.source, p.status, COUNT(p.status) FROM project p ';
-    if (user.role.isManager) {
+    if (user.role.isManager && user.division) {
       if (dto.userId) {
-        queryProjects = queryProjects.concat(` WHERE userId = '${dto.userId}'`);
+        queryProjects = queryProjects.concat(
+          ` WHERE p."userId" = '${dto.userId}'`,
+        );
         queryProjectBySource = queryProjectBySource.concat(
-          ` WHERE userId = '${dto.userId}'`,
+          ` WHERE p."userId" = '${dto.userId}'`,
         );
       } else {
         queryProjects = queryProjects.concat(
@@ -48,7 +50,9 @@ export class DashboardService {
 
     if (user.role.isManager) {
       if (dto.userId) {
-        queryProjects = queryProjects.concat(` WHERE userId = '${dto.userId}'`);
+        queryProjects = queryProjects.concat(
+          ` WHERE p."userId" = '${dto.userId}'`,
+        );
       } else {
         queryProjects = queryProjects.concat(
           ` join "user" u on u.id = p."userId" WHERE u."divisionId" = '${user.division.id}'`,

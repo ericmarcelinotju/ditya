@@ -30,7 +30,7 @@ export class UserEntity extends BaseEntity {
   @JoinColumn()
   role: RoleEntity;
 
-  @ManyToOne(() => DivisionEntity)
+  @ManyToOne(() => DivisionEntity, { nullable: true })
   @JoinColumn()
-  division: DivisionEntity;
+  division?: DivisionEntity;
 }

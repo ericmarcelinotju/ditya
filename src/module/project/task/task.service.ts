@@ -55,6 +55,10 @@ export class ProjectTaskService {
       where.date = Between(dateString, dateLaterString);
     }
 
+    if (dto.divisionId) {
+      where.project = { user: { division: { id: dto.divisionId } } };
+    }
+
     const list = await this.projectTaskRepository.find({
       where: where,
       withDeleted: dto.isShowDeleted,

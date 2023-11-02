@@ -11,6 +11,7 @@ import {
 } from './purchase-product.dto';
 import { PurchaseProductEntity } from 'src/model/purchase-product.entity';
 import { ProductEntity } from 'src/model/product.entity';
+import Decimal from 'decimal.js';
 
 export class PostPurchaseDto extends BaseDto {
   @IsNotEmpty()
@@ -27,7 +28,7 @@ export class PostPurchaseDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project date' })
-  date: number;
+  date: Date;
 
   @IsOptional()
   @ApiProperty({ description: 'Purchase note' })
@@ -49,7 +50,7 @@ export class PutPurchaseDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Project date' })
-  date: number;
+  date: Date;
 
   @IsOptional()
   @ApiProperty({ description: 'Purchase note' })
@@ -111,15 +112,15 @@ export const dto2entity = (
   if (dto.purchaseProducts) {
     for (let i = 0; i < dto.purchaseProducts.length; i++) {
       const purchaseProduct = new PurchaseProductEntity();
-      purchaseProduct.price = dto.purchaseProducts[i].price;
+      purchaseProduct.price = new Decimal(dto.purchaseProducts[i].price);
       purchaseProduct.product = new ProductEntity();
-      purchaseProduct.product.id = dto.purchaseProducts[i].product_id;
+      purchaseProduct.product.id = dto.purchaseProducts[i].productId;
       purchaseProduct.quantity = dto.purchaseProducts[i].quantity;
       purchaseProducts.push(purchaseProduct);
     }
   }
   entity.purchaseProducts = purchaseProducts;
-  entity.date = new Date(dto.date * 1000);
+  entity.date = dto.date;
 
   return entity;
 };
