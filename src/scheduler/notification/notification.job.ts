@@ -20,7 +20,7 @@ export class NotificationJob {
     private readonly taskService: ProjectTaskService,
   ) {}
 
-  @Cron(CronExpression.EVERY_MINUTE)
+  @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
   async updateProjectCron() {
     const result = await this.projectService.read({
       expiredInDays: 3,
