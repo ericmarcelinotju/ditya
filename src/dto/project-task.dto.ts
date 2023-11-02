@@ -87,6 +87,9 @@ export class PutProjectTaskDto extends BaseDto {
 export class GetProjectTaskDto extends PagingRequest {
   @ApiProperty({ description: 'Project task user' })
   userId?: string;
+
+  @ApiProperty({ description: 'Project task expire' })
+  happendInDays?: number;
 }
 
 @Exclude()
