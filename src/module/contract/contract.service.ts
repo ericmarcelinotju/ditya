@@ -30,8 +30,9 @@ export class ContractService {
     await this.contractRepository.softDelete(id);
   }
 
-  async create(dto: PostContractDto): Promise<ContractDto> {
+  async create(dto: PostContractDto, file: string): Promise<ContractDto> {
     const entity = await dto2entity(dto);
+    entity.attachment = file;
     const result = await this.contractRepository.save(entity);
     return new ContractDto(result);
   }
@@ -67,8 +68,13 @@ export class ContractService {
     return out;
   }
 
-  async update(id: string, dto: PutContractDto): Promise<ContractDto> {
+  async update(
+    id: string,
+    dto: PutContractDto,
+    attachment: string,
+  ): Promise<ContractDto> {
     const entity = await dto2entity(dto);
+    entity.attachment = attachment;
     await this.contractRepository.update(id, entity);
     return await this.findOneById(id);
   }
