@@ -34,6 +34,7 @@ import { BaseResponse } from 'src/utils/response';
 import { ProjectTaskService } from './task.service';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { unlinkSync } from 'fs';
+import { defaultStorage } from 'src/config/uploadStorage';
 
 @ApiTags('project-task')
 @Controller('api/project-task')
@@ -64,10 +65,13 @@ export class ProjectTaskController {
   @UsePipes(ValidationPipe)
   @Post()
   @UseInterceptors(
-    FileFieldsInterceptor([
-      { name: 'picture', maxCount: 1 },
-      { name: 'attachment', maxCount: 1 },
-    ]),
+    FileFieldsInterceptor(
+      [
+        { name: 'picture', maxCount: 1 },
+        { name: 'attachment', maxCount: 1 },
+      ],
+      { storage: defaultStorage('project/task') },
+    ),
   )
   async post(
     @Body() body: PostProjectTaskDto,
@@ -126,10 +130,13 @@ export class ProjectTaskController {
   @UsePipes(ValidationPipe)
   @Put('/:id')
   @UseInterceptors(
-    FileFieldsInterceptor([
-      { name: 'picture', maxCount: 1 },
-      { name: 'attachment', maxCount: 1 },
-    ]),
+    FileFieldsInterceptor(
+      [
+        { name: 'picture', maxCount: 1 },
+        { name: 'attachment', maxCount: 1 },
+      ],
+      { storage: defaultStorage('project') },
+    ),
   )
   async put(
     @Param('id') id: string,

@@ -36,7 +36,7 @@ export class NotificationJob {
       notif.link = element.id;
       notif.read = false;
       notif.type = 'Project';
-      notif.message = 'Project will be expired on ' + element.dueDate;
+      notif.message = 'Project will be expired on ' + element.expiredAt;
       notif.title = 'Expire Notification';
       notif.user = userEntity;
 

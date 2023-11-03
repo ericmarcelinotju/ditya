@@ -31,6 +31,7 @@ import { BaseResponse } from 'src/utils/response';
 import { UserDto, PostUserDto, GetUserDto, PutUserDto } from 'src/dto/user.dto';
 import { UserService } from './user.service';
 import { Request } from 'express';
+import { defaultStorage } from 'src/config/uploadStorage';
 
 @ApiTags('user')
 @Controller('api/user')
@@ -66,7 +67,9 @@ export class UserController {
   })
   @ApiResponse({ type: BaseResponse<UserDto>, status: 200 })
   @UsePipes(ValidationPipe)
-  @UseInterceptors(FileInterceptor('avatar'))
+  @UseInterceptors(
+    FileInterceptor('avatar', { storage: defaultStorage('user/avatar') }),
+  )
   @Post()
   async post(
     @Body() body: PostUserDto,
@@ -116,7 +119,9 @@ export class UserController {
   })
   @ApiResponse({ type: BaseResponse<UserDto>, status: 200 })
   @UsePipes(ValidationPipe)
-  @UseInterceptors(FileInterceptor('avatar'))
+  @UseInterceptors(
+    FileInterceptor('avatar', { storage: defaultStorage('user/avatar') }),
+  )
   @Put('/:id')
   async put(
     @Param('id') id: string,

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnprocessableEntityException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
@@ -11,6 +11,7 @@ import {
   PutQuotationDto,
 } from 'src/dto/quotation.dto';
 import { UserDto } from 'src/dto/user.dto';
+import { QuotationStatus } from 'src/constant/enum';
 
 @Injectable()
 export class QuotationService {
@@ -40,11 +41,11 @@ export class QuotationService {
     await this.quotationRepository.softDelete(id);
   }
 
-  async create(dto: PostQuotationDto): Promise<QuotationDto> {
+  async create(dto: PostQuotationDto): Promise<void> {
     const entity = dto2entity(dto);
 
     await this.quotationRepository.save(entity);
-    return new QuotationDto(entity);
+    return;
   }
 
   async read(dto: GetQuotationDto): Promise<PagingResponse<QuotationDto>> {
@@ -95,25 +96,43 @@ export class QuotationService {
     return out;
   }
 
-  async update(id: string, dto: PutQuotationDto): Promise<QuotationDto> {
+  async update(id: string, dto: PutQuotationDto): Promise<void> {
     const entity = dto2entity(dto);
 
     await this.quotationRepository.update(id, entity);
-    return await this.findOneById(id);
+    return;
   }
 
-  async approveManager(id: string, user: UserDto): Promise<void> {
-    console.log(id, user.id);
+  async send(id: string): Promise<void> {
+    const oldQuotation = await this.findOneById(id);
+    if (oldQuotation.status != QuotationStatus.DRAFT) {
+      throw new UnprocessableEntityException('must sent from draft');
+    }
     await this.quotationRepository.update(id, {
-      approveManager: true,
+      status: QuotationStatus.SENT,
+    });
+    return;
+  }
+
+  async approve(id: string, user: UserDto): Promise<void> {
+    const oldQuotation = await this.findOneById(id);
+    if (oldQuotation.status != QuotationStatus.SENT) {
+      throw new UnprocessableEntityException('must sent first');
+    }
+    await this.quotationRepository.update(id, {
+      status: QuotationStatus.APPROVED,
       approvedBy: { id: user.id },
     });
     return;
   }
 
-  async approveClient(id: string, file: string): Promise<void> {
+  async accept(id: string, file: string): Promise<void> {
+    const oldQuotation = await this.findOneById(id);
+    if (oldQuotation.status != QuotationStatus.APPROVED) {
+      throw new UnprocessableEntityException('must approved by manager first');
+    }
     await this.quotationRepository.update(id, {
-      approveClient: true,
+      status: QuotationStatus.ACCEPTED,
       approvalAttachment: file,
     });
     return;

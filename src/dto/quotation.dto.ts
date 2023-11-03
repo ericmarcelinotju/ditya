@@ -15,6 +15,7 @@ import { QuotationProductEntity } from 'src/model/quotation-product.entity';
 import { ProductEntity } from 'src/model/product.entity';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import { UserDto } from './user.dto';
+import { QuotationStatus } from 'src/constant/enum';
 
 export class PostQuotationDto extends BaseDto {
   @IsNotEmpty()
@@ -92,11 +93,10 @@ export class QuotationDto extends BaseDto {
       }
     }
 
-    this.approveManager = entity.approveManager;
+    this.status = entity.status;
     if (entity.approvedBy) {
       this.approvedBy = new UserDto(entity.approvedBy);
     }
-    this.approveClient = entity.approveClient;
     this.approvalAttachment = entity.approvalAttachment;
 
     this.createdAt = dateUtils.toString(entity.createdAt);
@@ -112,9 +112,9 @@ export class QuotationDto extends BaseDto {
 
   @Expose() quotationProducts: QuotationProductDto[];
 
-  @Expose() approveManager: boolean;
+  @Expose() status: QuotationStatus;
+
   @Expose() approvedBy?: UserDto;
-  @Expose() approveClient: boolean;
   @Expose() approvalAttachment?: string;
 
   @Expose() createdAt: string;

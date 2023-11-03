@@ -38,6 +38,8 @@ import {
 import { getUser } from 'src/utils/request';
 import { Request } from 'express';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { QuotationStatus } from 'src/constant/enum';
+import { defaultStorage } from 'src/config/uploadStorage';
 
 @ApiTags('quotation')
 @Controller('api/quotation')
@@ -62,15 +64,13 @@ export class QuotationController {
       },
     },
   })
-  @ApiResponse({ type: BaseResponse<QuotationDto>, status: 200 })
+  @ApiResponse({ type: BaseResponse<void>, status: 200 })
   @UsePipes(ValidationPipe)
   @Post()
-  async post(
-    @Body() body: PostQuotationDto,
-  ): Promise<BaseResponse<QuotationDto>> {
-    const result = await this.quotationService.create(body);
+  async post(@Body() body: PostQuotationDto): Promise<BaseResponse<void>> {
+    await this.quotationService.create(body);
 
-    return new BaseResponse<QuotationDto>(200, text.RESPONSE_SUCCESS, result);
+    return new BaseResponse<void>(200, text.RESPONSE_SUCCESS, null);
   }
 
   @UseGuards(SessionGuard)
@@ -91,16 +91,16 @@ export class QuotationController {
       },
     },
   })
-  @ApiResponse({ type: BaseResponse<QuotationDto>, status: 200 })
+  @ApiResponse({ type: BaseResponse<void>, status: 200 })
   @UsePipes(ValidationPipe)
   @Put('/:id')
   async put(
     @Param('id') id: string,
     @Body() body: PutQuotationDto,
-  ): Promise<BaseResponse<QuotationDto>> {
-    const result = await this.quotationService.update(id, body);
+  ): Promise<BaseResponse<void>> {
+    await this.quotationService.update(id, body);
 
-    return new BaseResponse<QuotationDto>(200, text.RESPONSE_SUCCESS, result);
+    return new BaseResponse<void>(200, text.RESPONSE_SUCCESS, null);
   }
 
   @UseGuards(SessionGuard)
@@ -145,11 +145,23 @@ export class QuotationController {
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
+  @ApiOperation({ summary: 'Send quotation to manager' })
+  @ApiResponse({ type: BaseResponse<null>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Post('/:id/send')
+  async send(@Param('id') id: string): Promise<BaseResponse<null>> {
+    await this.quotationService.send(id);
+
+    return new BaseResponse<null>(200, text.RESPONSE_SUCCESS, null);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Approve quotation by manager' })
   @ApiResponse({ type: BaseResponse<null>, status: 200 })
   @UsePipes(ValidationPipe)
-  @Post('/:id/approve-manager')
-  async approveManager(
+  @Post('/:id/approve')
+  async approve(
     @Req() req: Request,
     @Param('id') id: string,
   ): Promise<BaseResponse<null>> {
@@ -158,7 +170,7 @@ export class QuotationController {
     if (!user.role.isManager) {
       throw new ForbiddenException('user must be manager');
     }
-    await this.quotationService.approveManager(id, user);
+    await this.quotationService.approve(id, user);
 
     return new BaseResponse<null>(200, text.RESPONSE_SUCCESS, null);
   }
@@ -168,22 +180,17 @@ export class QuotationController {
   @ApiOperation({ summary: 'Approve quotation by client' })
   @ApiResponse({ type: BaseResponse<null>, status: 200 })
   @UsePipes(ValidationPipe)
-  @UseInterceptors(FileInterceptor('attachment'))
-  @Post('/:id/approve-client')
-  async approveClient(
+  @UseInterceptors(
+    FileInterceptor('attachment', { storage: defaultStorage('quotation') }),
+  )
+  @Post('/:id/accept')
+  async accept(
     @Param('id') id: string,
     @UploadedFile() attachment?: Express.Multer.File,
   ): Promise<BaseResponse<null>> {
     try {
-      const quotation = await this.quotationService.findOneById(id);
-
-      if (!quotation.approveManager) {
-        throw new UnprocessableEntityException(
-          'must approved by manager first',
-        );
-      }
       if (attachment) {
-        await this.quotationService.approveClient(id, attachment.path);
+        await this.quotationService.accept(id, attachment.path);
       }
       return new BaseResponse<null>(200, text.RESPONSE_SUCCESS, null);
     } catch (err) {

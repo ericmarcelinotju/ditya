@@ -5,6 +5,7 @@ import { currencyOptions } from './helper/currency.options';
 import { ProjectEntity } from './project.entity';
 import { QuotationProductEntity } from './quotation-product.entity';
 import { UserEntity } from './user.entity';
+import { QuotationStatus } from 'src/constant/enum';
 
 @Entity({ name: 'quotation' })
 export class QuotationEntity extends BaseEntity {
@@ -31,15 +32,12 @@ export class QuotationEntity extends BaseEntity {
   )
   quotationProducts: QuotationProductEntity[];
 
-  @Column('bool', { default: false })
-  approveManager: boolean;
+  @Column({ default: QuotationStatus.DRAFT })
+  status: QuotationStatus;
 
   @ManyToOne(() => UserEntity, { nullable: true })
   @JoinColumn()
   approvedBy?: UserEntity;
-
-  @Column('bool', { default: false })
-  approveClient: boolean;
 
   @Column({ nullable: true })
   approvalAttachment?: string;

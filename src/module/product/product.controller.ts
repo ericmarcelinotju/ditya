@@ -35,6 +35,7 @@ import {
 import { ProductService } from './product.service';
 import { unlinkSync } from 'fs';
 import { config } from 'src/config';
+import { defaultStorage } from 'src/config/uploadStorage';
 
 @ApiTags('product')
 @Controller('api/product')
@@ -47,7 +48,9 @@ export class ProductController {
   @ApiBody({ type: PostProductDto })
   @ApiResponse({ type: BaseResponse<ProductDto>, status: 200 })
   @UsePipes(ValidationPipe)
-  @UseInterceptors(FileInterceptor('image'))
+  @UseInterceptors(
+    FileInterceptor('image', { storage: defaultStorage('product') }),
+  )
   @Post()
   async post(
     @Body() body: PostProductDto,
@@ -81,7 +84,9 @@ export class ProductController {
   })
   @ApiResponse({ type: BaseResponse<ProductDto>, status: 200 })
   @UsePipes(ValidationPipe)
-  @UseInterceptors(FileInterceptor('image'))
+  @UseInterceptors(
+    FileInterceptor('image', { storage: defaultStorage('product') }),
+  )
   @Put('/:id')
   async put(
     @Param('id') id: string,
@@ -93,6 +98,9 @@ export class ProductController {
     try {
       result = await this.productService.update(id, body);
     } catch (err) {
+      if (image) {
+        unlinkSync(image.path);
+      }
       throw err;
     }
 

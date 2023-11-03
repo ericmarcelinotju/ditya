@@ -12,6 +12,7 @@ import * as dateUtils from 'src/utils/date';
 import { ClientEntity } from 'src/model/client.entity';
 import { ClientAddressDto } from './client-address.dto';
 import { ClientContactDto } from './client-contact.dto';
+import dayjs from 'dayjs';
 
 export class PostClientDto extends BaseDto {
   @IsNotEmpty()
@@ -114,7 +115,15 @@ export class ClientDto extends BaseDto {
         ? entity.contacts.map((contact) => new ClientContactDto(contact))
         : [];
     }
-    if (entity.contracts) this.haveContract = entity.contracts.length > 0;
+    if (entity.contracts) {
+      const now = dayjs();
+      for (const contract of entity.contracts) {
+        if (now.isAfter(contract.dateFrom) && now.isBefore(contract.dateTo)) {
+          this.haveContract = true;
+          break;
+        }
+      }
+    }
 
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);

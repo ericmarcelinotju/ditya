@@ -45,7 +45,7 @@ export class PostProjectDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Project Expired Date' })
-  dueDate: Date;
+  expiredAt: Date;
 }
 
 export class PutProjectDto extends BaseDto {
@@ -79,7 +79,7 @@ export class PutProjectDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Project Expired Date' })
-  dueDate: Date;
+  expiredAt: Date;
 }
 
 export class CloseProjectDto extends BaseDto {
@@ -157,7 +157,7 @@ export class ProjectDto extends BaseDto {
         this.quotations.push(new QuotationDto(entity.quotations[i]));
       }
     }
-    this.dueDate = dateUtils.toString(entity.expiredAt);
+    this.expiredAt = dateUtils.toString(entity.expiredAt);
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
@@ -176,7 +176,7 @@ export class ProjectDto extends BaseDto {
   @Expose() updates: ProjectUpdateDto[];
   @Expose() tasks: ProjectTaskDto[];
   @Expose() quotations: QuotationDto[];
-  @Expose() dueDate: string;
+  @Expose() expiredAt: string;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
@@ -196,7 +196,7 @@ export const dto2entity = (
 
   entity.user = new UserEntity();
   entity.user.id = dto.user_id;
-  entity.expiredAt = dto.dueDate;
+  entity.expiredAt = dto.expiredAt;
 
   return entity;
 };

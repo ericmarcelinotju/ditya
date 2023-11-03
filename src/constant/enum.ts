@@ -23,3 +23,10 @@ export enum ProductSource {
   SOURCE = 'source',
   LOCAL = 'local',
 }
+
+export enum QuotationStatus {
+  DRAFT = 'draft',
+  SENT = 'sent',
+  APPROVED = 'approved',
+  ACCEPTED = 'accepted',
+}

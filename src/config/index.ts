@@ -7,5 +7,6 @@ export function getConfig(processVariables: ProcessVariables): Config {
     appVersion: '0.0.0',
     baseUrl: processVariables.BASE_URL,
     authName: processVariables.AUTH_NAME,
+    mediaPath: processVariables.MEDIA_PATH,
   };
 }
