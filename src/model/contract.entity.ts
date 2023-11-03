@@ -19,6 +19,9 @@ export class ContractEntity extends BaseEntity {
   @Column()
   content: string;
 
+  @Column({ nullable: true })
+  attachment?: string;
+
   @ManyToOne(() => ContractEntity, { nullable: true })
   @JoinColumn()
   contract?: ContractEntity;

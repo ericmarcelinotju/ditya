@@ -26,6 +26,14 @@ export class PostContractDto extends BaseDto {
   @ApiProperty({ description: 'Division name' })
   content: string;
 
+  @IsOptional()
+  @ApiProperty({
+    type: 'string',
+    format: 'binary',
+    description: 'contract attachment',
+  })
+  attachment?: string;
+
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
   clientId: string;
@@ -55,6 +63,14 @@ export class PutContractDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
   content: string;
+
+  @IsOptional()
+  @ApiProperty({
+    type: 'string',
+    format: 'binary',
+    description: 'contract attachment',
+  })
+  attachment?: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Division name' })
