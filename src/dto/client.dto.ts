@@ -12,7 +12,7 @@ import * as dateUtils from 'src/utils/date';
 import { ClientEntity } from 'src/model/client.entity';
 import { ClientAddressDto } from './client-address.dto';
 import { ClientContactDto } from './client-contact.dto';
-import dayjs from 'dayjs';
+import * as dayjs from 'dayjs';
 
 export class PostClientDto extends BaseDto {
   @IsNotEmpty()
