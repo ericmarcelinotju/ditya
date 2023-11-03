@@ -7,13 +7,16 @@ import {
   Post,
   Put,
   Query,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiBody,
+  ApiConsumes,
   ApiOperation,
   ApiResponse,
   ApiTags,
@@ -29,6 +32,8 @@ import {
 } from 'src/dto/contract.dto';
 import { text } from 'src/constant/text';
 import { PagingResponse } from 'src/utils/dto';
+import { unlinkSync } from 'fs';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @ApiTags('contract')
 @Controller('api/contract')
@@ -41,20 +46,32 @@ export class ContractController {
   @ApiBody({
     type: PostContractDto,
   })
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('attachment'))
   @ApiResponse({ type: BaseResponse<ContractDto>, status: 200 })
   @UsePipes(ValidationPipe)
   @Post()
   async post(
     @Body() body: PostContractDto,
+    @UploadedFile()
+    attachment?: Express.Multer.File,
   ): Promise<BaseResponse<ContractDto>> {
-    const result = await this.contractService.create(body);
-
-    return new BaseResponse<ContractDto>(200, text.RESPONSE_SUCCESS, result);
+    try {
+      const result = await this.contractService.create(body, attachment.path);
+      return new BaseResponse<ContractDto>(200, text.RESPONSE_SUCCESS, result);
+    } catch (err) {
+      if (attachment) {
+        unlinkSync(attachment.path);
+      }
+      throw err;
+    }
   }
 
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update contract data' })
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('attachment'))
   @ApiBody({
     type: PutContractDto,
   })
@@ -64,10 +81,23 @@ export class ContractController {
   async put(
     @Param('id') id: string,
     @Body() body: PutContractDto,
+    @UploadedFile()
+    attachment?: Express.Multer.File,
   ): Promise<BaseResponse<ContractDto>> {
-    const result = await this.contractService.update(id, body);
+    try {
+      const result = await this.contractService.update(
+        id,
+        body,
+        attachment.path,
+      );
 
-    return new BaseResponse<ContractDto>(200, text.RESPONSE_SUCCESS, result);
+      return new BaseResponse<ContractDto>(200, text.RESPONSE_SUCCESS, result);
+    } catch (err) {
+      if (attachment) {
+        unlinkSync(attachment.path);
+      }
+      throw err;
+    }
   }
 
   @ApiOperation({ summary: 'Get list of contract' })
