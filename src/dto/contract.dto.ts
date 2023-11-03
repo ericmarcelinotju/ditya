@@ -106,6 +106,7 @@ export class ContractDto extends BaseDto {
     if (entity.contract) {
       this.contract = new ContractDto(entity.contract);
     }
+    this.attachment = entity.attachment;
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
@@ -118,6 +119,7 @@ export class ContractDto extends BaseDto {
   @Expose() client: ClientDto;
   @Expose() project: ProjectDto;
   @Expose() contract: ContractDto;
+  @Expose() attachment: string;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }

@@ -68,8 +68,13 @@ export class ContractService {
     return out;
   }
 
-  async update(id: string, dto: PutContractDto): Promise<ContractDto> {
+  async update(
+    id: string,
+    dto: PutContractDto,
+    attachment: string,
+  ): Promise<ContractDto> {
     const entity = await dto2entity(dto);
+    entity.attachment = attachment;
     await this.contractRepository.update(id, entity);
     return await this.findOneById(id);
   }

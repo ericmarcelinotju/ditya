@@ -57,7 +57,6 @@ export class ContractController {
     attachment?: Express.Multer.File,
   ): Promise<BaseResponse<ContractDto>> {
     try {
-      console.log(attachment);
       const result = await this.contractService.create(body, attachment.path);
       return new BaseResponse<ContractDto>(200, text.RESPONSE_SUCCESS, result);
     } catch (err) {
@@ -71,6 +70,8 @@ export class ContractController {
   @UseGuards(SessionGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update contract data' })
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('attachment'))
   @ApiBody({
     type: PutContractDto,
   })
@@ -80,10 +81,23 @@ export class ContractController {
   async put(
     @Param('id') id: string,
     @Body() body: PutContractDto,
+    @UploadedFile()
+    attachment?: Express.Multer.File,
   ): Promise<BaseResponse<ContractDto>> {
-    const result = await this.contractService.update(id, body);
+    try {
+      const result = await this.contractService.update(
+        id,
+        body,
+        attachment.path,
+      );
 
-    return new BaseResponse<ContractDto>(200, text.RESPONSE_SUCCESS, result);
+      return new BaseResponse<ContractDto>(200, text.RESPONSE_SUCCESS, result);
+    } catch (err) {
+      if (attachment) {
+        unlinkSync(attachment.path);
+      }
+      throw err;
+    }
   }
 
   @ApiOperation({ summary: 'Get list of contract' })
