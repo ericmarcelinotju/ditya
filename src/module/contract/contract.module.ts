@@ -12,7 +12,7 @@ import { join } from 'path';
     TypeOrmModule.forFeature([ContractEntity]),
     MulterModule.registerAsync({
       useFactory: async (configService: ConfigService) => ({
-        dest: join(configService.get('MEDIA_PATH'), 'user'),
+        dest: join(configService.get('MEDIA_PATH'), 'contract'),
       }),
       inject: [ConfigService],
     }),
