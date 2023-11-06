@@ -115,6 +115,7 @@ export class ClientDto extends BaseDto {
         ? entity.contacts.map((contact) => new ClientContactDto(contact))
         : [];
     }
+    this.haveContract = false;
     if (entity.contracts) {
       const now = dayjs();
       for (const contract of entity.contracts) {
