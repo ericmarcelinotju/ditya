@@ -46,9 +46,9 @@ export class PermissionService {
     const totalPage = Math.ceil(totalItem / limit);
     const out = {
       data: list,
-      total_item: totalItem,
-      total_page: totalPage,
-      current_page: page,
+      totalItem: totalItem,
+      totalPage: totalPage,
+      currentPage: page,
     };
 
     return out;

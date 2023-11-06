@@ -30,7 +30,7 @@ export class NotificationJob {
     result.data.forEach(async (element) => {
       projectIds.push(element.id);
       const userEntity = new UserEntity();
-      userEntity.id = element.user_id;
+      userEntity.id = element.userId;
       const notif = new NotificationEntity();
       notif.date = currentDate;
       notif.link = element.id;
@@ -45,11 +45,11 @@ export class NotificationJob {
     const tasks = await this.taskService.read({
       happendInDays: 2,
     });
-    this.logger.debug('task count:' + tasks.total_item);
+    this.logger.debug('task count:' + tasks.totalItem);
     tasks.data.forEach(async (element) => {
       projectIds.push(element.id);
       const userEntity = new UserEntity();
-      userEntity.id = element.project.user_id;
+      userEntity.id = element.project.userId;
       const notif = new NotificationEntity();
       notif.date = currentDate;
       notif.link = element.id;

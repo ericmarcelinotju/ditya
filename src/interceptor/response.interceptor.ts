@@ -15,7 +15,7 @@ export default class ResponseInterceptor implements NestInterceptor {
       map((data) => {
         return {
           ...instanceToPlain(data),
-          app_version: config.appVersion,
+          appVersion: config.appVersion,
         };
       }),
     );

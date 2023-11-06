@@ -13,6 +13,7 @@ import { ProjectCostDto } from './project-cost.dto';
 import { ProjectTaskDto } from './project-task.dto';
 import { QuotationDto } from './quotation.dto';
 import * as dateUtils from 'src/utils/date';
+import * as dayjs from 'dayjs';
 
 export class PostProjectDto extends BaseDto {
   @IsNotEmpty()
@@ -37,11 +38,11 @@ export class PostProjectDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project user' })
-  user_id: string;
+  userId: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Project client' })
-  client_id: string;
+  clientId: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Project Expired Date' })
@@ -71,11 +72,11 @@ export class PutProjectDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Project user' })
-  user_id: string;
+  userId: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Project client' })
-  client_id: string;
+  clientId: string;
 
   @IsOptional()
   @ApiProperty({ description: 'Project Expired Date' })
@@ -121,12 +122,12 @@ export class ProjectDto extends BaseDto {
     this.source = entity.source;
 
     if (entity.user) {
-      this.user_id = entity.user.id;
+      this.userId = entity.user.id;
       this.user = new UserDto(entity.user);
     }
 
     if (entity.client) {
-      this.client_id = entity.client.id;
+      this.clientId = entity.client.id;
       this.client = new ClientDto(entity.client);
     }
 
@@ -158,6 +159,14 @@ export class ProjectDto extends BaseDto {
       }
     }
     this.expiredAt = dateUtils.toString(entity.expiredAt);
+    this.isExpired = false;
+    if (entity.expiredAt) {
+      const now = dayjs();
+      if (now.isAfter(entity.expiredAt)) {
+        this.isExpired = true;
+      }
+    }
+
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
@@ -168,15 +177,16 @@ export class ProjectDto extends BaseDto {
   @Expose() description: string;
   @Expose() status: string;
   @Expose() source: string;
-  @Expose() user_id: string;
+  @Expose() userId: string;
   @Expose() user: UserDto;
-  @Expose() client_id: string;
+  @Expose() clientId: string;
   @Expose() client: ClientDto;
   @Expose() costs: ProjectCostDto[];
   @Expose() updates: ProjectUpdateDto[];
   @Expose() tasks: ProjectTaskDto[];
   @Expose() quotations: QuotationDto[];
   @Expose() expiredAt: string;
+  @Expose() isExpired: boolean;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
@@ -192,10 +202,10 @@ export const dto2entity = (
   entity.source = dto.source;
 
   entity.client = new ClientEntity();
-  entity.client.id = dto.client_id;
+  entity.client.id = dto.clientId;
 
   entity.user = new UserEntity();
-  entity.user.id = dto.user_id;
+  entity.user.id = dto.userId;
   entity.expiredAt = dto.expiredAt;
 
   return entity;

@@ -29,9 +29,9 @@ export class PagingRequest extends BaseDto {
 
 export class PagingResponse<T> extends BaseDto {
   @IsNotEmpty() data: Array<T>;
-  @IsNotEmpty() total_item: number;
-  @IsNotEmpty() total_page: number;
-  @IsNotEmpty() current_page: number;
+  @IsNotEmpty() totalItem: number;
+  @IsNotEmpty() totalPage: number;
+  @IsNotEmpty() currentPage: number;
 }
 
 export class PagingRequestCondition {

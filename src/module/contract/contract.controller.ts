@@ -34,6 +34,7 @@ import { text } from 'src/constant/text';
 import { PagingResponse } from 'src/utils/dto';
 import { unlinkSync } from 'fs';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { defaultStorage } from 'src/config/uploadStorage';
 
 @ApiTags('contract')
 @Controller('api/contract')
@@ -47,7 +48,9 @@ export class ContractController {
     type: PostContractDto,
   })
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('attachment'))
+  @UseInterceptors(
+    FileInterceptor('attachment', { storage: defaultStorage('product') }),
+  )
   @ApiResponse({ type: BaseResponse<ContractDto>, status: 200 })
   @UsePipes(ValidationPipe)
   @Post()
@@ -71,7 +74,9 @@ export class ContractController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update contract data' })
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('attachment'))
+  @UseInterceptors(
+    FileInterceptor('attachment', { storage: defaultStorage('product') }),
+  )
   @ApiBody({
     type: PutContractDto,
   })
