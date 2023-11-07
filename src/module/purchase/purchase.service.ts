@@ -33,7 +33,44 @@ export class PurchaseService {
   }
 
   async remove(id: string): Promise<void> {
-    await this.purchaseRepository.softDelete(id);
+    const queryRunner = this.dataSource.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+
+    try {
+      await queryRunner.manager.softDelete(PurchaseEntity, id);
+      const entity = await this.purchaseRepository.findOneOrFail({
+        where: { id },
+        relations: ['purchaseProducts', 'purchaseProducts.product'],
+      });
+      for (let i = 0; i < entity.purchaseProducts.length; i++) {
+        const productEntity = await this.productRepository.findOneOrFail({
+          where: { id: entity.purchaseProducts[i].product.id },
+        });
+        productEntity.stock -= entity.purchaseProducts[i].quantity;
+        await queryRunner.manager.update(
+          ProductEntity,
+          productEntity.id,
+          productEntity,
+        );
+        await queryRunner.manager.softDelete(
+          PurchaseProductEntity,
+          entity.purchaseProducts[i].id,
+        );
+      }
+
+      await queryRunner.commitTransaction();
+      return;
+    } catch (err) {
+      // since we have errors lets rollback the changes we made
+      console.log(err);
+      await queryRunner.rollbackTransaction();
+      await queryRunner.release();
+      throw err;
+    } finally {
+      // you need to release a queryRunner which was manually instantiated
+      await queryRunner.release();
+    }
   }
 
   async create(dto: PostPurchaseDto): Promise<PurchaseDto> {
