@@ -109,11 +109,11 @@ export class PurchaseController {
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
-  // @UseGuards(SessionGuard)
-  // @ApiBearerAuth()
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Delete purchase by id' })
   @ApiResponse({ type: BaseResponse<null>, status: 200 })
-  // @UsePipes(ValidationPipe)
+  @UsePipes(ValidationPipe)
   @Delete('/:id')
   async delete(@Param('id') id: string): Promise<BaseResponse<null>> {
     await this.purchaseService.remove(id);
