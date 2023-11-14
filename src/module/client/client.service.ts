@@ -21,7 +21,7 @@ export class ClientService {
   async findOneById(id: string): Promise<ClientDto> {
     const entity = await this.clientRepository.findOneOrFail({
       where: { id },
-      relations: ['addresses', 'contacts', 'contract'],
+      relations: ['addresses', 'contacts', 'contracts'],
     });
     return new ClientDto(entity);
   }
