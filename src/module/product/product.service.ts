@@ -15,6 +15,7 @@ import { VariantEntity } from 'src/model/variant.entity';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import Decimal from 'decimal.js';
+import Excel from 'exceljs';
 
 @Injectable()
 export class ProductService {
@@ -155,5 +156,11 @@ export class ProductService {
     entity.variants = variants;
     this.productRepository.save(entity);
     return new ProductDto(entity);
+  }
+
+  async importProduct(path: string): Promise<ProductDto> {
+    // const workbook = new Excel.Workbook();
+    // console.log(path);
+    return null;
   }
 }
