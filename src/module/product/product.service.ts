@@ -158,9 +158,25 @@ export class ProductService {
     return new ProductDto(entity);
   }
 
-  async importProduct(path: string): Promise<ProductDto> {
-    // const workbook = new Excel.Workbook();
-    // console.log(path);
-    return null;
+  async import(filePath: string) {
+    const workbook = new Excel.Workbook();
+    await workbook.xlsx.readFile(filePath);
+
+    const worksheet = workbook.worksheets[0];
+
+    worksheet.eachRow((row, rowNumber) => {
+      if (rowNumber === 1) {
+        return;
+      }
+
+      updateUsers.push({
+        email: row.getCell(1).value.toString(),
+        deposit: parseInt(row.getCell(2).value.toString()),
+      });
+    });
+
+    await this.productRepository.manager.transaction(async (tx) => {
+      // execute queries using transactionalEntityManager
+    });
   }
 }
