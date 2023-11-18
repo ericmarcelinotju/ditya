@@ -157,12 +157,12 @@ export class ProductController {
   @Post('/import/product')
   async importProduct(
     @UploadedFile() file?: Express.Multer.File,
-  ): Promise<BaseResponse<ProductDto>> {
-    await this.productService.import(file.path);
+  ): Promise<BaseResponse<PostProductDto[]>> {
+    const result = await this.productService.import(file.path);
 
     unlinkSync(file.path);
 
-    return new BaseResponse(200, text.RESPONSE_SUCCESS, null);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
   @ApiOperation({ summary: 'Get product detail by id' })
