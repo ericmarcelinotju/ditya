@@ -15,6 +15,9 @@ import { VariantEntity } from 'src/model/variant.entity';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import Decimal from 'decimal.js';
+import { CellValue, Workbook } from 'exceljs';
+import { VariantDto } from 'src/dto/variant.dto';
+import { ProductCategoryDto } from 'src/dto/product-category.dto';
 
 @Injectable()
 export class ProductService {
@@ -155,5 +158,127 @@ export class ProductService {
     entity.variants = variants;
     this.productRepository.save(entity);
     return new ProductDto(entity);
+  }
+
+  async import(filePath: string): Promise<PostProductDto[]> {
+    const workbook = new Workbook();
+    await workbook.xlsx.readFile(filePath);
+
+    const worksheet = workbook.worksheets[0];
+
+    const postProductDtos = [];
+
+    for (let i = 1; i <= worksheet.actualRowCount; i++) {
+      const rowNumber = i;
+      const row = worksheet.getRow(i);
+      console.log(rowNumber);
+      if (rowNumber === 1 || rowNumber === 2 || rowNumber === 3) {
+        continue;
+      }
+      const variantsResult = [];
+      const variants = [];
+      const variantCodes = row.getCell(25).value.toString().split(',');
+      for (let j = 0; j < variantCodes.length; j++) {
+        const variant = await this.variantRepository.findOneBy({
+          code: variantCodes[j],
+        });
+        variants.push(new VariantDto(variant));
+      }
+      variantsResult.push(variants);
+
+      const categoryCode = row.getCell(26).value.toString();
+      const categoryEntity = await this.productCategoryRepository.findOneBy({
+        code: categoryCode,
+      });
+
+      const product = {
+        name: row.getCell(2).value,
+        description: row.getCell(3).value,
+        sku: row.getCell(4).value,
+        unitCode: row.getCell(5).value,
+        contain: row.getCell(6).value,
+        unit: row.getCell(7).value,
+        hsCode: row.getCell(8).value,
+        stock: row.getCell(9).value,
+        price: row.getCell(10).value,
+        cost: row.getCell(11).value,
+        bmTariff: row.getCell(12).value,
+        rateCOGS: row.getCell(13).value,
+        insurance: this.getValue(row.getCell(14).value),
+        freight: this.getValue(row.getCell(15).value),
+        bmDuty: this.getValue(row.getCell(16).value),
+        ppn: this.getValue(row.getCell(17).value),
+        pph22: this.getValue(row.getCell(18).value),
+        repack: this.getValue(row.getCell(19).value),
+        others: this.getValue(row.getCell(20).value),
+        subTotal: this.getValue(row.getCell(21).value),
+        cogs: this.getValue(row.getCell(22).value),
+        sellPrice: this.getValue(row.getCell(23).value),
+        publishPrice: this.getValue(row.getCell(24).value),
+        variants: variantsResult,
+        categoryId: categoryEntity.id,
+        tiers: [
+          {
+            name: 'tier 1',
+            type: 'regular',
+            moq: this.getValue(row.getCell(27).value),
+            discRate: this.getValue(row.getCell(28).value),
+            price: this.getValue(row.getCell(29).value),
+          },
+          {
+            name: 'tier 2',
+            type: 'regular',
+            moq: this.getValue(row.getCell(30).value),
+            discRate: this.getValue(row.getCell(31).value),
+            price: this.getValue(row.getCell(32).value),
+          },
+          {
+            name: 'tier 3',
+            type: 'regular',
+            moq: this.getValue(row.getCell(33).value),
+            discRate: this.getValue(row.getCell(34).value),
+            price: this.getValue(row.getCell(35).value),
+          },
+          {
+            name: 'tier 1',
+            type: 'irregular',
+            moq: this.getValue(row.getCell(36).value),
+            discRate: this.getValue(row.getCell(37).value),
+            price: this.getValue(row.getCell(38).value),
+          },
+          {
+            name: 'tier 2',
+            type: 'irregular',
+            moq: this.getValue(row.getCell(39).value),
+            discRate: this.getValue(row.getCell(40).value),
+            price: this.getValue(row.getCell(41).value),
+          },
+          {
+            name: 'tier 3',
+            type: 'irregular',
+            moq: this.getValue(row.getCell(42).value),
+            discRate: this.getValue(row.getCell(43).value),
+            price: this.getValue(row.getCell(44).value),
+          },
+        ],
+      };
+
+      postProductDtos.push(product);
+    }
+
+    // worksheet.eachRow(async (row, rowNumber) => {
+
+    // });
+
+    // await this.productRepository.manager.transaction(async (tx) => {
+    //   // execute queries using transactionalEntityManager
+    // });
+    return postProductDtos;
+  }
+
+  getValue(value: CellValue): any {
+    if (value == null) return null;
+    if (value['result'] === undefined) return value;
+    return value['result'];
   }
 }

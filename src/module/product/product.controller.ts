@@ -17,6 +17,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import {
   ApiBearerAuth,
   ApiBody,
+  ApiConsumes,
   ApiOperation,
   ApiResponse,
   ApiTags,
@@ -140,6 +141,27 @@ export class ProductController {
   @Get('/:id')
   async detail(@Param('id') id: string): Promise<BaseResponse<ProductDto>> {
     const result = await this.productService.findOneById(id);
+    return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Creates new product' })
+  @ApiBody({ type: PostProductDto })
+  @ApiResponse({ type: BaseResponse<ProductDto>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(
+    FileInterceptor('file', { storage: defaultStorage('product') }),
+  )
+  @Post('/import/product')
+  async importProduct(
+    @UploadedFile() file?: Express.Multer.File,
+  ): Promise<BaseResponse<PostProductDto[]>> {
+    const result = await this.productService.import(file.path);
+
+    unlinkSync(file.path);
+
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
   }
 
