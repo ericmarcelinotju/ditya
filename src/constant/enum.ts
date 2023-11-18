@@ -15,8 +15,11 @@ export enum ProjectStatus {
 }
 
 export enum ProjectTaskType {
+  CALL = 'call',
+  EMAIL = 'email',
   MEETING = 'meeting',
-  COLD_CALL = 'cold call',
+  NOTE = 'note',
+  TASK = 'task',
 }
 
 export enum ProductSource {

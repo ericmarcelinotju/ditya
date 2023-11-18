@@ -7,6 +7,8 @@ import { ProjectCostEntity } from './project-cost.entity';
 import { ProjectUpdateEntity } from './project-update.entity';
 import { ProjectTaskEntity } from './project-task.entity';
 import { QuotationEntity } from './quotation.entity';
+import { currencyOptions } from './helper/currency.options';
+import Decimal from 'decimal.js';
 
 @Entity({ name: 'project' })
 export class ProjectEntity extends BaseEntity {
@@ -33,6 +35,9 @@ export class ProjectEntity extends BaseEntity {
 
   @Column({ nullable: true })
   expiredAt?: Date;
+
+  @Column('decimal', currencyOptions)
+  estimate: Decimal;
 
   @ManyToOne(() => ClientEntity)
   @JoinColumn()
