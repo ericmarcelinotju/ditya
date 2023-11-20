@@ -32,6 +32,7 @@ import {
   GetProductDto,
   PutProductDto,
   AddVariantDto,
+  ConfirmProductDto,
 } from 'src/dto/product.dto';
 import { ProductService } from './product.service';
 import { unlinkSync } from 'fs';
@@ -163,6 +164,21 @@ export class ProductController {
     unlinkSync(file.path);
 
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'confirm import product' })
+  @ApiBody({ type: ConfirmProductDto })
+  @ApiResponse({ type: BaseResponse<ProductDto[]>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Post('/import/confirm')
+  async confirmImportProduct(
+    @Body() body: ConfirmProductDto[],
+  ): Promise<BaseResponse<ProductDto[]>> {
+    const result = await this.productService.confirmImport(body);
+
+    return new BaseResponse<ProductDto[]>(200, text.RESPONSE_SUCCESS, result);
   }
 
   @ApiOperation({ summary: 'Get product detail by id' })

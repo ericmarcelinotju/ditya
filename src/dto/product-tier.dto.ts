@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose } from 'class-transformer';
 import { IsNotEmpty } from 'class-validator';
+import Decimal from 'decimal.js';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import { formatCurrency } from 'src/utils/string';
@@ -63,7 +64,7 @@ export class ProductTierDto extends BaseDto {
     this.name = entity.name;
     this.type = entity.type;
     this.moq = entity.moq;
-    this.discRateDisplay = `${entity.discRate} %`;
+    this.discRateDisplay = `${entity.discRate}%`;
     this.discRate = entity.discRate;
     this.priceDisplay = formatCurrency(entity.price);
     this.price = entity.price.toNumber();

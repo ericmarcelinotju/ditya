@@ -13,6 +13,7 @@ import { currencyOptions } from './helper/currency.options';
 import { ProductCategoryEntity } from './product-category.entity';
 import { VariantEntity } from './variant.entity';
 import { ProductTierEntity } from './product-tier.entity';
+import { DecimalTransformer } from './helper/decimal.transformer';
 
 @Entity({ name: 'product' })
 export class ProductEntity extends BaseEntity {
@@ -61,17 +62,23 @@ export class ProductEntity extends BaseEntity {
   })
   hsCode?: string;
 
-  @Column({
+  @Column('decimal', {
+    precision: 10,
+    scale: 2,
+    transformer: new DecimalTransformer(),
     name: 'tariff_bm',
     nullable: true,
   })
-  bmTariff?: number;
+  bmTariff?: Decimal;
 
-  @Column({
+  @Column('decimal', {
+    precision: 10,
+    scale: 2,
+    transformer: new DecimalTransformer(),
     name: 'rate_cogs',
     nullable: true,
   })
-  rateCOGS?: number;
+  rateCOGS?: Decimal;
 
   @Column('decimal', { ...currencyOptions, nullable: true })
   insurance?: Decimal;

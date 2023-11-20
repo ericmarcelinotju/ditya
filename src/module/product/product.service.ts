@@ -10,6 +10,7 @@ import {
   PutProductDto,
   ProductDto,
   AddVariantDto,
+  ConfirmProductDto,
 } from 'src/dto/product.dto';
 import { VariantEntity } from 'src/model/variant.entity';
 import { ProductCategoryEntity } from 'src/model/product-category.entity';
@@ -171,11 +172,12 @@ export class ProductService {
     for (let i = 1; i <= worksheet.actualRowCount; i++) {
       const rowNumber = i;
       const row = worksheet.getRow(i);
-      console.log(rowNumber);
       if (rowNumber === 1 || rowNumber === 2 || rowNumber === 3) {
         continue;
       }
+      let error;
       const variantsResult = [];
+      let variantCode = '';
       const variants = [];
       const variantCodes = row.getCell(25).value.toString().split(',');
       for (let j = 0; j < variantCodes.length; j++) {
@@ -183,6 +185,7 @@ export class ProductService {
           code: variantCodes[j],
         });
         variants.push(new VariantDto(variant));
+        variantCode = variantCode.concat(variantCodes[j]);
       }
       variantsResult.push(variants);
 
@@ -191,7 +194,17 @@ export class ProductService {
         code: categoryCode,
       });
 
-      const product = {
+      const productCode = categoryCode + variantCode;
+      const product = await this.productRepository.findOneBy({
+        code: productCode,
+      });
+      if (product) {
+        error = 'Product Duplicate';
+      }
+
+      const newProduct = {
+        error: error,
+        productCode: productCode,
         name: row.getCell(2).value,
         description: row.getCell(3).value,
         sku: row.getCell(4).value,
@@ -263,7 +276,7 @@ export class ProductService {
         ],
       };
 
-      postProductDtos.push(product);
+      postProductDtos.push(newProduct);
     }
 
     // worksheet.eachRow(async (row, rowNumber) => {
@@ -274,6 +287,22 @@ export class ProductService {
     //   // execute queries using transactionalEntityManager
     // });
     return postProductDtos;
+  }
+
+  async confirmImport(dto: ConfirmProductDto[]): Promise<ProductDto[]> {
+    const products = [];
+    for (let i = 0; i < dto.length; i++) {
+      const productDto = dto[i];
+      if (productDto.error) continue;
+
+      const productEntity = dto2entity(productDto);
+      productEntity.code = productDto.productCode;
+      products.push(productEntity);
+      if (productEntity.tiers)
+        this.productTierRepository.save(productEntity.tiers);
+    }
+    this.productRepository.save(products);
+    return null;
   }
 
   getValue(value: CellValue): any {
