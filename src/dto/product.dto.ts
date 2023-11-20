@@ -352,8 +352,8 @@ export class ProductDto extends BaseDto {
     this.contain = entity.contain;
     this.unit = entity.unit;
     this.hsCode = entity.hsCode;
-    this.bmTariff = entity.bmTariff.toNumber();
-    this.rateCOGS = entity.rateCOGS.toNumber();
+    this.bmTariff = entity.bmTariff == null ? null : entity.bmTariff.toNumber();
+    this.rateCOGS = entity.rateCOGS == null ? null : entity.rateCOGS.toNumber();
     this.insurance = formatCurrency(entity.insurance);
     this.freight = formatCurrency(entity.freight);
     this.bmDuty = formatCurrency(entity.bmDuty);
@@ -420,6 +420,7 @@ export class ProductDto extends BaseDto {
 export const dto2entity = (
   dto: PutProductDto | PostProductDto | ConfirmProductDto,
 ): ProductEntity => {
+  console.log(dto.bmTariff);
   const entity = new ProductEntity();
   entity.no = dto.no;
   entity.name = dto.name;
