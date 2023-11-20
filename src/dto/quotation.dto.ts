@@ -16,6 +16,7 @@ import { ProductEntity } from 'src/model/product.entity';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import { UserDto } from './user.dto';
 import { QuotationStatus } from 'src/constant/enum';
+import { quotations } from 'src/database/seeders/quotation/data';
 
 export class PostQuotationDto extends BaseDto {
   @IsNotEmpty()
@@ -131,6 +132,7 @@ export const dto2entity = (
 
   entity.project = new ProjectEntity();
   entity.project.id = dto.projectId;
+  console.log(entity);
 
   const quotationProducts = [];
   if (dto.quotationProducts) {

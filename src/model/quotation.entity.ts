@@ -41,4 +41,7 @@ export class QuotationEntity extends BaseEntity {
 
   @Column({ nullable: true })
   approvalAttachment?: string;
+
+  @Column({ name: 'revision', default: 0 })
+  revision: number;
 }
