@@ -65,8 +65,8 @@ export class ProductCategoryService {
         productEntity.category = entity;
         productEntity.variants = variants;
         if (dto.hsCode) productEntity.hsCode = dto.hsCode;
-        if (dto.bmTariff) productEntity.bmTariff = dto.bmTariff;
-        if (dto.rateCOGS) productEntity.rateCOGS = dto.rateCOGS;
+        if (dto.bmTariff) productEntity.bmTariff = new Decimal(dto.bmTariff);
+        if (dto.rateCOGS) productEntity.rateCOGS = new Decimal(dto.rateCOGS);
         if (dto.insurance) productEntity.insurance = dto.insurance;
         if (dto.freight) productEntity.freight = dto.freight;
         if (dto.bmDuty) productEntity.bmDuty = dto.bmDuty;
