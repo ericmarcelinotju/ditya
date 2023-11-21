@@ -130,6 +130,7 @@ export class ProjectService {
       relations: ['client', 'client.contracts', 'user', 'tasks', 'quotations'],
       order: {
         [orderField]: orderSort,
+        priority: 'DESC',
         tasks: { createdAt: 'ASC' },
       },
       skip: offset,

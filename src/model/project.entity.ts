@@ -39,6 +39,9 @@ export class ProjectEntity extends BaseEntity {
   @Column('decimal', currencyOptions)
   estimate: Decimal;
 
+  @Column({ default: 0 })
+  priority: number;
+
   @ManyToOne(() => ClientEntity)
   @JoinColumn()
   client: ClientEntity;
