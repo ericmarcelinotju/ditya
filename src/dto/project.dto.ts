@@ -14,6 +14,8 @@ import { ProjectTaskDto } from './project-task.dto';
 import { QuotationDto } from './quotation.dto';
 import * as dateUtils from 'src/utils/date';
 import * as dayjs from 'dayjs';
+import Decimal from 'decimal.js';
+import { formatCurrency } from 'src/utils/string';
 
 export class PostProjectDto extends BaseDto {
   @IsNotEmpty()
@@ -47,6 +49,14 @@ export class PostProjectDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Project Expired Date' })
   expiredAt: Date;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project value estimation' })
+  estimate: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project priority' })
+  priority: number;
 }
 
 export class PutProjectDto extends BaseDto {
@@ -81,6 +91,14 @@ export class PutProjectDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Project Expired Date' })
   expiredAt: Date;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product value estimation' })
+  estimate: number;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Project priority' })
+  priority: number;
 }
 
 export class CloseProjectDto extends BaseDto {
@@ -159,6 +177,9 @@ export class ProjectDto extends BaseDto {
       }
     }
     this.expiredAt = dateUtils.toString(entity.expiredAt);
+    this.estimate = entity.estimate.toNumber();
+    this.estimateFormat = formatCurrency(entity.estimate);
+    this.priority = entity.priority;
     this.isExpired = false;
     if (entity.expiredAt) {
       const now = dayjs();
@@ -186,6 +207,9 @@ export class ProjectDto extends BaseDto {
   @Expose() tasks: ProjectTaskDto[];
   @Expose() quotations: QuotationDto[];
   @Expose() expiredAt: string;
+  @Expose() estimate: number;
+  @Expose() estimateFormat: string;
+  @Expose() priority: number;
   @Expose() isExpired: boolean;
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
@@ -200,13 +224,15 @@ export const dto2entity = (
   entity.description = dto.description;
   entity.status = dto.status;
   entity.source = dto.source;
+  entity.expiredAt = dto.expiredAt;
+  entity.estimate = new Decimal(dto.estimate);
+  entity.priority = dto.priority;
 
   entity.client = new ClientEntity();
   entity.client.id = dto.clientId;
 
   entity.user = new UserEntity();
   entity.user.id = dto.userId;
-  entity.expiredAt = dto.expiredAt;
 
   return entity;
 };
