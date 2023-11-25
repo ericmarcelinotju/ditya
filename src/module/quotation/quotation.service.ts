@@ -98,8 +98,17 @@ export class QuotationService {
 
   async update(id: string, dto: PutQuotationDto): Promise<void> {
     const entity = dto2entity(dto);
+    const quotationEntity = await this.quotationRepository.findOneBy({
+      id: id,
+    });
+    if (quotationEntity.revision > 1)
+      throw new UnprocessableEntityException('Quotation revision max');
 
-    await this.quotationRepository.update(id, entity);
+    Object.assign(quotationEntity, entity);
+
+    quotationEntity.revision++;
+
+    await this.quotationRepository.save(quotationEntity);
     return;
   }
 
