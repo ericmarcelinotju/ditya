@@ -5,6 +5,7 @@ import {
   Equal,
   In,
   LessThanOrEqual,
+  Like,
   MoreThan,
   MoreThanOrEqual,
   Not,
@@ -65,6 +66,25 @@ export class ProjectService {
 
     const today = new Date();
     const expiredAt = new Date();
+    const code = (today.getFullYear() % 100) + today.getMonth();
+
+    const list = await this.projectRepository.findOne({
+      where: {
+        code: Like(code + '%'),
+      },
+      order: {
+        createdAt: 'DESC',
+      },
+    });
+    let number = 1;
+    if (list != null) {
+      if (!Number.isNaN(list.code)) {
+        number = +list.code % 1000;
+      }
+    }
+    const padedNumber = number.toString().padStart(4, '0');
+    entity.code = code + padedNumber;
+
     expiredAt.setDate(today.getDate() + 14);
     entity.expiredAt = expiredAt;
 
