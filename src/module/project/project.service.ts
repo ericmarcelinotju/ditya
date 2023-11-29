@@ -80,6 +80,7 @@ export class ProjectService {
     if (list != null) {
       if (!Number.isNaN(list.code)) {
         number = +list.code % 1000;
+        number++;
       }
     }
     const padedNumber = number.toString().padStart(4, '0');
