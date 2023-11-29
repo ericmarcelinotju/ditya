@@ -66,7 +66,7 @@ export class ProjectService {
 
     const today = new Date();
     const expiredAt = new Date();
-    const code = (today.getFullYear() % 100) + today.getMonth();
+    const code = (today.getFullYear() % 100) + '' + today.getMonth();
 
     const list = await this.projectRepository.findOne({
       where: {
