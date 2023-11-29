@@ -10,6 +10,8 @@ import {
   Put,
   Query,
   Delete,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -24,11 +26,14 @@ import {
   PostClientDto,
   GetClientDto,
   PutClientDto,
+  ConfirmClientDTO,
 } from 'src/dto/client.dto';
 import { SessionGuard } from '../../auth/session.guard';
 import { BaseResponse } from 'src/utils/response';
 import { text } from 'src/constant/text';
 import { PagingResponse } from 'src/utils/dto';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { defaultStorage } from 'src/config/uploadStorage';
 
 @ApiTags('client')
 @Controller('api/client')
@@ -52,13 +57,6 @@ export class ClientController {
           phoneNumber: '0172121212',
           email: 'client@client.com',
           website: 'client.com',
-          address: '',
-          province: '',
-          city: '',
-          district: '',
-          sub_district: '',
-          postal_code: '',
-          coordinates: [10, 10],
         } as PostClientDto,
       },
     },
@@ -89,13 +87,6 @@ export class ClientController {
           phoneNumber: '0172121212',
           email: 'client@client.com',
           website: 'client.com',
-          address: '',
-          province: '',
-          city: '',
-          district: '',
-          sub_district: '',
-          postal_code: '',
-          coordinates: [10, 10],
         } as PutClientDto,
       },
     },
@@ -150,5 +141,39 @@ export class ClientController {
   async detail(@Param('id') id: string): Promise<BaseResponse<ClientDto>> {
     const result = await this.clientService.findOneById(id);
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'import new client' })
+  @ApiResponse({ type: BaseResponse<PostClientDto[]>, status: 200 })
+  @UseInterceptors(
+    FileInterceptor('file', { storage: defaultStorage('client') }),
+  )
+  @UsePipes(ValidationPipe)
+  @Post('import')
+  async importClient(
+    @UploadedFile() file?: Express.Multer.File,
+  ): Promise<BaseResponse<PostClientDto[]>> {
+    const result = await this.clientService.import(file.path);
+
+    return new BaseResponse<PostClientDto[]>(
+      200,
+      text.RESPONSE_SUCCESS,
+      result,
+    );
+  }
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'import new client' })
+  @ApiResponse({ type: BaseResponse<ClientDto[]>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Post('confirm')
+  async confirmImportClient(
+    @Body() body: ConfirmClientDTO[],
+  ): Promise<BaseResponse<ClientDto[]>> {
+    const result = await this.clientService.confirmImport(body);
+
+    return new BaseResponse<ClientDto[]>(200, text.RESPONSE_SUCCESS, result);
   }
 }

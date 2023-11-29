@@ -46,7 +46,7 @@ export class ClientContactController {
         value: {
           name: 'ClientContact 001',
           division: 'purchasing',
-          phone_number: '0172121212',
+          phoneNumber: '0172121212',
           email: 'client@client.com',
         } as PostClientContactDto,
       },
