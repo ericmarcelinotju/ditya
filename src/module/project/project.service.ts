@@ -66,7 +66,7 @@ export class ProjectService {
 
     const today = new Date();
     const expiredAt = new Date();
-    const code = (today.getFullYear() % 100) + today.getMonth();
+    const code = (today.getFullYear() % 100) + '' + (today.getMonth() + 1);
 
     const list = await this.projectRepository.findOne({
       where: {
@@ -80,6 +80,7 @@ export class ProjectService {
     if (list != null) {
       if (!Number.isNaN(list.code)) {
         number = +list.code % 1000;
+        number++;
       }
     }
     const padedNumber = number.toString().padStart(4, '0');

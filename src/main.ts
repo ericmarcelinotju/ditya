@@ -8,7 +8,11 @@ import ResponseInterceptor from './interceptor/response.interceptor';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.enableCors({
-    origin: ['http://localhost:3000', 'http://localhost:9099'],
+    origin: [
+      'http://localhost:3000',
+      'http://localhost:9099',
+      'http://149.129.239.235',
+    ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTION'],
     allowedHeaders: ['Origin', 'Authorization', 'Content-Type', 'X-XSRF-Token'],
