@@ -78,7 +78,7 @@ export class PostProductCategoryDto extends BaseDto {
 
   @IsOptional()
   @ApiProperty({ description: 'Product subtotal' })
-  subtotal: Decimal;
+  subTotal: Decimal;
 
   @IsOptional()
   @ApiProperty({ description: 'Product cogs' })

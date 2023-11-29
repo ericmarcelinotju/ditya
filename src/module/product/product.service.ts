@@ -66,7 +66,9 @@ export class ProductService {
       }
     }
     entity.variants = variants;
-    entity.code = code;
+    if (!dto.code) {
+      entity.code = code;
+    }
     await this.productTierRepository.save(entity.tiers);
     await this.productRepository.save(entity);
     return await this.findOneById(entity.id);
@@ -127,7 +129,7 @@ export class ProductService {
     const tiers = [];
     dto.tiers.forEach((tier) => {
       const productTier = new ProductTierEntity();
-      productTier.discRate = tier.discRate;
+      productTier.discRate = new Decimal(tier.discRate);
       productTier.moq = tier.moq;
       productTier.name = tier.name;
       productTier.price = new Decimal(tier.price);
@@ -296,7 +298,7 @@ export class ProductService {
       if (productDto.error) continue;
 
       const productEntity = dto2entity(productDto);
-      productEntity.code = productDto.productCode;
+      productEntity.code = productDto.code;
       products.push(productEntity);
       if (productEntity.tiers)
         this.productTierRepository.save(productEntity.tiers);

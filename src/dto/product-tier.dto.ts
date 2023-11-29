@@ -65,7 +65,7 @@ export class ProductTierDto extends BaseDto {
     this.type = entity.type;
     this.moq = entity.moq;
     this.discRateDisplay = `${entity.discRate}%`;
-    this.discRate = entity.discRate;
+    this.discRate = entity.discRate.toNumber();
     this.priceDisplay = formatCurrency(entity.price);
     this.price = entity.price.toNumber();
 

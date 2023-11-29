@@ -14,11 +14,12 @@ import { ProductCategoryEntity } from './product-category.entity';
 import { VariantEntity } from './variant.entity';
 import { ProductTierEntity } from './product-tier.entity';
 import { DecimalTransformer } from './helper/decimal.transformer';
+import { ProductSource } from 'src/constant/enum';
 
 @Entity({ name: 'product' })
 export class ProductEntity extends BaseEntity {
-  @Column({ default: 'LOCAL' })
-  source: string;
+  @Column({ default: ProductSource.LOCAL })
+  source: ProductSource;
 
   @Column({ unique: true })
   code: string;
@@ -42,7 +43,7 @@ export class ProductEntity extends BaseEntity {
   sku?: string;
 
   @Column({ nullable: true })
-  no?: number;
+  no?: string;
 
   @Column({
     name: 'unit_code',

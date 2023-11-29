@@ -74,7 +74,7 @@ export class ProductCategoryService {
         if (dto.pph22) productEntity.pph22 = dto.pph22;
         if (dto.repack) productEntity.repack = dto.repack;
         if (dto.others) productEntity.others = dto.others;
-        if (dto.subtotal) productEntity.subTotal = dto.subtotal;
+        if (dto.subTotal) productEntity.subTotal = dto.subTotal;
         if (dto.cogs) productEntity.cogs = dto.cogs;
         if (dto.sellPrice) productEntity.sellPrice = dto.sellPrice;
         if (dto.publishPrice) productEntity.publishPrice = dto.publishPrice;
@@ -82,7 +82,7 @@ export class ProductCategoryService {
           const tiers = [];
           dto.tiers.forEach((tier) => {
             const productTier = new ProductTierEntity();
-            productTier.discRate = tier.discRate;
+            productTier.discRate = new Decimal(tier.discRate);
             productTier.moq = tier.moq;
             productTier.name = tier.name;
             productTier.price = new Decimal(tier.price);

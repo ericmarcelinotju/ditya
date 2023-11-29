@@ -25,7 +25,7 @@ export class ProductTierEntity extends BaseEntity {
     transformer: new DecimalTransformer(),
     name: 'disc_rate',
   })
-  discRate: number;
+  discRate: Decimal;
 
   @Column('decimal', currencyOptions)
   price: Decimal;

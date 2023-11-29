@@ -13,11 +13,14 @@ import {
 } from 'typeorm';
 import { text } from 'src/constant/text';
 import { BaseResponse } from 'src/utils/response';
+import { config } from 'src/config';
 
 @Catch()
 export default class AllExceptionFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
-    console.error(exception);
+    if (config.env === 'dev') {
+      console.error(exception);
+    }
 
     const ctx = host.switchToHttp();
     const response = ctx.getResponse();
@@ -38,6 +41,10 @@ export default class AllExceptionFilter implements ExceptionFilter {
     ) {
       httpStatus = HttpStatus.UNPROCESSABLE_ENTITY;
       errMessage = exception.message;
+
+      if ((exception as any).detail !== undefined) {
+        errMessage = (exception as any).detail;
+      }
     } else if (exception instanceof EntityNotFoundError) {
       httpStatus = HttpStatus.NOT_FOUND;
       errMessage = 'Record not found';
