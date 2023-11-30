@@ -8,10 +8,16 @@ import { UserEntity } from 'src/model/user.entity';
 import { UserController } from './user.controller';
 import { UserService } from './user.service';
 import { PermissionEntity } from 'src/model/permission.entity';
+import { DivisionEntity } from 'src/model/division.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([UserEntity, RoleEntity, PermissionEntity]),
+    TypeOrmModule.forFeature([
+      UserEntity,
+      RoleEntity,
+      DivisionEntity,
+      PermissionEntity,
+    ]),
     MulterModule.registerAsync({
       useFactory: async (configService: ConfigService) => ({
         dest: join(configService.get('MEDIA_PATH'), 'user'),
