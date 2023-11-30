@@ -4,18 +4,26 @@ import { Repository } from 'typeorm';
 import { UserEntity } from 'src/model/user.entity';
 import { getConditionsFromPagingRequest, PagingResponse } from 'src/utils/dto';
 import {
+  ConfirmUserDTO,
   dto2entity,
   GetUserDto,
   PostUserDto,
   PutUserDto,
   UserDto,
 } from 'src/dto/user.dto';
+import { Workbook } from 'exceljs';
+import { RoleEntity } from 'src/model/role.entity';
+import { DivisionEntity } from 'src/model/division.entity';
 
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(UserEntity)
     private userRepository: Repository<UserEntity>,
+    @InjectRepository(RoleEntity)
+    private roleRepository: Repository<RoleEntity>,
+    @InjectRepository(DivisionEntity)
+    private divisionRepository: Repository<DivisionEntity>,
   ) {}
 
   async findOneById(id: string): Promise<UserDto> {
@@ -85,5 +93,64 @@ export class UserService {
 
     await this.userRepository.update(id, entity);
     return await this.findOneById(id);
+  }
+
+  async import(filePath: string): Promise<PostUserDto[]> {
+    const workbook = new Workbook();
+    await workbook.xlsx.readFile(filePath);
+
+    const worksheet = workbook.worksheets[0];
+
+    const postUserDtos = [];
+
+    for (let i = 1; i <= worksheet.actualRowCount; i++) {
+      const rowNumber = i;
+      const row = worksheet.getRow(i);
+      if (rowNumber === 1) {
+        continue;
+      }
+      const error = [];
+      const user = await this.userRepository.findOneBy({
+        username: row.getCell(2).value.toString(),
+      });
+      if (user != null) error.push('Duplicate username');
+
+      const role = await this.roleRepository.findOneBy({
+        code: row.getCell(7).value.toString(),
+      });
+      if (role == null) error.push('Role Not Found');
+
+      const division = await this.divisionRepository.findOneBy({
+        code: row.getCell(8).value.toString(),
+      });
+      if (division == null) error.push('Division Not Found');
+
+      const newUser = {
+        error: error,
+        username: row.getCell(2).value,
+        email: row.getCell(3).value,
+        phone: row.getCell(4).value,
+        firstName: row.getCell(5).value,
+        lastName: row.getCell(6).value,
+        roleId: role != null ? role.id : null,
+        divisionId: division != null ? division.id : null,
+        password: row.getCell(9).value,
+      };
+
+      postUserDtos.push(newUser);
+    }
+    return postUserDtos;
+  }
+
+  async confirmImport(dtos: ConfirmUserDTO[]): Promise<UserDto[]> {
+    const userDtos = [];
+    for (let i = 0; i < dtos.length; i++) {
+      const dto = dtos[i];
+      const entity = await dto2entity(dto);
+      await this.userRepository.save(entity);
+      userDtos.push(new UserDto(entity));
+    }
+
+    return userDtos;
   }
 }

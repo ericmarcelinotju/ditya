@@ -28,7 +28,13 @@ import { text } from 'src/constant/text';
 import { SessionGuard } from 'src/auth/session.guard';
 import { PagingResponse } from 'src/utils/dto';
 import { BaseResponse } from 'src/utils/response';
-import { UserDto, PostUserDto, GetUserDto, PutUserDto } from 'src/dto/user.dto';
+import {
+  UserDto,
+  PostUserDto,
+  GetUserDto,
+  PutUserDto,
+  ConfirmUserDTO,
+} from 'src/dto/user.dto';
 import { UserService } from './user.service';
 import { Request } from 'express';
 import { defaultStorage } from 'src/config/uploadStorage';
@@ -194,5 +200,37 @@ export class UserController {
   async detail(@Param('id') id: string): Promise<BaseResponse<UserDto>> {
     const result = await this.userService.findOneById(id);
     return new BaseResponse(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Creates new user' })
+  @ApiConsumes('multipart/form-data')
+  @ApiResponse({ type: BaseResponse<PostUserDto[]>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @UseInterceptors(FileInterceptor('file', { storage: defaultStorage('user') }))
+  @Post('/import')
+  async importUser(
+    @UploadedFile()
+    file?: Express.Multer.File,
+  ): Promise<BaseResponse<PostUserDto[]>> {
+    const result = await this.userService.import(file.path);
+
+    return new BaseResponse<PostUserDto[]>(200, text.RESPONSE_SUCCESS, result);
+  }
+
+  @UseGuards(SessionGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Confirm Import new user' })
+  @ApiConsumes('multipart/form-data')
+  @ApiResponse({ type: BaseResponse<UserDto[]>, status: 200 })
+  @UsePipes(ValidationPipe)
+  @Post('/confirm')
+  async confirmImport(
+    @Body() dtos: ConfirmUserDTO[],
+  ): Promise<BaseResponse<UserDto[]>> {
+    const result = await this.userService.confirmImport(dtos);
+
+    return new BaseResponse<UserDto[]>(200, text.RESPONSE_SUCCESS, result);
   }
 }
