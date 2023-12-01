@@ -175,7 +175,7 @@ export class ProductService {
       if (rowNumber === 1 || rowNumber === 2 || rowNumber === 3) {
         continue;
       }
-      let error;
+      const error = [];
       const variantsResult = [];
       let variantCode = '';
       const variants = [];
@@ -199,7 +199,7 @@ export class ProductService {
         code: productCode,
       });
       if (product) {
-        error = 'Product Duplicate';
+        error.push('Product Duplicate');
       }
 
       const newProduct = {

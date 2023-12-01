@@ -97,11 +97,11 @@ export class ClientService {
       if (rowNumber === 1) {
         continue;
       }
-      let error;
+      const error = [];
       const client = await this.clientRepository.findOneBy({
         code: row.getCell(2).value.toString(),
       });
-      if (client != null) error = 'Duplicate client code';
+      if (client != null) error.push('Duplicate client code');
 
       const coordinateString = row.getCell(16).value;
       const coordinateNumber = [];
