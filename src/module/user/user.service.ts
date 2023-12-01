@@ -115,6 +115,11 @@ export class UserService {
       });
       if (user != null) error.push('Duplicate username');
 
+      const phone = await this.userRepository.findOneBy({
+        phone: row.getCell(4).value.toString(),
+      });
+      if (phone != null) error.push('Duplicate phone');
+
       const role = await this.roleRepository.findOneBy({
         code: row.getCell(7).value.toString(),
       });
@@ -148,8 +153,13 @@ export class UserService {
     const userDtos = [];
     for (let i = 0; i < dtos.length; i++) {
       const dto = dtos[i];
+      if (dto.error.length > 0) continue;
       const entity = await dto2entity(dto);
-      await this.userRepository.save(entity);
+      try {
+        await this.userRepository.save(entity);
+      } catch (err) {
+        return err.detail;
+      }
       userDtos.push(new UserDto(entity));
     }
 

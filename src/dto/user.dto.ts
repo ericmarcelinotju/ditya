@@ -213,7 +213,6 @@ export const dto2entity = async (
     const hashedPassword = await bcrypt(dto.password, 10);
     entity.password = hashedPassword;
   }
-  console.log(dto);
   if (dto.roleId) {
     entity.role = new RoleEntity();
     entity.role.id = dto.roleId;
