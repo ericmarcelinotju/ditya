@@ -11,7 +11,7 @@ import {
   PutUserDto,
   UserDto,
 } from 'src/dto/user.dto';
-import { Workbook } from 'exceljs';
+import { CellValue, Workbook } from 'exceljs';
 import { RoleEntity } from 'src/model/role.entity';
 import { DivisionEntity } from 'src/model/division.entity';
 
@@ -128,7 +128,7 @@ export class UserService {
       const newUser = {
         error: error,
         username: row.getCell(2).value,
-        email: row.getCell(3).value,
+        email: this.getValue(row.getCell(3).value),
         phone: row.getCell(4).value,
         firstName: row.getCell(5).value,
         lastName: row.getCell(6).value,
@@ -154,5 +154,13 @@ export class UserService {
     }
 
     return userDtos;
+  }
+
+  getValue(value: CellValue): any {
+    if (value == null) return null;
+    if (value['result'] === undefined && value['text'] === undefined)
+      return value;
+    if (value['result']) return value['result'];
+    return value['text'];
   }
 }
