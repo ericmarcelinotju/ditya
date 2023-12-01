@@ -37,6 +37,10 @@ export class PostClientAddressDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Company default address coordinates' })
   coordinates: number[];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Contact email' })
+  isDefault: boolean;
 }
 
 export class PutClientAddressDto extends BaseDto {
@@ -75,6 +79,10 @@ export class PutClientAddressDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Company default address coordinates' })
   coordinates: number[];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Contact email' })
+  isDefault: boolean;
 }
 
 export class GetClientAddressDto extends PagingRequest {

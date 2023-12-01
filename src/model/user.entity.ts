@@ -26,11 +26,11 @@ export class UserEntity extends BaseEntity {
   @Column({ nullable: true })
   avatar?: string;
 
-  @ManyToOne(() => RoleEntity)
+  @ManyToOne(() => RoleEntity, { cascade: true })
   @JoinColumn()
   role: RoleEntity;
 
-  @ManyToOne(() => DivisionEntity, { nullable: true })
+  @ManyToOne(() => DivisionEntity, { nullable: true, cascade: true })
   @JoinColumn()
   division?: DivisionEntity;
 }

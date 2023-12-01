@@ -21,7 +21,7 @@ export class PostClientContactDto extends BaseDto {
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Contact phone number' })
-  phone_number: string;
+  phoneNumber: string;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Contact email' })

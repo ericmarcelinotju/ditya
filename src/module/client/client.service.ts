@@ -9,13 +9,21 @@ import {
   PostClientDto,
   PutClientDto,
   ClientDto,
+  ConfirmClientDTO,
 } from 'src/dto/client.dto';
+import { CellValue, Workbook } from 'exceljs';
+import { ClientAddressEntity } from 'src/model/client-address.entity';
+import { ClientContactEntity } from 'src/model/client-contact.entity';
 
 @Injectable()
 export class ClientService {
   constructor(
     @InjectRepository(ClientEntity)
     private clientRepository: Repository<ClientEntity>,
+    @InjectRepository(ClientContactEntity)
+    private clientContactRepository: Repository<ClientContactEntity>,
+    @InjectRepository(ClientAddressEntity)
+    private clientAddressRepository: Repository<ClientAddressEntity>,
   ) {}
 
   async findOneById(id: string): Promise<ClientDto> {
@@ -73,5 +81,97 @@ export class ClientService {
 
     await this.clientRepository.update(id, entity);
     return await this.findOneById(id);
+  }
+
+  async import(filePath: string): Promise<PostClientDto[]> {
+    const workbook = new Workbook();
+    await workbook.xlsx.readFile(filePath);
+
+    const worksheet = workbook.worksheets[0];
+
+    const postClientDtos = [];
+
+    for (let i = 1; i <= worksheet.actualRowCount; i++) {
+      const rowNumber = i;
+      const row = worksheet.getRow(i);
+      if (rowNumber === 1) {
+        continue;
+      }
+      const error = [];
+      const client = await this.clientRepository.findOneBy({
+        code: row.getCell(2).value.toString(),
+      });
+      if (client != null) error.push('Duplicate client code');
+
+      const coordinateString = row.getCell(16).value;
+      const coordinateNumber = [];
+      if (coordinateString) {
+        const coordinates = coordinateString.toString().split(',');
+        for (let j = 0; j < coordinates.length; j++) {
+          coordinateNumber.push(Number(coordinates[j]));
+        }
+      }
+
+      const newClient = {
+        error: error,
+        code: row.getCell(2).value,
+        name: row.getCell(3).value,
+        companyType: row.getCell(4).value,
+        purchaseType: row.getCell(5).value,
+        credit: this.getValue(row.getCell(6).value),
+        phoneNumber: row.getCell(7).value,
+        email: row.getCell(8).value,
+        website: this.getValue(row.getCell(9).value),
+        address: {
+          name: 'default',
+          address: row.getCell(10).value,
+          province: row.getCell(11).value,
+          city: row.getCell(12).value,
+          district: row.getCell(13).value,
+          subDistrict: row.getCell(14).value,
+          postalCode: row.getCell(15).value,
+          coordinates: coordinateNumber,
+          isDefault: true,
+        },
+        contact: {
+          name: row.getCell(17).value,
+          division: row.getCell(18).value,
+          phoneNumber: row.getCell(19).value,
+          email: row.getCell(20).value,
+        },
+      };
+
+      postClientDtos.push(newClient);
+    }
+
+    // worksheet.eachRow(async (row, rowNumber) => {
+
+    // });
+
+    // await this.productRepository.manager.transaction(async (tx) => {
+    //   // execute queries using transactionalEntityManager
+    // });
+    return postClientDtos;
+  }
+
+  async confirmImport(dto: ConfirmClientDTO[]): Promise<ClientDto[]> {
+    for (let i = 0; i < dto.length; i++) {
+      const clientDto = dto[i];
+      if (clientDto.error) continue;
+
+      const clientEntity = await dto2entity(clientDto);
+      console.log(clientEntity);
+      this.clientRepository.save(clientEntity);
+    }
+
+    return null;
+  }
+
+  getValue(value: CellValue): any {
+    if (value == null) return null;
+    if (value['result'] === undefined && value['text'] === undefined)
+      return value;
+    if (value['result']) return value['result'];
+    return value['text'];
   }
 }

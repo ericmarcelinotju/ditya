@@ -107,6 +107,46 @@ export class PutUserDto extends BaseDto {
   divisionId?: string;
 }
 
+export class ConfirmUserDTO extends BaseDto {
+  @IsOptional()
+  @ApiProperty({ description: 'Company code' })
+  error: string[];
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Your user name' })
+  username: string;
+
+  @IsNotEmpty()
+  @IsEmail()
+  @ApiProperty({ description: 'Your email' })
+  email: string;
+
+  @IsOptional()
+  @IsPhoneNumber('ID')
+  @ApiProperty({ description: 'Your user phone number' })
+  phone?: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Your password' })
+  password: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'User first name' })
+  firstName?: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'User last name' })
+  lastName?: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'User role' })
+  roleId: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'User division' })
+  divisionId?: string;
+}
+
 export class GetUserDto extends PagingRequest {
   @IsOptional()
   @ApiProperty({ description: 'User division' })
@@ -173,7 +213,6 @@ export const dto2entity = async (
     const hashedPassword = await bcrypt(dto.password, 10);
     entity.password = hashedPassword;
   }
-
   if (dto.roleId) {
     entity.role = new RoleEntity();
     entity.role.id = dto.roleId;
