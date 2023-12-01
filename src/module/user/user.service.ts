@@ -133,7 +133,9 @@ export class UserService {
         firstName: row.getCell(5).value,
         lastName: row.getCell(6).value,
         roleId: role != null ? role.id : null,
+        role: role != null ? role.code : null,
         divisionId: division != null ? division.id : null,
+        division: division != null ? division.code : null,
         password: row.getCell(9).value,
       };
 
