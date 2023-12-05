@@ -206,7 +206,7 @@ export class ProductService {
 
       const newProduct = {
         error: error,
-        productCode: productCode,
+        code: productCode,
         name: row.getCell(2).value,
         description: row.getCell(3).value,
         sku: row.getCell(4).value,
@@ -295,7 +295,7 @@ export class ProductService {
     const products = [];
     for (let i = 0; i < dto.length; i++) {
       const productDto = dto[i];
-      if (productDto.error) continue;
+      if (productDto.error.length > 0) continue;
 
       const productEntity = dto2entity(productDto);
       productEntity.code = productDto.code;
