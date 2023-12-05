@@ -232,6 +232,7 @@ export class ProductService {
         publishPrice: this.getValue(row.getCell(24).value),
         variants: variantsResult,
         categoryId: categoryEntity.id,
+        categoryName: categoryEntity.name,
         tiers: [
           {
             name: 'tier 1',
