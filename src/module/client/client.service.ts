@@ -157,7 +157,7 @@ export class ClientService {
   async confirmImport(dto: ConfirmClientDTO[]): Promise<ClientDto[]> {
     for (let i = 0; i < dto.length; i++) {
       const clientDto = dto[i];
-      if (clientDto.error) continue;
+      if (clientDto.error.length > 0) continue;
 
       const clientEntity = await dto2entity(clientDto);
       console.log(clientEntity);
