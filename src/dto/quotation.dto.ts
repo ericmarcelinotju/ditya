@@ -77,9 +77,9 @@ export class QuotationDto extends BaseDto {
     this.id = entity.id;
     this.code = entity.code;
     this.dateFrom = entity.dateFrom;
-    this.dateFromFormat = dateUtils.toString(entity.dateFrom);
+    this.dateFromDisplay = dateUtils.toString(entity.dateFrom);
     this.dateTo = entity.dateTo;
-    this.dateToFormat = dateUtils.toString(entity.dateTo);
+    this.dateToDisplay = dateUtils.toString(entity.dateTo);
 
     if (entity.project) {
       this.projectId = entity.project.id;
@@ -110,9 +110,9 @@ export class QuotationDto extends BaseDto {
   @Expose() id: string;
   @Expose() code: string;
   @Expose() dateFrom: Date;
-  @Expose() dateFromFormat: string;
+  @Expose() dateFromDisplay: string;
   @Expose() dateTo: Date;
-  @Expose() dateToFormat: string;
+  @Expose() dateToDisplay: string;
   @Expose() projectId: string;
   @Expose() project: ProjectDto;
 
