@@ -16,7 +16,6 @@ import { ProductEntity } from 'src/model/product.entity';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import { UserDto } from './user.dto';
 import { QuotationStatus } from 'src/constant/enum';
-import { quotations } from 'src/database/seeders/quotation/data';
 
 export class PostQuotationDto extends BaseDto {
   @IsNotEmpty()
@@ -77,8 +76,10 @@ export class QuotationDto extends BaseDto {
 
     this.id = entity.id;
     this.code = entity.code;
-    this.dateFrom = dateUtils.toString(entity.dateFrom);
-    this.dateTo = dateUtils.toString(entity.dateTo);
+    this.dateFrom = entity.dateFrom;
+    this.dateFromFormat = dateUtils.toString(entity.dateFrom);
+    this.dateTo = entity.dateTo;
+    this.dateToFormat = dateUtils.toString(entity.dateTo);
 
     if (entity.project) {
       this.projectId = entity.project.id;
@@ -100,14 +101,18 @@ export class QuotationDto extends BaseDto {
     }
     this.approvalAttachment = entity.approvalAttachment;
 
+    this.revision = entity.revision;
+
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
   }
 
   @Expose() id: string;
   @Expose() code: string;
-  @Expose() dateFrom: string;
-  @Expose() dateTo: string;
+  @Expose() dateFrom: Date;
+  @Expose() dateFromFormat: string;
+  @Expose() dateTo: Date;
+  @Expose() dateToFormat: string;
   @Expose() projectId: string;
   @Expose() project: ProjectDto;
 
@@ -117,6 +122,8 @@ export class QuotationDto extends BaseDto {
 
   @Expose() approvedBy?: UserDto;
   @Expose() approvalAttachment?: string;
+
+  @Expose() revision: number;
 
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
