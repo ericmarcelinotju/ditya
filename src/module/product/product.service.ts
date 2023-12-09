@@ -86,7 +86,7 @@ export class ProductService {
       order: {
         [orderField]: orderSort,
       },
-      withDeleted: true,
+      withDeleted: false,
       relations: ['category', 'variants', 'tiers'],
       skip: offset,
       take: limit,
