@@ -225,7 +225,9 @@ export const dto2entity = (
   entity.status = dto.status;
   entity.source = dto.source;
   entity.expiredAt = dto.expiredAt;
-  entity.estimate = new Decimal(dto.estimate);
+  if (dto.estimate) {
+    entity.estimate = new Decimal(dto.estimate);
+  }
   entity.priority = dto.priority;
 
   entity.client = new ClientEntity();

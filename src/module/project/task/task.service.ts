@@ -32,8 +32,8 @@ export class ProjectTaskService {
   async create(dto: PostProjectTaskDto): Promise<ProjectTaskDto> {
     const entity = await dto2entity(dto);
 
-    await this.projectTaskRepository.save(entity);
-    return new ProjectTaskDto(entity);
+    const res = await this.projectTaskRepository.save(entity);
+    return this.findOneById(res.id);
   }
 
   async read(dto: GetProjectTaskDto): Promise<PagingResponse<ProjectTaskDto>> {
