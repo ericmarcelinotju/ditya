@@ -160,7 +160,6 @@ export class ClientService {
       if (clientDto.error.length > 0) continue;
 
       const clientEntity = await dto2entity(clientDto);
-      console.log(clientEntity);
       this.clientRepository.save(clientEntity);
     }
 

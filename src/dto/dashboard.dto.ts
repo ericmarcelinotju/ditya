@@ -1,6 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose } from 'class-transformer';
-import { ProjectEntity } from 'src/model/project.entity';
 import { BaseDto, PagingRequest } from 'src/utils/dto';
 import { ProjectDto } from './project.dto';
 import { IsOptional } from 'class-validator';
@@ -19,6 +18,7 @@ export class DashboardDto extends BaseDto {
   @Expose() lostProject: number;
   @Expose() projectByStatus: ProjectByStatusDto[];
   @Expose() projectBySource: ProjectBySourceDto[];
+  @Expose() quotationByStatus: QuotationByStatusDto[];
   @Expose() almostDueProject: number;
   @Expose() projects: ProjectDto[];
 }
@@ -34,4 +34,10 @@ export class ProjectBySourceDto extends BaseDto {
   @Expose() status: string;
   @Expose() source: string;
   @Expose() projectStatus: ProjectByStatusDto[];
+}
+
+@Exclude()
+export class QuotationByStatusDto extends BaseDto {
+  @Expose() count: number;
+  @Expose() status: string;
 }

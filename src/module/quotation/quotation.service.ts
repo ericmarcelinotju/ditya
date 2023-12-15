@@ -12,6 +12,7 @@ import {
 } from 'src/dto/quotation.dto';
 import { UserDto } from 'src/dto/user.dto';
 import { QuotationStatus } from 'src/constant/enum';
+import { UserEntity } from 'src/model/user.entity';
 
 @Injectable()
 export class QuotationService {
@@ -25,6 +26,7 @@ export class QuotationService {
       where: { id },
       relations: [
         'project',
+        'createdBy',
         'approvedBy',
         'quotationProducts',
         'quotationProducts.product',
@@ -41,8 +43,11 @@ export class QuotationService {
     await this.quotationRepository.softDelete(id);
   }
 
-  async create(dto: PostQuotationDto): Promise<void> {
+  async create(dto: PostQuotationDto, user: UserDto): Promise<void> {
     const entity = dto2entity(dto);
+
+    entity.createdBy = new UserEntity();
+    entity.createdBy.id = user.id;
 
     await this.quotationRepository.save(entity);
     return;
@@ -65,6 +70,7 @@ export class QuotationService {
       withDeleted: dto.isShowDeleted,
       relations: [
         'project',
+        'createdBy',
         'approvedBy',
         'quotationProducts',
         'quotationProducts.product',

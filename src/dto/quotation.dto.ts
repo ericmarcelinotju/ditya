@@ -15,12 +15,17 @@ import { QuotationProductEntity } from 'src/model/quotation-product.entity';
 import { ProductEntity } from 'src/model/product.entity';
 import { ProductTierEntity } from 'src/model/product-tier.entity';
 import { UserDto } from './user.dto';
-import { QuotationStatus } from 'src/constant/enum';
+import { QuotationStatus, QuotationType } from 'src/constant/enum';
+import Decimal from 'decimal.js';
 
 export class PostQuotationDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Quotation Code' })
   code: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Quotation type' })
+  type: QuotationType;
 
   @IsNotEmpty()
   @ApiProperty({ description: 'Quotation active date range from' })
@@ -37,12 +42,24 @@ export class PostQuotationDto extends BaseDto {
   @IsNotEmpty()
   @ApiProperty({ description: 'Quotation products' })
   quotationProducts: PostQuotationProductDto[];
+
+  @IsOptional()
+  @ApiProperty({
+    type: 'string',
+    format: 'binary',
+    description: 'Quotation attachment',
+  })
+  attachment?: string;
 }
 
 export class PutQuotationDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Quotation Code' })
   code: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Quotation type' })
+  type: QuotationType;
 
   @IsOptional()
   @ApiProperty({ description: 'Quotation active date range from' })
@@ -59,6 +76,14 @@ export class PutQuotationDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Quotation products' })
   quotationProducts: PutQuotationProductDto[];
+
+  @IsOptional()
+  @ApiProperty({
+    type: 'string',
+    format: 'binary',
+    description: 'Quotation attachment',
+  })
+  attachment?: string;
 }
 
 export class GetQuotationDto extends PagingRequest {
@@ -76,10 +101,12 @@ export class QuotationDto extends BaseDto {
 
     this.id = entity.id;
     this.code = entity.code;
+    this.type = entity.type;
     this.dateFrom = entity.dateFrom;
     this.dateFromDisplay = dateUtils.toString(entity.dateFrom);
     this.dateTo = entity.dateTo;
     this.dateToDisplay = dateUtils.toString(entity.dateTo);
+    this.attachment = entity.attachment;
 
     if (entity.project) {
       this.projectId = entity.project.id;
@@ -99,6 +126,9 @@ export class QuotationDto extends BaseDto {
     if (entity.approvedBy) {
       this.approvedBy = new UserDto(entity.approvedBy);
     }
+    if (entity.createdBy) {
+      this.createdBy = new UserDto(entity.createdBy);
+    }
     this.approvalAttachment = entity.approvalAttachment;
 
     this.revision = entity.revision;
@@ -109,17 +139,20 @@ export class QuotationDto extends BaseDto {
 
   @Expose() id: string;
   @Expose() code: string;
+  @Expose() type: string;
   @Expose() dateFrom: Date;
   @Expose() dateFromDisplay: string;
   @Expose() dateTo: Date;
   @Expose() dateToDisplay: string;
   @Expose() projectId: string;
   @Expose() project: ProjectDto;
+  @Expose() attachment?: string;
 
   @Expose() quotationProducts: QuotationProductDto[];
 
   @Expose() status: QuotationStatus;
 
+  @Expose() createdBy?: UserDto;
   @Expose() approvedBy?: UserDto;
   @Expose() approvalAttachment?: string;
 
@@ -134,24 +167,30 @@ export const dto2entity = (
 ): QuotationEntity => {
   const entity = new QuotationEntity();
   entity.code = dto.code;
+  entity.type = dto.type;
   entity.dateFrom = dateUtils.toDate(dto.dateFrom);
   entity.dateTo = dateUtils.toDate(dto.dateTo);
+  entity.attachment = dto.attachment;
 
   entity.project = new ProjectEntity();
   entity.project.id = dto.projectId;
-  console.log(entity);
 
   const quotationProducts = [];
   if (dto.quotationProducts) {
     for (let i = 0; i < dto.quotationProducts.length; i++) {
+      const quotationProductJson = JSON.parse(
+        dto.quotationProducts[i] as unknown as string,
+      );
+
       const quotationProduct = new QuotationProductEntity();
       quotationProduct.product = new ProductEntity();
-      quotationProduct.product.id = dto.quotationProducts[i].productId;
+      quotationProduct.product.id = quotationProductJson.productId;
 
       quotationProduct.tier = new ProductTierEntity();
-      quotationProduct.tier.id = dto.quotationProducts[i].tierId;
+      quotationProduct.tier.id = quotationProductJson.tierId;
 
-      quotationProduct.quantity = dto.quotationProducts[i].quantity;
+      quotationProduct.quantity = quotationProductJson.quantity;
+      quotationProduct.price = new Decimal(quotationProductJson.price);
       quotationProducts.push(quotationProduct);
     }
   }

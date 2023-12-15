@@ -17,6 +17,7 @@ import { UserEntity } from 'src/model/user.entity';
 import { ClientEntity } from 'src/model/client.entity';
 import { ContractEntity } from 'src/model/contract.entity';
 import { ProjectTaskEntity } from 'src/model/project-task.entity';
+import Decimal from 'decimal.js';
 
 /**
  * Service dealing with quotation based operations.
@@ -92,6 +93,9 @@ export class QuotationSeederService {
               });
               quotationProductEntity.product = product;
               quotationProductEntity.tier = productTier;
+              quotationProductEntity.price = new Decimal(
+                quotationProduct.price,
+              );
               quotationProductEntity.quantity = quotationProduct.quantity;
 
               return quotationProductEntity;

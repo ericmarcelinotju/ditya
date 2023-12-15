@@ -20,6 +20,7 @@ import {
 import {
   ApiBearerAuth,
   ApiBody,
+  ApiConsumes,
   ApiOperation,
   ApiResponse,
   ApiTags,
@@ -65,12 +66,31 @@ export class QuotationController {
     },
   })
   @ApiResponse({ type: BaseResponse<void>, status: 200 })
+  @ApiConsumes('multipart/form-data')
   @UsePipes(ValidationPipe)
+  @UseInterceptors(
+    FileInterceptor('attachment', { storage: defaultStorage('quotation') }),
+  )
   @Post()
-  async post(@Body() body: PostQuotationDto): Promise<BaseResponse<void>> {
-    await this.quotationService.create(body);
+  async post(
+    @Req() req: Request,
+    @Body() body: PostQuotationDto,
+    @UploadedFile() attachment?: Express.Multer.File,
+  ): Promise<BaseResponse<void>> {
+    try {
+      if (attachment) {
+        body.attachment = attachment.path;
+      }
+      const user = getUser(req);
+      await this.quotationService.create(body, user);
 
-    return new BaseResponse<void>(200, text.RESPONSE_SUCCESS, null);
+      return new BaseResponse<void>(200, text.RESPONSE_SUCCESS, null);
+    } catch (err) {
+      if (attachment) {
+        unlinkSync(attachment.path);
+      }
+      throw err;
+    }
   }
 
   @UseGuards(SessionGuard)
@@ -92,15 +112,42 @@ export class QuotationController {
     },
   })
   @ApiResponse({ type: BaseResponse<void>, status: 200 })
+  @ApiConsumes('multipart/form-data')
   @UsePipes(ValidationPipe)
+  @UseInterceptors(
+    FileInterceptor('attachment', { storage: defaultStorage('quotation') }),
+  )
   @Put('/:id')
   async put(
     @Param('id') id: string,
     @Body() body: PutQuotationDto,
+    @UploadedFile() attachment?: Express.Multer.File,
   ): Promise<BaseResponse<void>> {
-    await this.quotationService.update(id, body);
+    let oldQuotation: QuotationDto;
 
-    return new BaseResponse<void>(200, text.RESPONSE_SUCCESS, null);
+    try {
+      oldQuotation = await this.quotationService.findOneById(id);
+
+      if (attachment) {
+        body.attachment = attachment.path;
+      }
+      await this.quotationService.update(id, body);
+
+      if (
+        attachment &&
+        oldQuotation.attachment &&
+        oldQuotation.attachment.length > 0
+      ) {
+        unlinkSync(oldQuotation.attachment);
+      }
+
+      return new BaseResponse<void>(200, text.RESPONSE_SUCCESS, null);
+    } catch (err) {
+      if (attachment) {
+        unlinkSync(attachment.path);
+      }
+      throw err;
+    }
   }
 
   @UseGuards(SessionGuard)

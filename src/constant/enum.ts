@@ -33,3 +33,9 @@ export enum QuotationStatus {
   APPROVED = 'approved',
   ACCEPTED = 'accepted',
 }
+
+export enum QuotationType {
+  LOCAL = 'local',
+  EXPORT = 'export',
+  ALLIN = 'all_in',
+}
