@@ -79,6 +79,18 @@ export class ClientAddressService {
     dto: PutClientAddressDto,
   ): Promise<ClientAddressDto> {
     const entity = await dto2entity(dto);
+    if(entity.isDefault){
+      let clientsAddresses=await this.clientRepository.find({
+        where:{isDefault:true}
+      })
+
+      for (let i = 0; i < clientsAddresses.length; i++) {
+        const address = clientsAddresses[i];
+        address.isDefault=false;
+        await this.clientRepository.update(address);
+      }
+
+    }
 
     await this.clientRepository.update(id, entity);
     return await this.findOneById(id);
