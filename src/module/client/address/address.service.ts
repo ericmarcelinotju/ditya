@@ -8,6 +8,7 @@ import {
   PostClientAddressDto,
   PutClientAddressDto,
   ClientAddressDto,
+  dto2entity,
 } from 'src/dto/client-address.dto';
 
 @Injectable()
@@ -30,7 +31,9 @@ export class ClientAddressService {
   }
 
   async create(dto: PostClientAddressDto): Promise<ClientAddressDto> {
-    const result = await this.clientRepository.save(dto);
+    const entity = await dto2entity(dto);
+
+    const result = await this.clientRepository.save(entity);
     return new ClientAddressDto(result);
   }
 
@@ -75,7 +78,9 @@ export class ClientAddressService {
     id: string,
     dto: PutClientAddressDto,
   ): Promise<ClientAddressDto> {
-    await this.clientRepository.update(id, dto);
+    const entity = await dto2entity(dto);
+
+    await this.clientRepository.update(id, entity);
     return await this.findOneById(id);
   }
 }

@@ -4,6 +4,7 @@ import * as dateUtils from 'src/utils/date';
 import { ClientAddressEntity } from 'src/model/client-address.entity';
 import { IsNotEmpty, IsOptional } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { ClientEntity } from 'src/model/client.entity';
 
 export class PostClientAddressDto extends BaseDto {
   @IsOptional()
@@ -41,6 +42,10 @@ export class PostClientAddressDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Contact email' })
   isDefault: boolean;
+
+  @IsNotEmpty()
+  @ApiProperty({ description: 'Address` client' })
+  clientId: string;
 }
 
 export class PutClientAddressDto extends BaseDto {
@@ -83,6 +88,10 @@ export class PutClientAddressDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Contact email' })
   isDefault: boolean;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Address` client' })
+  clientId: string;
 }
 
 export class GetClientAddressDto extends PagingRequest {
@@ -122,3 +131,23 @@ export class ClientAddressDto extends BaseDto {
   @Expose() createdAt: string;
   @Expose() updatedAt: string;
 }
+
+export const dto2entity = async (
+  dto: PostClientAddressDto | PutClientAddressDto,
+): Promise<ClientAddressEntity> => {
+  const entity = new ClientAddressEntity();
+  entity.name = dto.name;
+  entity.address = dto.address;
+  entity.province = dto.province;
+  entity.city = dto.city;
+  entity.district = dto.district;
+  entity.subDistrict = dto.subDistrict;
+  entity.postalCode = dto.postalCode;
+  entity.coordinates = dto.coordinates;
+  entity.isDefault = dto.isDefault;
+  if (dto.clientId) {
+    entity.client = new ClientEntity();
+    entity.client.id = dto.clientId;
+  }
+  return entity;
+};

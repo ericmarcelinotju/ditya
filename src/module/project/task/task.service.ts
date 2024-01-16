@@ -21,7 +21,10 @@ export class ProjectTaskService {
   ) {}
 
   async findOneById(id: string): Promise<ProjectTaskDto> {
-    const entity = await this.projectTaskRepository.findOneBy({ id });
+    const entity = await this.projectTaskRepository.findOne({
+      where: { id },
+      relations: ['project'],
+    });
     return new ProjectTaskDto(entity);
   }
 
