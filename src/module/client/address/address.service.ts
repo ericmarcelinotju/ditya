@@ -87,7 +87,7 @@ export class ClientAddressService {
       for (let i = 0; i < clientsAddresses.length; i++) {
         const address = clientsAddresses[i];
         address.isDefault=false;
-        await this.clientRepository.update(address);
+        await this.clientRepository.update(address.id,address);
       }
 
     }
