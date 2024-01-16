@@ -28,7 +28,7 @@ export class ClientAddressEntity extends BaseEntity {
   @Column('int', { array: true, nullable: true })
   coordinates?: number[];
 
-  @Column({ name: 'is_default', default: false })
+  @Column({ name: 'is_default', nullable: true, default: false })
   isDefault: boolean;
 
   @ManyToOne(() => ClientEntity)
