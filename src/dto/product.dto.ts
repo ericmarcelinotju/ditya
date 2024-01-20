@@ -384,6 +384,7 @@ export class ProductDto extends BaseDto {
     this.repack = formatCurrency(entity.repack);
     this.others = formatCurrency(entity.others);
     this.subTotal = formatCurrency(entity.subTotal);
+    this.publishPrice = formatCurrency(entity.publishPrice)
     this.cogs = formatCurrency(entity.cogs);
     if (entity.category) {
       this.categoryId = entity.category.id;
@@ -440,6 +441,7 @@ export class ProductDto extends BaseDto {
   @Expose() others: string;
   @Expose() subTotal: string;
   @Expose() cogs: string;
+  @Expose() publishPrice: String;
 }
 
 export const dto2entity = (
