@@ -123,6 +123,18 @@ export class PostProductDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Product Variants' })
   variants: ProductVariantDto[][];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  entryDate: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  expDate: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  batchNumber: string;
 }
 
 export class ConfirmProductDto extends BaseDto {
@@ -233,6 +245,18 @@ export class ConfirmProductDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Product Variants' })
   variants: ProductVariantDto[][];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  entryDate: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  expDate: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  batchNumber: string;
 }
 
 export class PutProductDto extends BaseDto {
@@ -339,6 +363,18 @@ export class PutProductDto extends BaseDto {
   @IsOptional()
   @ApiProperty({ description: 'Product Variants' })
   variants: ProductVariantDto[][];
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  entryDate: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  expDate: string;
+
+  @IsOptional()
+  @ApiProperty({ description: 'Product Variants' })
+  batchNumber: string;
 }
 
 export class GetProductDto extends PagingRequest {
@@ -384,7 +420,7 @@ export class ProductDto extends BaseDto {
     this.repack = formatCurrency(entity.repack);
     this.others = formatCurrency(entity.others);
     this.subTotal = formatCurrency(entity.subTotal);
-    this.publishPrice = formatCurrency(entity.publishPrice)
+    this.publishPrice = formatCurrency(entity.publishPrice);
     this.cogs = formatCurrency(entity.cogs);
     if (entity.category) {
       this.categoryId = entity.category.id;
@@ -406,6 +442,9 @@ export class ProductDto extends BaseDto {
     this.tiers = tiers;
     this.createdAt = dateUtils.toString(entity.createdAt);
     this.updatedAt = dateUtils.toString(entity.updatedAt);
+    if (entity.entryDate) this.entryDate = dateUtils.toString(entity.entryDate);
+    if (entity.expDate) this.expDate = dateUtils.toString(entity.expDate);
+    if (entity.batchNumber) this.batchNumber = entity.batchNumber;
   }
 
   @Expose() id: string;
@@ -441,7 +480,10 @@ export class ProductDto extends BaseDto {
   @Expose() others: string;
   @Expose() subTotal: string;
   @Expose() cogs: string;
-  @Expose() publishPrice: String;
+  @Expose() publishPrice: string;
+  @Expose() entryDate: string;
+  @Expose() expDate: string;
+  @Expose() batchNumber: string;
 }
 
 export const dto2entity = (
@@ -473,6 +515,9 @@ export const dto2entity = (
   entity.cogs = dto.cogs == null ? null : new Decimal(dto.cogs);
   entity.category = new ProductCategoryEntity();
   entity.category.id = dto.categoryId;
+  entity.entryDate = dateUtils.toDate(dto.entryDate, 'DD MMMM YYYY');
+  entity.expDate = dateUtils.toDate(dto.expDate, 'DD MMMM YYYY');
+  entity.batchNumber = dto.batchNumber;
 
   const productTiers = [];
 

@@ -118,6 +118,15 @@ export class ProductEntity extends BaseEntity {
   })
   publishPrice?: Decimal;
 
+  @Column({ nullable: true })
+  entryDate: Date;
+
+  @Column({ nullable: true })
+  expDate: Date;
+
+  @Column({ nullable: true })
+  batchNumber: string;
+
   @ManyToOne(() => ProductCategoryEntity)
   @JoinColumn()
   category: ProductCategoryEntity;
