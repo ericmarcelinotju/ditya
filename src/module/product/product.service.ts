@@ -18,7 +18,7 @@ import { ProductTierEntity } from 'src/model/product-tier.entity';
 import Decimal from 'decimal.js';
 import { CellValue, Workbook } from 'exceljs';
 import { VariantDto } from 'src/dto/variant.dto';
-import { ProductCategoryDto } from 'src/dto/product-category.dto';
+import * as dateUtils from 'src/utils/date';
 
 @Injectable()
 export class ProductService {
@@ -204,6 +204,9 @@ export class ProductService {
         error.push('Product Duplicate');
       }
 
+      const entryDate = this.getValue(row.getCell(27).value);
+      const expDate = this.getValue(row.getCell(28).value);
+
       const newProduct = {
         error: error,
         code: productCode,
@@ -233,48 +236,51 @@ export class ProductService {
         variants: variantsResult,
         categoryId: categoryEntity.id,
         categoryName: categoryEntity.name,
+        entryDate: entryDate == null ? '' : dateUtils.toString(entryDate),
+        expDate: expDate == null ? '' : dateUtils.toString(expDate),
+        batchNumber: this.getValue(row.getCell(29).value),
         tiers: [
           {
             name: 'tier 1',
-            type: 'regular',
-            moq: this.getValue(row.getCell(27).value),
-            discRate: this.getValue(row.getCell(28).value),
-            price: this.getValue(row.getCell(29).value),
-          },
-          {
-            name: 'tier 2',
             type: 'regular',
             moq: this.getValue(row.getCell(30).value),
             discRate: this.getValue(row.getCell(31).value),
             price: this.getValue(row.getCell(32).value),
           },
           {
-            name: 'tier 3',
+            name: 'tier 2',
             type: 'regular',
             moq: this.getValue(row.getCell(33).value),
             discRate: this.getValue(row.getCell(34).value),
             price: this.getValue(row.getCell(35).value),
           },
           {
-            name: 'tier 1',
-            type: 'irregular',
+            name: 'tier 3',
+            type: 'regular',
             moq: this.getValue(row.getCell(36).value),
             discRate: this.getValue(row.getCell(37).value),
             price: this.getValue(row.getCell(38).value),
           },
           {
-            name: 'tier 2',
+            name: 'tier 1',
             type: 'irregular',
             moq: this.getValue(row.getCell(39).value),
             discRate: this.getValue(row.getCell(40).value),
             price: this.getValue(row.getCell(41).value),
           },
           {
-            name: 'tier 3',
+            name: 'tier 2',
             type: 'irregular',
             moq: this.getValue(row.getCell(42).value),
             discRate: this.getValue(row.getCell(43).value),
             price: this.getValue(row.getCell(44).value),
+          },
+          {
+            name: 'tier 3',
+            type: 'irregular',
+            moq: this.getValue(row.getCell(45).value),
+            discRate: this.getValue(row.getCell(46).value),
+            price: this.getValue(row.getCell(47).value),
           },
         ],
       };
