@@ -14,6 +14,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
 import { ContractModule } from './contract/contract.module';
 import { PurchaseModule } from './purchase/purchase.module';
 import { NotificationModule } from './notification/notification.module';
+import { SettingModule } from './setting/setting.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { NotificationModule } from './notification/notification.module';
     ContractModule,
     PurchaseModule,
     NotificationModule,
+    SettingModule,
   ],
 })
 export class IndexModule {}
